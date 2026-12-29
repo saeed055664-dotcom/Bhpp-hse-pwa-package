@@ -83,3 +83,7 @@ Then open `http://localhost:8080` in a browser. PWA install and service worker b
 - Full Android, iPhone and Windows end-to-end regression.
 
 See `DEPLOYMENT-GUIDE-UR.txt`, `RELEASE-STATUS-v25.10.4.txt` and the SQL files for the operational notes.
+
+
+## v25.10.5 update note
+Official CGGC header mark enlarged; asset/cache versions aligned to v25.10.5. The 14 existing top-level modules and their data keys are preserved. The 20-part master specification remains included as the authoritative requirements document, not as 20 additional top-level modules. Static checks do not certify live cloud security, multi-user workflows, push delivery, or device end-to-end behavior. See `UPDATE-URDU-v25.10.5.txt`.

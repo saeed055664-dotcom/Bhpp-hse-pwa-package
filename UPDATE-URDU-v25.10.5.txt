@@ -1,0 +1,13 @@
+BHPP-CGGC HSE — اپڈیٹ v25.10.5
+
+اس اپڈیٹ میں موجودہ ایپ کو برقرار رکھتے ہوئے یہ تبدیلیاں کی گئی ہیں:
+1) اوپر کے Header میں اصل CGGC لوگو کو زیادہ واضح جگہ دی گئی ہے۔
+2) BHPP-CGGC HSE کا چھوٹا لیبل برقرار ہے۔
+3) PWA cache اور asset versions کو v25.10.5 پر یکساں کیا گیا ہے تاکہ پرانی cached فائلیں نئی فائلوں کو نہ روکیں۔
+4) موجودہ 14 بنیادی ماڈیولز، ان کے نام، categories، statuses اور fields برقرار ہیں۔
+5) 20 حصوں کی ماسٹر specification فائل ZIP میں مکمل شامل ہے۔ یہ 20 الگ ماڈیولز نہیں بلکہ سسٹم کی ضروریات ہیں۔
+
+اہم آڈٹ نوٹ:
+موجودہ سورس میں 14 ماڈیولز پہلے سے موجود اور ہر ایک میں categories/statuses/fields درج ہیں۔ صرف نام بدلنے یا خالی کارڈ بھرنے کی بنیاد پر غیر موجود مکمل workflows کو مکمل قرار نہیں دیا گیا۔ ماسٹر specification کے تمام cloud/security, messaging, offline conflict, mobile/device اور operational workflows کی live production تصدیق اس static package سے ثابت نہیں ہوتی۔
+
+QA: Node syntax check اور موجودہ static QA script چلائیں۔ Static QA، live Supabase/RLS، متعدد صارفین، push notifications یا حقیقی موبائل ڈیوائس کی تصدیق نہیں ہے۔

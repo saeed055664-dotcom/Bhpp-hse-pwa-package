@@ -1,5 +1,5 @@
-const CACHE_NAME = "bhpp-hse-v25-10-4";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=25-10-3", "./app.js?v=25-10-3", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./cggc-logo.png", "./energy-china-logo.png", "./vendor/supabase.js"];
+const CACHE_NAME = "bhpp-hse-v25-10-5";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=25-10-5", "./app.js?v=25-10-5", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./cggc-logo.png", "./energy-china-logo.png", "./vendor/supabase.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));

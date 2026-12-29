@@ -245,3 +245,8 @@ tbody tr:hover{background:#f5faff}
 .top-brand-copy strong{font-size:12px;font-weight:800;color:#0b3156;letter-spacing:.15px}
 @media(max-width:760px){.top-branding{gap:6px;min-height:35px;padding:3px 6px;margin:0 3px}.top-branding .top-cggc-logo{width:60px;height:24px}.top-brand-copy strong{font-size:10px}}
 @media(max-width:430px){.top-branding{gap:4px;min-height:31px;padding:2px 4px}.top-branding .top-cggc-logo{width:48px;height:20px}.top-brand-copy strong{font-size:9px}.top-actions{gap:4px}}
+
+/* v25.10.5: prioritize the official CGGC mark in the compact app header. */
+.top-branding .top-cggc-logo{width:96px;height:34px;object-fit:contain}
+@media(max-width:760px){.top-branding .top-cggc-logo{width:68px;height:27px}}
+@media(max-width:430px){.top-branding .top-cggc-logo{width:54px;height:23px}}
