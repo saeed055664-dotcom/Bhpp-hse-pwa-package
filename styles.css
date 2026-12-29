@@ -258,3 +258,27 @@ tbody tr:hover{background:#f5faff}
 .top-brand-copy{white-space:nowrap;font-size:11px;color:#163b5a}
 @media(max-width:760px){.top-branding{gap:4px;padding:4px 5px}.top-branding .top-cggc-logo,.top-branding .top-energy-logo{width:38px;height:21px}.top-branding .top-energy-logo{padding-left:4px}.top-brand-copy{font-size:9px}}
 @media(max-width:430px){.top-branding .top-cggc-logo,.top-branding .top-energy-logo{width:30px;height:18px}.top-brand-copy{font-size:8px}}
+
+
+/* v26.0.1 branding refinement: clear CGGC + Energy China marks */
+.topbar .top-branding{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  min-height:48px;padding:6px 12px;margin-inline:10px;
+  background:#fff;border:1px solid #dfe7ec;border-radius:9px;
+  box-shadow:0 2px 8px rgba(16,42,36,.06);flex:0 0 auto;
+}
+.topbar .top-branding .top-cggc-logo{display:block;width:88px;height:34px;object-fit:contain}
+.topbar .top-branding .top-energy-logo{display:block;width:86px;height:32px;object-fit:contain;padding-left:10px;border-left:1px solid #dfe7ec}
+.topbar .top-branding .top-brand-copy strong{font-size:12px;white-space:nowrap}
+@media(max-width:760px){
+ .topbar .top-branding{gap:6px;min-height:38px;padding:4px 6px;margin-inline:3px}
+ .topbar .top-branding .top-cggc-logo{width:58px;height:25px}
+ .topbar .top-branding .top-energy-logo{width:54px;height:24px;padding-left:5px}
+ .topbar .top-branding .top-brand-copy strong{font-size:9px}
+}
+@media(max-width:430px){
+ .topbar .top-branding{gap:4px;padding:3px 4px}
+ .topbar .top-branding .top-cggc-logo{width:48px;height:21px}
+ .topbar .top-branding .top-energy-logo{width:42px;height:20px;padding-left:4px}
+ .topbar .top-branding .top-brand-copy strong{font-size:8px}
+}

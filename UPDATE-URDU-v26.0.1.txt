@@ -1,0 +1,24 @@
+BHPP-CGGC HSE v26.0.1
+
+اس پیکیج میں آپ کی موجودہ GitHub Repository سے موصول ہونے والی فائلیں بنیاد کے طور پر استعمال کی گئی ہیں۔
+
+1) پرانا ڈیش بورڈ اور Welcome Banner برقرار ہیں۔
+2) ایپ میں بالکل 14 مین HSE ماڈیول دکھائے جاتے ہیں۔
+3) پرانے 19 ماڈیولز کی source definitions اور تاریخی ریکارڈ compatibility کے لیے محفوظ ہیں۔
+4) Observation، Daily HSE Logbook، Corrective Action، PPE اور Environment کے فیچرز متعلقہ 14 مین ماڈیولز میں map کیے گئے ہیں۔
+5) Header میں CGGC اور Energy China دونوں لوگوز موجود ہیں۔ ان کی desktop اور mobile display بہتر کی گئی ہے۔
+6) PWA icon میں CGGC لوگو استعمال ہوتا ہے۔
+7) Service worker cache کو v26.0.1 کیا گیا ہے تاکہ نئی branding انسٹال شدہ PWA میں refresh ہو سکے۔
+
+QA:
+- app.js syntax: PASS
+- service-worker.js syntax: PASS
+- qa-static-check.js syntax: PASS
+- npm test: 13/13 PASS
+- Duplicate HTML IDs: نہیں ملیں
+- موجودہ embedded ZIP integrity: PASS
+
+اہم احتیاط:
+Live Supabase permissions، multi-user access، cross-device sync، SMS/push اور حقیقی موبائل installation کی الگ live testing باقی ہے۔ پہلے سے configured live Supabase پر supabase-schema.sql دوبارہ نہ چلائیں۔ service_role key کو frontend یا GitHub میں ہرگز نہ رکھیں۔
+
+یہ updated development/deployment candidate ہے، production certification نہیں۔

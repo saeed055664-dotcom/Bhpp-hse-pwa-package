@@ -1,6 +1,6 @@
 {
   "name": "cggc-bhpp-hse",
-  "version": "26.0.0",
+  "version": "26.0.1",
   "description": "BHPP-CGGC HSE Department Management PWA",
   "main": "app.js",
   "scripts": {
