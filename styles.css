@@ -233,7 +233,7 @@ tbody tr:hover{background:#f5faff}
 .top-brand-copy{display:grid;gap:2px;line-height:1.15;text-align:right}
 .top-brand-copy strong{font-size:13px;font-weight:800;color:#0b3156;letter-spacing:.15px}
 .top-brand-copy small{font-size:8px;color:#6d8292;letter-spacing:.65px}
-.welcome-art .art-logo{display:none}
+.welcome-art .art-logo{display:flex!important}
 @media(max-width:760px){.top-branding{gap:7px;margin:0 3px;padding:4px 7px;min-height:36px}.top-branding .top-cggc-logo{width:62px;height:26px}.top-brand-copy strong{font-size:11px}.top-brand-copy small{font-size:7px}}
 @media(max-width:430px){.top-branding{gap:5px;padding:3px 5px;min-height:32px}.top-branding .top-cggc-logo{width:48px;height:22px}.top-brand-copy strong{font-size:10px}.top-brand-copy small{font-size:6px;letter-spacing:.2px}.top-actions{gap:4px}}
 
