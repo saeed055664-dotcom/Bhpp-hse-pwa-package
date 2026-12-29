@@ -1,0 +1,10 @@
+BHPP-CGGC HSE v25.8 progress audit
+
+Implemented in source:
+- Office announcement compose UI with all-sites or comma-separated site targeting.
+- Dashboard announcement display for records returned by RLS.
+- Admin user phone metadata editing.
+- Additive SQL migration for profile metadata, approval/site fields, site-scoped record RLS, and office broadcast tables.
+- PWA cache version v25.8.
+
+Static QA only. This does not prove deployed Supabase behavior, phone OTP, photo upload, push delivery, cross-device sync, or role isolation. Run the additive migration once, then test with separate real accounts before production use.

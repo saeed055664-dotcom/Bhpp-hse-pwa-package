@@ -1,0 +1,17 @@
+BHPP-CGGC HSE App v25.8
+
+اس اپ ڈیٹ میں:
+1. Office Announcements کا ڈیش بورڈ سیکشن شامل کیا گیا ہے۔ منظور شدہ Admin، HSE Manager اور Office User تمام سائٹس یا منتخب سائٹس کے لیے اعلان جاری کر سکتے ہیں۔
+2. Site users کو ان کی assigned site کے مطابق اعلانات دکھائے جاتے ہیں۔ یہ فیچر Supabase کی hse_messages ٹیبل اور RLS پالیسیوں پر منحصر ہے۔
+3. Root Admin کے User Approval panel میں فون نمبر درج/اپڈیٹ کرنے کا فیلڈ شامل کیا گیا ہے۔
+4. نیا additive SQL migration profiles میں phone/avatar_url/approval/site fields کی عدم موجودگی پوری کرتا ہے اور HSE records پر site-scoped RLS لگاتا ہے۔
+5. موجودہ records delete یا rewrite نہیں کیے جاتے۔
+
+لازمی Cloud مرحلہ:
+Supabase SQL Editor میں SECURITY-AND-MESSAGING-MIGRATION-v25.8.sql ایک مرتبہ چلائیں۔ اس کے بغیر announcements table یا نئی RLS پالیسیاں فعال نہیں ہوں گی۔ Base schema دوبارہ نہ چلائیں۔
+
+حدود:
+- SMS/phone OTP login اس build میں فعال نہیں؛ فون نمبر Admin user profile میں محفوظ ہوتا ہے۔ SMS provider اور Supabase Auth phone configuration الگ درکار ہیں۔
+- profile photo upload UI اور push notification delivery ابھی مکمل/تصدیق شدہ نہیں۔
+- دو مختلف اکاؤنٹس سے end-to-end cloud/RLS آزمائش اس پیکج میں نہیں کی گئی۔ SQL چلانے کے بعد Admin، Office User، Site Officer اور Reporter اکاؤنٹس سے عملی ٹیسٹ ضروری ہے۔
+- حقیقی Cloud deployment اس build سے خودکار طور پر نہیں ہوئی۔

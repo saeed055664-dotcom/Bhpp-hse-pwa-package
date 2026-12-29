@@ -1,0 +1,39 @@
+BHPP-CGGC HSE v25.10.4 — GitHub اپلوڈ گائیڈ
+
+اہم: یہ GitHub Deployment Candidate ہے، مکمل Production تصدیق شدہ ورژن نہیں۔ Static QA کے 38/38 ٹیسٹ کامیاب ہیں، لیکن Live Supabase، مختلف صارفین کے سکیورٹی ٹیسٹ اور حقیقی موبائل/کمپیوٹر ٹیسٹ باقی ہیں۔
+
+حصہ 1: GitHub میں فائلیں اپلوڈ کرنا
+1) پہلے اپنے موجودہ GitHub Repository کا Backup/Download ZIP محفوظ کریں۔
+2) اس ZIP کو کمپیوٹر میں Extract کریں۔
+3) Extract کیے گئے فولڈر کے اندر کی تمام فائلیں اور فولڈرز Repository کے Root میں اپلوڈ کریں۔ ZIP کو خود Repository میں اپلوڈ نہ کریں۔
+4) vendor فولڈر لازماً ساتھ اپلوڈ کریں۔ اس کے اندر supabase.js موجود ہے، اسے الگ یا حذف نہ کریں۔
+5) GitHub میں Commit changes کریں اور Branch main منتخب رکھیں۔
+6) Settings → Pages میں جائیں۔ اگر Pages پہلے سے فعال نہیں تو Deploy from a branch، Branch main اور Folder /(root) منتخب کرکے Save کریں۔
+7) اگر Repository میں پہلے سے فعال GitHub Actions deployment موجود ہے تو دوسرا متضاد طریقہ نہ بنائیں۔ موجودہ طریقہ برقرار رکھیں۔
+8) Deployment مکمل ہونے کے بعد GitHub Pages کا HTTPS لنک کھولیں۔
+
+حصہ 2: Supabase کے بارے میں احتیاط
+آپ کے موجودہ Supabase پروجیکٹ میں Base Schema پہلے سے موجود ہے۔ موجودہ Live Project میں supabase-schema.sql دوبارہ ہرگز نہ چلائیں۔
+
+موجودہ پروجیکٹ کے لیے ترتیب:
+1) پہلے Database Backup لیں۔
+2) SECURITY-AND-MESSAGING-MIGRATION-v25.8.sql کا جائزہ لے کر مجاز Supabase Admin سے ایک مرتبہ چلائیں۔
+3) پھر STORAGE-BUCKET-SETUP.sql کا جائزہ لے کر ایک مرتبہ چلائیں۔
+4) الگ الگ Admin، Office User، Site Officer اور Reporter اکاؤنٹس سے RLS اور Storage رسائی ٹیسٹ کریں۔
+
+یہ SQL فائلیں Database Security اور Storage Policies تبدیل کرتی ہیں۔ بغیر Backup اور مجاز Admin کے جائزے کے انہیں Live Database پر نہ چلائیں۔ Browser میں صرف publishable/anon key استعمال کریں۔ service_role key کبھی بھی App یا GitHub میں شامل نہ کریں۔
+
+حصہ 3: App کو Cloud سے جوڑنا
+1) شائع شدہ HTTPS App کھولیں۔
+2) Cloud/Supabase Configuration میں Project URL اور publishable/anon key درج کریں۔
+3) Supabase Authentication → URL Configuration میں GitHub Pages کا اصل HTTPS URL شامل کریں۔
+4) الگ صارفین کے اکاؤنٹس سے لاگ اِن اور اجازتوں کی جانچ کریں۔
+
+یاد رکھیں:
+- Profile میں فون نمبر درج ہونے سے SMS OTP خود بخود فعال نہیں ہوتا۔ اس کے لیے SMS Provider درکار ہے۔
+- Push Notifications کے لیے الگ Push Service اور Device Permissions درکار ہیں۔
+- Static QA پاس ہونا Live Cloud Sync یا RLS سکیورٹی کی ضمانت نہیں۔
+- پرانا ڈیٹا محفوظ رکھیں اور Browser Storage صاف کرنے سے پہلے Backup لیں۔
+
+Local test (اختیاری):
+Node.js انسٹال ہونے کے بعد Repository میں npm test چلائیں۔ پھر Python 3 سے python3 -m http.server 8080 چلائیں اور http://localhost:8080 کھولیں۔

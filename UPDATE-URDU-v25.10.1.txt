@@ -1,0 +1,40 @@
+BHPP-CGGC HSE v25.10.1 — ترقیاتی اپ ڈیٹ
+
+اس ورژن میں:
+- 14 بنیادی HSE Modules برقرار رکھے گئے ہیں۔
+- موجودہ رابطہ سہولیات: WhatsApp، SMS، Call اور Share Contact۔
+- Office Announcements کے لیے per-user Read Receipts شامل کیے گئے ہیں۔
+- Site User اپنا Read/Unread اسٹیٹس دیکھ سکتا ہے۔
+- Office roles اعلان دیکھنے والے صارفین کی مجموعی تعداد دیکھ سکتے ہیں۔
+- پہلے سے محفوظ Read Receipt کا وقت دوبارہ تبدیل نہیں ہوتا۔
+- بڑی ٹیموں کے لیے Read Receipt کی گنتی paginated ہے۔
+- PWA cache version v25.10.1 کیا گیا ہے۔
+
+جانچ:
+- JavaScript syntax: PASS
+- Static QA: 35 PASS, 0 FAIL
+
+ابھی باقی:
+- Live Supabase RLS اور دو یا زیادہ اکاؤنٹس سے مکمل ٹیسٹ۔
+- حقیقی موبائل/ڈیسک ٹاپ ٹیسٹ۔
+- Push notifications اور phone OTP provider configuration۔
+- Profile photo upload۔
+- PDF/Word/Excel native export۔
+- GitHub/Cloudflare deployment۔
+
+یہ Development Update ہے، Final Production Release نہیں۔
+
+اضافی سکیورٹی بہتری:
+- موجودہ additive Supabase migration میں database trigger شامل کیا گیا ہے۔ Office User رپورٹ پر کارروائی اور جواب دے سکتا ہے، مگر اصل Report Owner یا Site Assignment تبدیل نہیں کر سکتا۔ یہ تبدیلی صرف Root Admin کر سکتا ہے۔
+- یہ SQL تبدیلی ابھی Live Supabase پر چلائی نہیں گئی۔ پہلے اسے SQL ماحول میں ٹیسٹ کرنا ضروری ہے۔
+
+تازہ Static QA: 36 کامیاب، 0 ناکام۔ SQL runtime اور مختلف User Roles کے حقیقی ٹیسٹ ابھی باقی ہیں۔
+
+اہم Storage سکیورٹی اصلاح v25.10.2:
+- پہلے Private Evidence Bucket کے لیے object-level Storage Policies واضح طور پر موجود نہیں تھیں۔ اس وجہ سے مجاز صارفین کی تصاویر/ویڈیوز Upload یا Download ناکام ہو سکتی تھیں۔
+- اب Owner اور منظور شدہ Office Roles کے لیے محفوظ Read Policy، منظور شدہ صارفین کے لیے Upload Policy، اور محدود Update/Delete Policies شامل ہیں۔
+- Office جب کسی Site Officer کی رپورٹ میں نئی Evidence شامل کرے تو فائل اصل رپورٹ کے مالک کے فولڈر میں محفوظ ہوگی، تاکہ متعلقہ Site Officer بھی اسے دیکھ سکے۔
+- SQL کے آخر میں موجودہ Storage Policies کی فہرست دیکھنے کا Query شامل ہے۔ کسی پرانی وسیع اجازت والی Policy کو جانچے بغیر حذف یا نظرانداز نہ کریں۔
+- یہ Storage SQL، v25.8 Security Migration کے بعد چلانا ہے کیونکہ اس میں اسی Migration کے helper functions استعمال ہوتے ہیں۔
+
+v25.10.2 جانچ: JavaScript syntax کامیاب، 38 Static QA Checks کامیاب، 0 ناکام۔ Live Supabase Storage پر ابھی ٹیسٹ نہیں ہوا۔

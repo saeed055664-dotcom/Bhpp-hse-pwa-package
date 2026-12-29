@@ -1,0 +1,27 @@
+BHPP-CGGC HSE v25.10.4 — ریلیز اسٹیٹس
+
+یہ GitHub Deployment Candidate / Development Package ہے، مکمل Production تصدیق شدہ ریلیز نہیں۔
+
+اس پیکج میں:
+- 14 بنیادی HSE Modules برقرار۔
+- موجودہ Dashboard، PWA، CGGC branding، forms اور local storage۔
+- Office announcements، record conversations، user contact actions۔
+- رپورٹ جمع کرانے والے کی اصل شناخت ترمیم کے بعد محفوظ رکھنے کی منطق۔
+- Private evidence bucket کے لیے image/video MIME اور access-policy SQL۔
+- Supabase security/messaging migration اور QA script۔
+- Static QA کے 38/38 ٹیسٹ کامیاب؛ app.js syntax check کامیاب۔
+
+ابھی Live/Production کے طور پر تصدیق نہیں:
+1. Live Supabase migrations اور RLS/Storage policies کا multi-account test۔
+2. حقیقی cross-device sync اور Offline/Cloud conflict recovery۔
+3. Android، iPhone اور Windows پر مکمل end-to-end regression۔
+4. SMS OTP اور Push Notifications کے لیے بیرونی provider configuration۔
+5. Profile photo upload کا مکمل workflow۔
+6. Native PDF، Word اور Excel exports کی مکمل تصدیق۔
+7. GitHub یا Cloudflare پر خودکار Deployment۔
+
+ڈیٹا سیفٹی:
+- GitHub Repository کا Backup لے کر ہی فائلیں تبدیل کریں۔
+- موجودہ Live Supabase میں supabase-schema.sql دوبارہ نہ چلائیں۔
+- SQL migrations سے پہلے Backup اور مجاز Admin کا جائزہ ضروری ہے۔
+- service_role secret کو Frontend یا GitHub میں کبھی شامل نہ کریں۔

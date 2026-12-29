@@ -1,0 +1,28 @@
+BHPP-CGGC HSE v25.9 - رابطہ اور پیغام رسانی اپ ڈیٹ
+
+- Admin User Directory میں دستیاب صارف کا فون نمبر اور پروفائل تصویر دکھائی جا سکتی ہے۔
+- WhatsApp، SMS، براہِ راست Call اور Share Contact کے بٹن شامل ہیں۔
+- آفس اعلان کو فون کے Share مینو سے WhatsApp یا دوسری دستیاب ایپ پر بھیجا جا سکتا ہے۔
+- رپورٹ میں لاگ اِن صارف کا نام، فون، پروفائل تصویر کا URL اور User ID خود محفوظ ہوتے ہیں، بشرطیکہ پروفائل میں یہ معلومات موجود ہوں۔
+- رپورٹ کی تفصیل میں رپورٹ بھیجنے والے سے رابطے کے بٹن نظر آتے ہیں، اگر فون نمبر موجود ہو۔
+
+نوٹ: یہ بٹن متعلقہ ایپ کھولتے ہیں۔ پیغام خودکار طور پر نہیں بھیجا جاتا؛ آپ کو WhatsApp/SMS میں جا کر Send دبانا ہوگا۔ فون OTP اور Push Notifications کے لیے Supabase/SMS/Push سروس کی علیحدہ configuration اور حقیقی موبائل ٹیسٹ ضروری ہیں۔
+
+
+نئی اصلاح v25.9.1:
+- پرانی رپورٹ میں ترمیم کرنے پر اصل رپورٹ کنندہ کا نام، فون، پروفائل حوالہ اور User ID برقرار رہیں گے۔ ترمیم کرنے والے شخص کی شناخت اصل رپورٹ کنندہ کی جگہ نہیں آئے گی۔
+- PWA cache version بھی اپڈیٹ کیا گیا ہے تاکہ نئی فائلیں پرانے cache سے نہ کھلیں۔
+- اس اصلاح کے لیے اضافی static QA check شامل کیا گیا ہے۔
+- Evidence storage SQL میں بھی اصلاح کی گئی ہے: اب bucket کی حد 20 MB اور allowed formats میں JPG/PNG/WebP/GIF کے ساتھ MP4 اور WebM بھی شامل ہیں۔ یہ تبدیلی ابھی Live Supabase پر لاگو نہیں کی گئی۔
+
+تازہ Static QA نتیجہ: 31 checks کامیاب، 0 ناکام۔ JavaScript syntax check بھی کامیاب ہے۔ یہ صرف source-code کی جانچ ہے، Live Supabase، مختلف اکاؤنٹس، Storage، Notifications یا موبائل/کمپیوٹر پر حقیقی ٹیسٹ کا متبادل نہیں۔
+
+نئی بہتری v25.10.1:
+- Dashboard پر Office Announcement دیکھنے والے ہر منظور شدہ صارف کا Read Receipt محفوظ ہوتا ہے۔
+- Site User کو اپنے اعلان کا Read/Unread اسٹیٹس دکھائی دیتا ہے۔
+- Admin، HSE Manager اور Office User کو ہر اعلان کے نیچے "Seen by N users" کی تعداد دکھائی دیتی ہے۔
+- پہلے سے محفوظ شدہ Read Receipt کا اصل وقت دوبارہ تبدیل نہیں ہوتا۔
+- زیادہ صارفین کی صورت میں Read Receipts کو صفحات میں پڑھا جاتا ہے تاکہ Supabase کی default row limit کی وجہ سے تعداد کم نہ دکھے۔
+- اس فیچر کے لیے نئی database table درکار نہیں؛ یہ موجودہ hse_message_reads table استعمال کرتا ہے۔
+
+تازہ جانچ: JavaScript syntax کامیاب، 35 Static QA Checks کامیاب، 0 ناکام۔ Live Supabase اور مختلف اکاؤنٹس پر Read Receipts کی تصدیق ابھی باقی ہے۔

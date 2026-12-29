@@ -1,0 +1,36 @@
+BHPP-CGGC HSE v25.7 - Development Progress Audit
+Date: 29 December 2026
+
+Base:
+- Uses the available v25.6 working source and CGGC branded PWA icon assets.
+- Preserves the existing IndexedDB database name and store; no destructive database migration was made.
+- Preserves exactly 14 top-level modules.
+
+Implemented in this pass:
+1. Added a per-record office/site conversation panel to the record detail view.
+2. Added reply submission with author, role, user ID, timestamp and message text.
+3. Replies are appended to the original record instead of creating a duplicate record, retaining one conversation history per report.
+4. Reply is stored locally first. When an approved cloud session is active, the app attempts the existing Cloud Sync path. If sync fails or is unavailable, the UI explicitly says the reply is local/pending and does not claim delivery.
+5. Updated PWA cache-busting and service-worker cache to v25.7.
+6. Kept original CGGC logo assets and launcher icons.
+7. Kept category-specific inspection checklists and central failed-inspection follow-up records from the preceding pass.
+
+Static QA:
+- Run `node --check app.js`.
+- Run `node qa-static-check.js`.
+- Static checks cover 14 modules, key categories, checklists, conversation UI, author/time fields, PWA references, icons and duplicate HTML IDs.
+
+Not yet verified / still requiring external or end-to-end work:
+- Two separate real accounts (site officer and office admin) exchanging a reply across the live Supabase project.
+- Supabase RLS policies allowing office updates to existing site-owned records and site users reading their own updated record. Existing policies must be verified with test accounts; do not assume.
+- Office broadcast/announcement inbox visible to all targeted site users.
+- Phone-based account invitation, OTP/phone authentication and profile photo upload/display. Current login is email/password and the existing profile schema is not confirmed to include all fields.
+- Admin-controlled renaming/hiding/reordering of all modules, categories, sites and checklist templates with stable IDs and audit history.
+- Push notification delivery (requires service worker push subscription and server-side sender/edge function plus provider configuration).
+- Automated risk scoring validation against approved HIRA matrix.
+- Full offline queue/conflict handling and large photo/video sync testing.
+- Native PDF/DOCX/XLSX exports. Existing exports are JSON/CSV and browser print.
+- Android/iPhone/Windows browser matrix testing.
+- Live deployment to GitHub/Cloudflare. No remote write access was used.
+
+No claim of complete production readiness, end-to-end security verification, or live deployment is made by this audit.

@@ -1,221 +1,269 @@
 <!doctype html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#12372a">
-  <title>BHPP HSE Management System</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <style>
-    :root{--green:#12372a;--green2:#1f5a43;--gold:#d4a72c;--cream:#f4f1e8;--white:#fff;--ink:#17231d;--muted:#68756f;--line:#dfe6e1;--danger:#a93434}
-    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#edf1ed}
-    button,input,select,textarea{font:inherit} button{cursor:pointer}
-    .app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
-    aside{background:var(--green);color:white;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-    .brand{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ffffff22;padding:4px 6px 16px;margin-bottom:12px}
-    .brand img{width:48px;height:48px;border-radius:10px;background:white;padding:4px}.brand h1{font-size:16px;margin:0}.brand small{color:#bed1c7}
-    .nav{display:grid;gap:3px}.nav button{border:0;border-radius:8px;background:transparent;color:#dfe9e4;text-align:left;padding:10px 12px}
-    .nav button.active,.nav button:hover{background:white;color:var(--green)}
-    main{min-width:0}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:10}
-    .topbar h2{margin:0;font-size:20px}.top-actions{display:flex;align-items:center;gap:8px}
-    .btn{border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;color:var(--ink)}.btn.primary{background:var(--green2);border-color:var(--green2);color:white}.btn.danger{color:var(--danger)}
-    select.lang{padding:8px;border:1px solid var(--line);border-radius:8px;background:white}
-    .content{padding:20px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.stat{border-top:4px solid var(--gold)}.stat b{display:block;font-size:28px}.stat span{color:var(--muted)}
-    .module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .module{border:1px solid var(--line);background:white;border-radius:10px;padding:14px;min-height:105px;text-align:left}.module strong{display:block;margin-bottom:8px}.module span{font-size:12px;color:var(--muted)}
-    .toolbar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
-    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-weight:650;font-size:13px}
-    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:white}.field textarea{min-height:90px;resize:vertical}
-    table{border-collapse:collapse;width:100%;background:white}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{background:#f7f9f7}
-    .table-wrap{overflow:auto}.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf5ef;color:var(--green2);font-size:12px}.badge.open{background:#fff1d6;color:#805900}
-    .hidden{display:none!important}.mobile-menu{display:none}
-    .notice{border-left:4px solid var(--gold);background:#fffaf0;padding:10px 12px;color:#67531f;margin-bottom:14px}
-    .search-box{width:min(360px,100%)}.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .progress-track{height:8px;border-radius:20px;background:#edf1ed;overflow:hidden}.progress-track i{display:block;height:100%;background:var(--green2)}
-    .action-row{display:flex;gap:8px;flex-wrap:wrap}.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .status.closed{background:#edf5ef;color:#27603f}.status.progress{background:#edf3ff;color:#355d9d}
-    .table-title{display:flex;align-items:center;gap:12px}.table-title img{height:42px;width:auto}
-    .report-logo{height:56px;width:auto;object-fit:contain}
-    @media(max-width:1050px){.stats,.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:700px){.app{display:block}aside{position:fixed;z-index:30;width:260px;transform:translateX(-100%);transition:.2s}.app.menu-open aside{transform:none}.mobile-menu{display:block}.topbar{padding:0 12px}.topbar h2{font-size:16px}.content{padding:12px}.stats,.module-grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.field.full{grid-column:auto}}
-    @media print{aside,.topbar,.toolbar,.no-print{display:none!important}.app{display:block}.content{padding:0}.card{border:0}}
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a24">
+  <meta name="description" content="BHPP / CGGC HSE Department online and offline safety management app">
+  <link rel="manifest" href="./manifest.json?v=25-10-4">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css?v=25-10-4">
+  <title>BHPP-CGGC HSE</title>
 </head>
 <body>
-<div class="app" id="app">
-  <aside>
-    <div class="brand">
-      <img src="icon.svg" alt="HSE">
-      <div><h1>BHPP HSE</h1><small>Hydropower Project</small></div>
-    </div>
-    <nav class="nav" id="nav"></nav>
-  </aside>
-  <main>
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:8px"><button class="btn mobile-menu" id="menuBtn">☰</button><h2 id="pageTitle">Dashboard</h2></div>
-      <div class="top-actions">
-        <span class="badge" id="onlineStatus">Online</span>
-        <select class="lang" id="language" aria-label="Language"><option value="en">English</option><option value="ur">اردو</option><option value="zh">中文</option></select>
-        <button class="btn no-print" id="syncBtn">Sync</button>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="dashboard">ڈیش بورڈ</span></button>
+      <div class="nav-heading"><span data-i18n="modules">HSE MODULES</span><span class="module-count">14</span></div>
+      <nav id="moduleNav" class="module-nav" aria-label="HSE modules"></nav>
+      <div class="sidebar-foot">
+        <span class="storage-dot"></span>
+        <span><strong data-i18n="localStorage">Local storage</strong><small data-i18n="deviceOnly">Data stays on this device</small></span>
       </div>
-    </header>
-    <div class="content" id="content"></div>
-  </main>
-</div>
+    </aside>
 
-<script>
-const T={
-  en:{dashboard:"Dashboard",records:"HSE Records",reports:"Reports",settings:"Settings",add:"Add Record",export:"Export CSV",print:"Print Report",newRecord:"New HSE Record",project:"Hydropower Project HSE"},
-  ur:{dashboard:"ڈیش بورڈ",records:"HSE ریکارڈز",reports:"رپورٹس",settings:"ترتیبات",add:"نیا ریکارڈ",export:"CSV برآمد",print:"رپورٹ پرنٹ",newRecord:"نیا HSE ریکارڈ",project:"ہائیڈرو پاور پروجیکٹ HSE"},
-  zh:{dashboard:"仪表板",records:"HSE记录",reports:"报告",settings:"设置",add:"新增记录",export:"导出CSV",print:"打印报告",newRecord:"新增HSE记录",project:"水电项目HSE"}
-};
-const sections=[
- ["project","Project Management"],["hse","HSE Management"],["risk","Risk Management"],["ptw","Permit to Work"],
- ["civil","Civil Works"],["underground","Underground Works"],["mechanical","Mechanical Works"],["electrical","Electrical Works"],
- ["testing","Testing"],["commissioning","Commissioning"],["lifting","Lifting"],["plant","Plant & Machinery"],
- ["scaffolding","Scaffolding"],["fire","Fire Safety"],["emergency","Emergency"],["welfare","Welfare Facilities"],
- ["health","Occupational Health"],["environment","Environment"],["traffic","Traffic Management"],["training","Training"],
- ["incident","Incident Management"],["inspection","Inspection & Audit"],["documentation","Documentation"],["reporting","Reporting"]
-];
-let state={records:[],role:"Owner / Super Admin",projectName:"Bala Hydro Power Project",language:"en"};
-try{state=JSON.parse(localStorage.getItem("bhpp-hse-state"))||state}catch(e){}
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="مینو کھولیں">☰</button>
+        <div class="breadcrumbs"><strong id="crumbCurrent">Dashboard</strong></div>
+        <div class="top-branding" aria-label="BHPP-CGGC HSE">
+          <img class="top-cggc-logo" src="./cggc-logo.png" alt="CGGC official logo">
+          <span class="top-brand-copy"><strong>BHPP-CGGC HSE</strong></span>
+        </div>
+        <div class="top-actions">
+          <span class="today" id="todayLabel"></span>
+          <button class="button cloud-button" id="cloudBtn" title="Cloud account"><span id="cloudDot" class="cloud-dot"></span><span id="cloudLabel">Offline</span></button>
+          <label class="language-picker"><span class="sr-only" data-i18n="language">Language</span><select id="languageSelector" aria-label="Language"><option value="en">English</option><option value="ur">اردو</option><option value="zh">中文</option></select></label>
+          <button class="button button-primary" id="newRecordBtn"><span>＋</span><span data-i18n="newRecord">نیا ریکارڈ</span></button>
+        </div>
+      </header>
 
-function tr(key){const lang=document.querySelector("#language").value;return T[lang]?.[key]||T.en[key]||key}
-function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
-function save(){localStorage.setItem("bhpp-hse-state",JSON.stringify(state))}
-function setPage(title){document.querySelector("#pageTitle").textContent=title}
+      <section class="page-content">
+        <section class="welcome-banner" aria-label="HSE project welcome">
+          <div class="welcome-copy">
+            <span class="welcome-chip"><i></i><span data-i18n="liveProject">PROJECT HSE · BALAKOT</span></span>
+            <h1 data-i18n="welcomeTitle">Safety starts with us.</h1>
+            <p data-i18n="welcomeSubtitle">A clearer view of site safety. One place for every inspection, permit, incident and action.</p>
+            <div class="welcome-actions">
+              <button class="button welcome-primary" id="heroNewRecord"><span>＋</span><span data-i18n="newRecord">New record</span></button>
+              <span class="welcome-note"><span class="welcome-shield">✓</span><span data-i18n="welcomeNote">Protecting people. Building safely.</span></span>
+            </div>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-glow"></div>
+            <div class="art-check check-one">✓</div><div class="art-check check-two">+</div>
+            <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+          </div>
+          <div class="welcome-bottom"><span>BALAKOT HYDROPOWER PROJECT · HSE DEPARTMENT</span><span data-i18n="welcomeVersion">HEALTH · SAFETY · ENVIRONMENT</span></div>
+        </section>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow" data-i18n="projectTitle">BALAKOT HYDRO POWER PROJECT · CGGC</p>
+            <h1 id="pageTitle">HSE ڈیش بورڈ</h1>
+            <p class="page-subtitle" id="pageSubtitle">روزانہ کی Safety سرگرمیوں کا خلاصہ اور ریکارڈ مینجمنٹ۔</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-outline" id="backupBtn">↓ <span data-i18n="jsonBackup">JSON Backup</span></button>
+            <button class="button button-outline" id="importBtn">↑ <span data-i18n="importJson">Import JSON</span></button>
+            <button class="button button-outline" id="csvBtn">↓ <span data-i18n="csvExport">CSV Export</span></button>
+          </div>
+        </div>
 
-function renderNav(){
-  const nav=document.querySelector("#nav");
-  nav.innerHTML=`<button data-page="dashboard" class="active">▦ <span>${tr("dashboard")}</span></button>
-    <button data-page="records">▤ <span>${tr("records")}</span></button>
-    <button data-page="reports">▧ <span>${tr("reports")}</span></button>
-    <button data-page="settings">⚙ <span>${tr("settings")}</span></button>`;
-  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-}
-function showPage(page){
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  document.querySelector("#app").classList.remove("menu-open");
-  if(page==="dashboard")renderDashboard();
-  if(page==="records")renderRecords();
-  if(page==="reports")renderReports();
-  if(page==="settings")renderSettings();
-}
-function renderDashboard(){
-  setPage(tr("dashboard"));
-  const open=state.records.filter(r=>r.status==="Open").length;
-  const today=state.records.filter(r=>r.date===new Date().toISOString().slice(0,10)).length;
-  const closed=state.records.filter(r=>r.status==="Closed").length;
-  const completion=state.records.length?Math.round(closed/state.records.length*100):0;
-  const content=document.querySelector("#content");
-  content.innerHTML=`<div class="notice">${state.projectName} — records are stored securely on this device and remain available offline.</div>
-  <div class="grid kpi-grid">
-    <div class="card stat"><b>${state.records.length}</b><span>Total Records</span></div>
-    <div class="card stat"><b>${open}</b><span>Open Actions</span></div>
-    <div class="card stat"><b>${today}</b><span>Today</span></div>
-    <div class="card stat"><b>${sections.length}</b><span>HSE Modules</span></div>
+        <section class="quick-actions" aria-label="Quick actions">
+          <div class="quick-heading"><div><span class="section-kicker" data-i18n="quickAccess">QUICK ACCESS</span><h2 data-i18n="quickActions">What do you need to record?</h2></div><span data-i18n="quickHint">Choose a common HSE task</span></div>
+          <div class="quick-grid">
+            <button class="quick-card quick-incident" data-quick-module="Incident, Near Miss & Medical Management" data-quick-category="Near Miss"><span class="quick-icon">!</span><span class="quick-card-copy"><strong data-i18n="quickIncident">Report an incident</strong><small data-i18n="quickIncidentNote">Incident · Near miss · Unsafe condition</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card quick-inspection" data-quick-module="Inspection & Audit" data-quick-category="General Site Inspection"><span class="quick-icon">✓</span><span class="quick-card-copy"><strong data-i18n="quickInspection">Start an inspection</strong><small data-i18n="quickInspectionNote">Site · equipment · compliance</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card quick-permit" data-quick-module="PTW & Isolation Management" data-quick-category="Hot Work Permit"><span class="quick-icon">▤</span><span class="quick-card-copy"><strong data-i18n="quickPermit">Create a work permit</strong><small data-i18n="quickPermitNote">Hot work · confined space · LOTO</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card quick-training" data-quick-module="Training & Competency" data-quick-category="Toolbox Talk"><span class="quick-icon">◎</span><span class="quick-card-copy"><strong data-i18n="quickTraining">Log a toolbox talk</strong><small data-i18n="quickTrainingNote">TBT · induction · competency</small></span><span class="quick-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="panel announcement-panel" id="announcementPanel" hidden aria-live="polite">
+          <div class="panel-heading"><div><h2>Office Announcements / آفس ہدایات</h2><p>Senior In-charge کی طرف سے جاری کردہ تازہ ہدایات</p></div><span class="panel-icon">◉</span></div>
+          <div id="announcementList" class="announcement-list"></div>
+        </section>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="dashboard-grid">
+          <section class="panel risk-panel">
+            <div class="panel-heading"><div><h2 data-i18n="riskOverview">Risk overview</h2><p data-i18n="riskBreakdown">ریکارڈز کی Risk Level کے مطابق تقسیم</p></div><span class="panel-icon">◈</span></div>
+            <div id="riskOverview" class="risk-list"></div>
+          </section>
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2 data-i18n="moduleActivity">Module activity</h2><p data-i18n="modulesByRecords">زیادہ ریکارڈ والے ماڈیولز</p></div><span class="panel-icon">▥</span></div>
+            <div id="moduleActivity" class="activity-list"></div>
+          </section>
+        </div>
+
+        <section class="panel records-panel">
+          <div class="records-heading">
+            <div><h2 id="recordsTitle">HSE Records</h2><p id="recordsCount">تمام محفوظ شدہ ریکارڈز</p></div>
+            <div class="record-tools">
+              <label class="search-box"><span>⌕</span><input id="searchInput" type="search" data-i18n-placeholder="searchRecords" placeholder="ریکارڈ تلاش کریں..." aria-label="Search records"></label>
+              <select id="moduleFilter" aria-label="Filter by module"><option value="">تمام ماڈیولز</option></select>
+              <select id="statusFilter" aria-label="Filter by status"><option value="">تمام Status</option></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th data-i18n="recordActivity">ریکارڈ / سرگرمی</th><th data-i18n="module">ماڈیول</th><th data-i18n="location">مقام</th><th data-i18n="risk">Risk</th><th data-i18n="status">Status</th><th data-i18n="date">تاریخ</th><th><span class="sr-only" data-i18n="actions">Actions</span></th></tr></thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" hidden><span>▤</span><strong data-i18n="noRecords">ابھی کوئی ریکارڈ نہیں</strong><p data-i18n="emptyRecordsHelp">نیا HSE ریکارڈ شامل کریں یا Search/Filter تبدیل کریں۔</p><button class="button button-primary" id="emptyNewBtn" data-i18n="createFirstRecord">پہلا ریکارڈ بنائیں</button></div>
+          </div>
+        </section>
+        <footer class="footer-note" data-i18n="footerNote">BHPP HSE v25 · Offline-ready · یہ browser میں مقامی طور پر محفوظ ہے؛ دوسرے devices کے ساتھ خودکار sync نہیں ہوتا۔</footer>
+      </section>
+    </main>
   </div>
-  <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Action Completion</b><b>${completion}%</b></div><div class="progress-track"><i style="width:${completion}%"></i></div></div>
-  <h3>HSE Module Directory</h3>
-  <div class="grid module-grid">${sections.map(([id,name])=>`<button class="module" data-module="${id}"><strong>${name}</strong><span>${state.records.filter(r=>r.module===id).length} records</span></button>`).join("")}</div>`;
-  content.querySelectorAll(".module").forEach(b=>b.onclick=()=>renderRecords(b.dataset.module));
-}
-function renderRecords(filterModule=""){
-  setPage(tr("records"));
-  const filterRows=()=>state.records.filter(r=>{
-    if(filterModule&&r.module!==filterModule)return false;
-    const q=(document.querySelector("#recordSearch")?.value||"").toLowerCase();
-    return !q||[r.title,r.location,r.responsible,r.module,r.status].some(v=>String(v||"").toLowerCase().includes(q));
-  }).slice().reverse();
-  const draw=()=>{
-    const rows=filterRows();
-    const tbody=document.querySelector("#recordRows");
-    if(tbody)tbody.innerHTML=rows.map(r=>`<tr><td>${escapeHtml(r.date)}</td><td>${escapeHtml(sections.find(s=>s[0]===r.module)?.[1]||r.module)}</td><td>${escapeHtml(r.title)}</td><td>${escapeHtml(r.location)}</td><td>${escapeHtml(r.responsible)}</td><td><span class="badge ${r.status==="Open"?"open":r.status==="Closed"?"status closed":"status progress"}">${escapeHtml(r.status)}</span></td><td><button class="btn danger delete-record no-print" data-id="${r.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="7">No records available</td></tr>';
-  };
-  document.querySelector("#content").innerHTML=`<div class="toolbar no-print"><div><b>${filterModule?(sections.find(s=>s[0]===filterModule)?.[1]||"Module"):"All Records"}</b></div><div class="action-row"><input class="search-box" id="recordSearch" placeholder="Search title, location, person or status"><button class="btn primary" id="addRecord">${tr("add")}</button></div></div>
-  <div class="card table-wrap"><table><thead><tr><th>Date</th><th>Module</th><th>Title</th><th>Location</th><th>Responsible</th><th>Status</th><th>Action</th></tr></thead>
-  <tbody id="recordRows"></tbody></table></div>`;
-  draw();
-  document.querySelector("#recordSearch").oninput=draw;
-  document.querySelector("#addRecord").onclick=()=>openForm(filterModule);
-  document.querySelectorAll(".delete-record").forEach(b=>b.onclick=()=>{if(confirm("Delete this record?")){state.records=state.records.filter(r=>r.id!==b.dataset.id);save();renderRecords(filterModule)}})
-}
-function openForm(module=""){
-  setPage(tr("newRecord"));
-  document.querySelector("#content").innerHTML=`<div class="card"><form id="recordForm">
-    <div class="field"><label>Date *</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div>
-    <div class="field"><label>Module *</label><select name="module" required>${sections.map(s=>`<option value="${s[0]}" ${s[0]===(module||"hse")?"selected":""}>${s[1]}</option>`).join("")}</select></div>
-    <div class="field full"><label>Title / Observation *</label><input name="title" required></div>
-    <div class="field"><label>Location / Area *</label><input name="location" required></div>
-    <div class="field"><label>Responsible Person *</label><input name="responsible" required></div>
-    <div class="field"><label>Status</label><select name="status"><option>Open</option><option>In Progress</option><option>Closed</option></select></div>
-    <div class="field"><label>Due Date</label><input name="dueDate" type="date"></div>
-    <div class="field full"><label>Corrective / Preventive Action</label><textarea name="action"></textarea></div>
-    <div class="field full"><label>Photos</label><input name="photos" type="file" accept="image/*" multiple></div>
-    <div class="field full" style="grid-auto-flow:column;justify-content:start"><button class="btn primary" type="submit">Save Record</button><button class="btn" type="button" id="cancelForm">Cancel</button></div>
-  </form></div>`;
-  document.querySelector("#cancelForm").onclick=()=>renderRecords(module);
-  document.querySelector("#recordForm").onsubmit=async e=>{
-    e.preventEvent?.();
-    e.preventDefault();
-    const fd=new FormData(e.currentTarget);const photos=[];
-    const files=fd.getAll("photos");for(const f of files){if(f&&f.size&&f.size<1500000){photos.push(await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)}))}}
-    state.records.push({id:crypto.randomUUID(),date:fd.get("date"),module:fd.get("module"),title:fd.get("title"),location:fd.get("location"),responsible:fd.get("responsible"),status:fd.get("status"),dueDate:fd.get("dueDate"),action:fd.get("action"),photos});
-    save();renderRecords(fd.get("module"));
-  };
-}
-function renderReports(){
-  setPage(tr("reports"));
-  document.querySelector("#content").innerHTML=`<div class="grid stats">
-    <div class="card"><b>${state.records.length}</b><span>Total records</span></div><div class="card"><b>${state.records.filter(r=>r.status==="Closed").length}</b><span>Closed</span></div>
-  </div><div class="card" style="margin-top:14px"><div class="toolbar"><div class="table-title"><img class="report-logo" src="cggc-logo.png" alt="CGGC"><div><b>${escapeHtml(state.projectName)}</b><br><small>HSE Management Report</small></div></div><div><button class="btn no-print" id="jsonBtn">Backup JSON</button> <button class="btn no-print" id="csvBtn">${tr("export")}</button> <button class="btn primary no-print" id="printBtn">${tr("print")}</button></div></div>
-  <div class="table-wrap"><table><thead><tr><th>Module</th><th>Records</th><th>Open</th><th>Closed</th></tr></thead><tbody>${sections.map(s=>{const rs=state.records.filter(r=>r.module===s[0]);return `<tr><td>${s[1]}</td><td>${rs.length}</td><td>${rs.filter(r=>r.status==="Open").length}</td><td>${rs.filter(r=>r.status==="Closed").length}</td></tr>`}).join("")}</tbody></table></div></div>`;
-  document.querySelector("#csvBtn").onclick=exportCSV;
-  document.querySelector("#jsonBtn").onclick=exportBackup;
-  document.querySelector("#printBtn").onclick=()=>window.print();
-}
-function exportCSV(){
-  const cols=["date","module","title","location","responsible","status","dueDate","action"];
-  const csv=[cols.join(","),...state.records.map(r=>cols.map(c=>'"'+String(r[c]||"").replaceAll('"','""')+'"').join(","))].join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="bhpp-hse-records.csv";a.click();URL.revokeObjectURL(a.href);
-}
-function exportBackup(){
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bhpp-hse-backup.json";a.click();URL.revokeObjectURL(a.href);
-}
-function renderSettings(){
-  setPage(tr("settings"));
-  document.querySelector("#content").innerHTML=`<div class="card" style="max-width:720px"><h3>System Settings</h3>
-  <form><div class="field"><label>User Role</label><select id="role"><option ${state.role?.includes("Owner")?"selected":""}>Owner / Super Admin</option><option ${state.role==="HSE Manager"?"selected":""}>HSE Manager</option><option ${state.role==="Supervisor"?"selected":""}>Supervisor</option><option ${state.role==="Viewer"?"selected":""}>Viewer</option></select></div>
-  <div class="field"><label>Project</label><input value="${escapeHtml(state.projectName||"Bala Hydro Power Project")}" id="projectName"></div>
-  <div class="field full"><b>Logo status</b><img src="cggc-logo.png" alt="CGGC" style="height:70px;object-fit:contain"><p>Cleaned and prepared from the supplied CGGC image.</p></div>
-  <div class="field full action-row"><button class="btn primary" type="button" id="saveSettings">Save Settings</button><button class="btn" type="button" id="backupBtn">Download Backup</button><button class="btn" type="button" id="restoreBtn">Restore Backup</button><input type="file" id="restoreFile" accept="application/json" hidden></div></form></div>`;
-  document.querySelector("#saveSettings").onclick=()=>{state.role=document.querySelector("#role").value;state.projectName=document.querySelector("#projectName").value;save();alert("Settings saved");renderDashboard()};
-  document.querySelector("#backupBtn").onclick=exportBackup;
-  document.querySelector("#restoreBtn").onclick=()=>document.querySelector("#restoreFile").click();
-  document.querySelector("#restoreFile").onchange=async e=>{
-    try{const restored=JSON.parse(await e.target.files[0].text());if(!Array.isArray(restored.records))throw new Error("Invalid backup");state=restored;save();alert("Backup restored");showPage("dashboard")}catch(err){alert("Could not restore backup")}
-  };
-}
-function updateOnline(){
-  const el=document.querySelector("#onlineStatus");el.textContent=navigator.onLine?"Online":"Offline";el.className="badge "+(navigator.onLine?"":"open");
-}
-document.querySelector("#language").onchange=()=>{
-  state.language=document.querySelector("#language").value;save();
-  document.querySelector("html").lang=state.language==="ur"?"ur":state.language==="zh"?"zh":"en";
-  document.querySelector("body").dir=state.language==="ur"?"rtl":"ltr";
-  renderNav();showPage(document.querySelector(".nav button.active")?.dataset.page||"dashboard");
-};
-document.querySelector("#menuBtn").onclick=()=>document.querySelector("#app").classList.toggle("menu-open");
-document.querySelector("#syncBtn").onclick=()=>{save();alert(navigator.onLine?"Local records are ready. Cloud sync is not configured.":"You are offline. Records remain saved locally.")};
-window.addEventListener("online",updateOnline);window.addEventListener("offline",updateOnline);
-document.querySelector("#language").value=state.language||"en";
-document.querySelector("html").lang=state.language||"en";
-document.querySelector("body").dir=state.language==="ur"?"rtl":"ltr";
-renderNav();renderDashboard();updateOnline();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"));
-</script>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <dialog id="recordDialog" class="record-dialog">
+    <form id="recordForm">
+      <div class="dialog-heading">
+        <div><p class="eyebrow" data-i18n="recordEyebrow">BHPP · HSE RECORD</p><h2 id="dialogTitle">نیا HSE ریکارڈ</h2></div>
+        <button type="button" class="icon-button close-dialog" id="closeDialog" aria-label="بند کریں">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="field field-wide"><span data-i18n="hseModule">HSE Module</span> <span class="required">*</span>
+          <select id="recordModule" required></select>
+        </label>
+        <label class="field"><span data-i18n="category">Category</span> <span class="required">*</span>
+          <select id="recordCategory" required></select>
+        </label>
+        <label class="field"><span data-i18n="activity">Activity</span>
+          <input id="recordActivity" maxlength="160" data-i18n-placeholder="activityPlaceholder" placeholder="مثلاً Daily site inspection">
+        </label>
+        <label class="field"><span data-i18n="status">Status</span> <span class="required">*</span>
+          <select id="recordStatus" required></select>
+        </label>
+        <label class="field"><span data-i18n="riskLevel">Risk Level</span>
+          <select id="recordRisk"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+        </label>
+        <label class="field"><span data-i18n="date">تاریخ / Date</span> <span class="required">*</span>
+          <input id="recordDate" type="date" required>
+        </label>
+        <label class="field"><span data-i18n="time">وقت / Time</span>
+          <input id="recordTime" type="time">
+        </label>
+        <label class="field"><span>Project Site / سائٹ</span>
+          <select id="recordSite" required>
+            <option value="">Select site / سائٹ منتخب کریں</option>
+            <option value="dam-side">Dam Side</option><option value="power-house">Power House</option>
+            <option value="tunnel-underground">Tunnel & Underground</option><option value="crusher-plant">Crusher Plant</option>
+            <option value="switchyard">Switchyard</option><option value="other-areas">Other Project Areas</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="location">مقام / Location</span>
+          <input id="recordLocation" maxlength="140" data-i18n-placeholder="locationPlaceholder" placeholder="مثلاً Tunnel, powerhouse">
+        </label>
+        <label class="field"><span data-i18n="reporter">رپورٹ کرنے والا / Reporter</span>
+          <input id="recordReporter" maxlength="100" data-i18n-placeholder="namePlaceholder" placeholder="نام">
+        </label>
+        <div class="field field-wide" id="moduleFields"></div>
+        <label class="field field-wide"><span data-i18n="description">تفصیلات / Description</span>
+          <textarea id="recordDescription" rows="3" maxlength="3000" data-i18n-placeholder="descriptionPlaceholder" placeholder="مشاہدہ، کام یا مسئلے کی تفصیل درج کریں"></textarea>
+        </label>
+        <label class="field field-wide"><span data-i18n="correctiveAction">Corrective / Closure Action</span>
+          <textarea id="recordAction" rows="2" maxlength="2000" data-i18n-placeholder="actionPlaceholder" placeholder="اقدام، ذمہ دار شخص یا closure notes"></textarea>
+        </label>
+        <label class="field field-wide"><span data-i18n="attachments">تصاویر / Attachments</span>
+          <input id="recordImages" type="file" accept="image/*,video/mp4,video/webm" multiple>
+          <small class="field-hint" data-i18n="imageHelp">تصاویر 8 MB تک اور MP4 / WebM ویڈیو 20 MB تک محفوظ کی جا سکتی ہے۔</small>
+          <span id="existingImages" class="existing-images"></span>
+        </label>
+        <div class="field field-wide checklist-field" id="checklistField" hidden>
+          <span class="field-label" data-i18n="inspectionChecklist">Inspection checklist</span>
+          <p class="field-hint" data-i18n="checklistHelp">Fail منتخب کرنے پر ہر ناکام آئٹم کے لیے Unsafe Condition follow-up ریکارڈ بنے گا۔</p>
+          <div id="checklistItems" class="checklist-items"></div>
+        </div>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-outline" id="cancelDialog" data-i18n="cancel">منسوخ</button>
+        <button type="submit" class="button button-primary" data-i18n="saveRecord">ریکارڈ محفوظ کریں</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="record-dialog detail-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow" data-i18n="recordDetails">RECORD DETAILS</p><h2 id="detailTitle">ریکارڈ</h2></div><button class="icon-button close-dialog" id="closeDetails" aria-label="بند کریں">×</button></div>
+    <div id="detailContent"></div>
+    <section class="record-conversation" aria-label="HSE communication thread">
+      <h3>آفس / سائٹ جواب اور گفتگو</h3>
+      <div id="recordConversation" class="conversation-list"><p class="cloud-help">ابھی کوئی جواب موجود نہیں۔</p></div>
+      <label class="field">جواب / Reply
+        <textarea id="recordReplyText" rows="2" maxlength="2000" placeholder="جواب، ہدایات یا مزید معلومات درج کریں"></textarea>
+      </label>
+      <p class="field-hint">جواب اسی رپورٹ کے ساتھ محفوظ ہوگا۔ Cloud پر بھیجنے کے لیے منظور شدہ اکاؤنٹ اور کامیاب Sync ضروری ہے۔</p>
+      <button type="button" class="button button-primary" id="sendRecordReply">جواب محفوظ کریں</button>
+      <p class="form-error" id="recordReplyError" role="alert"></p>
+    </section>
+    <div class="dialog-actions"><button class="button button-outline" id="detailDelete" data-i18n="delete">حذف کریں</button><button class="button button-outline" id="detailEdit" data-i18n="edit">ترمیم کریں</button><button class="button button-primary" id="detailDone" data-i18n="close">بند کریں</button></div>
+  </dialog>
+  <dialog id="cloudDialog" class="record-dialog cloud-dialog">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">BHPP · CLOUD ACCOUNT</p><h2 id="cloudDialogTitle">Cloud setup / login</h2></div>
+      <button type="button" class="icon-button close-dialog" id="closeCloud" aria-label="Close">×</button>
+    </div>
+    <div id="cloudSetupPanel" class="cloud-panel">
+      <p class="cloud-help">Supabase Dashboard → Project Settings → API سے URL اور Publishable/Anon key یہاں داخل کریں۔ یہ information browser میں محفوظ ہوتی ہے، اور service-role key کبھی استعمال نہ کریں۔</p>
+      <label class="field">Supabase Project URL
+        <input id="supabaseUrl" type="url" placeholder="https://your-project.supabase.co">
+      </label>
+      <label class="field">Publishable / Anon key
+        <input id="supabaseKey" type="password" placeholder="eyJ...">
+      </label>
+      <p class="form-error" id="cloudSetupError"></p>
+      <button type="button" class="button button-primary" id="saveCloudConfig">Cloud connection save کریں</button>
+    </div>
+    <form id="cloudLoginForm" class="cloud-panel" hidden>
+      <p class="cloud-help" id="cloudUserInfo">Email اور password سے login کریں۔</p>
+      <label class="field">Email
+        <input id="cloudEmail" type="email" autocomplete="username" required>
+      </label>
+      <label class="field">Password
+        <input id="cloudPassword" type="password" autocomplete="current-password" minlength="6" required>
+      </label>
+      <p class="form-error" id="cloudError"></p>
+      <div class="dialog-actions cloud-actions">
+        <button type="button" class="button button-outline" id="cloudSignUp">Account بنائیں</button>
+        <button type="submit" class="button button-primary">Login</button>
+      </div>
+    </form>
+    <div id="cloudAccountPanel" class="cloud-panel" hidden>
+      <div class="cloud-account"><span class="cloud-status-icon">✓</span><div><strong id="cloudAccountEmail"></strong><small id="cloudAccountRole">Authenticated user</small></div></div>
+      <div class="sync-summary"><span><strong id="cloudSyncCount">0</strong><small>Local records</small></span><span><strong id="cloudSyncedCount">0</strong><small>Cloud records</small></span></div>
+      <p class="cloud-help">Sync سے local اور shared records merge ہوں گے۔ ایک record کو آخر میں کس device نے update کیا، اسے updated_at کے مطابق محفوظ رکھا جائے گا۔</p>
+      <p class="form-error" id="syncError"></p>
+      <section id="announcementAdminPanel" class="cloud-admin-users" hidden>
+        <div class="dialog-heading"><div><p class="eyebrow">OFFICE COMMUNICATION</p><h3>Send Site Announcement</h3></div></div>
+        <label class="field">عنوان / Title<input id="announcementTitle" maxlength="140" placeholder="HSE instruction / notice"></label>
+        <label class="field">پیغام / Message<textarea id="announcementBody" rows="3" maxlength="3000" placeholder="تمام متعلقہ سائٹس کے لیے ہدایات درج کریں"></textarea></label>
+        <label class="field">Target sites (comma-separated IDs). خالی چھوڑیں تو تمام سائٹس کو جائے گا
+          <input id="announcementSites" placeholder="dam-side, crusher-plant">
+        </label>
+        <p class="field-hint">Site IDs: dam-side, power-house, tunnel-underground, crusher-plant, switchyard, other-areas</p>
+        <p class="form-error" id="announcementError" role="alert"></p>
+        <button type="button" class="button button-primary" id="sendAnnouncement">Publish Announcement</button>
+      </section>
+      <section id="adminUsersPanel" class="cloud-admin-users" hidden>
+        <div class="dialog-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h3>Site User Approval</h3></div><button type="button" class="button button-outline" id="refreshAdminUsers">Refresh</button></div>
+        <p class="cloud-help">صرف Root Admin نئے صارفین کو منظور کرے اور ان کا کردار مقرر کرے۔ Reporter زیرِ التوا اکاؤنٹ ہے۔</p>
+        <p class="form-error" id="adminUsersError" role="alert"></p>
+        <div id="adminUsersList" class="admin-users-list"><p class="cloud-help">صارفین کی فہرست لوڈ نہیں ہوئی۔</p></div>
+      </section>
+      <div class="dialog-actions cloud-actions">
+        <button type="button" class="button button-outline" id="changeCloudConfig">Setup تبدیل کریں</button>
+        <button type="button" class="button button-outline" id="syncNow">Sync now</button>
+        <button type="button" class="button button-primary" id="cloudLogout">Logout</button>
+      </div>
+    </div>
+  </dialog>
+  <input id="importInput" type="file" accept="application/json,.json" hidden>
+  <script src="./vendor/supabase.js"></script>
+  <script src="./app.js?v=25-10-4" defer></script>
 </body>
 </html>

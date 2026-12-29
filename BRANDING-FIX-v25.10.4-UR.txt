@@ -1,0 +1,11 @@
+BHPP-CGGC HSE · برانڈنگ اور انٹرفیس اصلاح v25.10.4
+
+- صارف کی فراہم کردہ اصل CGGC لوگو فائل ہی استعمال کی گئی ہے۔
+- ایپ کے اوپری ہیڈر میں CGGC لوگو نمایاں ہے۔
+- لوگو کے ساتھ صرف مختصر نام BHPP-CGGC HSE رکھا گیا ہے۔
+- اضافی ذیلی برانڈنگ، بار بار لوگو اور بڑا Welcome/Slogan بینر ہٹا دیا گیا ہے۔
+- App Launcher، Android/iOS icon assets میں بھی CGGC لوگو شامل ہے۔
+- موبائل اور ڈیسک ٹاپ ہیڈر Responsive رکھا گیا ہے۔
+- صارف کی مکمل 20 حصوں والی Master Specification اسی ZIP میں شامل ہے۔
+
+نوٹ: Master Specification کو شامل کرنا تمام درج شدہ فیچرز کے مکمل نفاذ یا Live Production Verification کا ثبوت نہیں ہے۔ باقی کام RELEASE-STATUS-v25.10.4.txt میں درج ہے۔

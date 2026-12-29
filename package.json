@@ -1,0 +1,17 @@
+{
+  "name": "cggc-bhpp-hse",
+  "version": "25.10.2",
+  "description": "BHPP-CGGC Hydropower Project HSE Progressive Web App",
+  "main": "app.js",
+  "scripts": {
+    "test": "node qa-static-check.js",
+    "check:syntax": "node --check app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

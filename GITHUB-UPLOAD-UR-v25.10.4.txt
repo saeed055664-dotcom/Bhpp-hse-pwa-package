@@ -1,0 +1,11 @@
+GitHub میں v25.10.4 اپلوڈ کرنے کا آسان طریقہ
+
+1. پہلے اپنے موجودہ GitHub Repository کا Backup ڈاؤن لوڈ کریں۔
+2. اس ZIP کو کمپیوٹر پر Extract کریں۔
+3. Extract شدہ فولڈر کے اندر کی تمام فائلیں اور فولڈرز Repository کے Root میں اپلوڈ کریں۔
+4. vendor فولڈر کو مکمل طور پر ساتھ رکھیں۔
+5. GitHub میں Commit changes کریں۔
+6. Settings → Pages میں موجودہ deployment branch اور root folder کی ترتیب برقرار رکھیں۔
+7. Deployment کے بعد HTTPS App کھول کر موبائل اور کمپیوٹر پر لوگو/ہیڈر دیکھیں۔
+
+اہم: Live Supabase میں Base Schema دوبارہ نہ چلائیں۔ SQL migrations پہلے Backup، جائزے اور مجاز Admin کی منظوری کے بعد ہی چلائیں۔

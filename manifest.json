@@ -1,13 +1,32 @@
 {
-  "name": "BHPP HSE Management System",
-  "short_name": "BHPP HSE",
-  "description": "Bala Hydropower Project HSE Management System",
+  "name": "BHPP-CGGC HSE",
+  "short_name": "BHPP-CGGC",
+  "description": "BHPP-CGGC HSE Department Management App",
+  "lang": "ur",
+  "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#edf1ed",
-  "theme_color": "#12372a",
+  "background_color": "#f4f7f5",
+  "theme_color": "#102a24",
   "icons": [
-    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

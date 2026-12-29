@@ -1,0 +1,41 @@
+PASS exactly 14 top-level modules
+PASS Good Observation category retained
+PASS Bad Observation category retained
+PASS Daily HSE Logbook retained
+PASS central Corrective Action category exists
+PASS activity/tool inspection templates exist
+PASS failed inspection follow-ups use central incident/action register
+PASS inspection labels are preserved in saved records
+PASS no duplicate HTML IDs
+PASS manifest has app name
+PASS manifest has 192/512 icons
+PASS PWA manifest linked
+PASS service worker cache is v25.10.4
+PASS app.js cache ref is v25.10.4
+PASS styles cache ref is v25.10.4
+PASS per-record conversation UI exists
+PASS conversation entries retain author and timestamp
+PASS official CGGC logo is prominent in the top header
+PASS duplicate sidebar and hero CGGC logos removed
+PASS CGGC icon files exist
+PASS office announcement panel and publish control exist
+PASS site announcements render on dashboard
+PASS admin user phone metadata supported
+PASS additive site-scoped security migration included
+PASS office record updates cannot reassign owner or site outside root Admin
+PASS WhatsApp direct contact links available
+PASS SMS and call links available
+PASS announcement sharing available
+PASS contact directory has WhatsApp, SMS, and call actions
+PASS native share or clipboard fallback for contacts
+PASS new reports capture signed-in submitter identity and contact
+PASS record details show submitter contact actions
+PASS editing a record preserves original submitter identity
+PASS private evidence bucket matches accepted video formats and 20 MB limit
+PASS private evidence storage policies enforce owner and office access
+PASS evidence uploads remain under original report owner folder
+PASS announcement read receipts are loaded for signed-in user
+PASS announcement reads are inserted without replacing original timestamps
+PASS office announcement cards show aggregate read counts
+PASS read receipt counts are paginated with stable ordering
+Modules: 14; Checks: 40; Failures: 0

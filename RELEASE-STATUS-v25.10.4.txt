@@ -1,0 +1,24 @@
+BHPP-CGGC HSE v25.10.4
+GitHub Deployment Candidate · Branding and Master Specification Bundle
+
+VERIFIED IN THIS PACKAGE
+- Original CGGC logo asset supplied by the user is used in the top application header.
+- Header identity is one prominent logo plus one compact BHPP-CGGC HSE label.
+- Repeated brand logo placements and the large welcome slogan banner are hidden.
+- PWA launcher icon files use the original CGGC logo.
+- User's complete 20-part master specification is included unchanged.
+- Existing 14 HSE modules and previous application functions are retained.
+- Static QA suite has been updated for the v25.10.4 cache version; actual result is in QA-RESULT-v25.10.4.txt.
+
+NOT CERTIFIED AS LIVE / PRODUCTION
+- Inclusion of the specification does not mean every requested feature is implemented.
+- Live Supabase migrations, RLS and Storage tests with separate real accounts are not certified.
+- Real Android, iPhone and Windows end-to-end tests are not certified.
+- SMS OTP, push notifications, full profile photo upload, offline/cloud conflict testing, and native PDF/Word/Excel export remain subject to further implementation or provider setup.
+- GitHub repository has not been modified or deployed automatically.
+
+SAFE DEPLOYMENT
+- Back up the current repository first.
+- Do not rerun the existing base supabase-schema.sql on the live project.
+- Review migrations and back up the database before authorized application.
+- Never put a service_role secret in frontend code or GitHub.

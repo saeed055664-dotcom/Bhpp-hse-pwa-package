@@ -1,0 +1,43 @@
+BHPP-CGGC HSE v24.8.1 | GitHub Update
+=====================================
+
+اس پیکج میں صرف ایپ کی نئی، باہم مطابقت رکھنے والی فائلیں شامل ہیں۔
+اسے موجودہ GitHub repository کے main/root فولڈر میں اپ ڈیٹ کے طور پر استعمال کریں۔
+
+Replace / Upload these root files:
+index.html
+app.js
+styles.css
+service-worker.js
+manifest.json
+icon.svg
+icon-192.png
+icon-512.png
+apple-touch-icon.png
+cggc-logo.png
+energy-china-logo.png
+
+Also upload folder and file:
+vendor/supabase.js
+
+IMPORTANT:
+- موجودہ .github فولڈر، README، package files، اور Supabase SQL فائلیں delete نہ کریں۔
+- Supabase migration دوبارہ نہ چلائیں؛ یہ پہلے کامیابی سے چل چکی ہے۔
+- Service-role key کبھی ایپ میں نہ ڈالیں۔ صرف Supabase publishable/anon key استعمال کریں۔
+- یہ code-review / QA build ہے، live production acceptance نہیں۔
+- 14 modules، approval controls، assigned-site access، site_id sync اور private image-storage code شامل ہیں۔
+- حقیقی Supabase login، Storage bucket 'hse-evidence'، image upload/download، مختلف user roles، اور Android/Windows/iPhone tests ابھی باقی ہیں۔
+- ویڈیو اپ لوڈ اس ریلیز میں شامل نہیں۔
+
+اس ورژن کے بعد browser cache صاف کرنے یا PWA کو بند کرکے دوبارہ کھولنے کی ضرورت پڑ سکتی ہے۔
+
+
+ورژن 25.2.0: 14 مرکزی ماڈیولز کی Master Instruction کے مطابق ترتیب، متعلقہ categories اور module-specific fields میں توسیع، اور پرانے ماڈیول ناموں کے ریکارڈز کی محفوظ mapping شامل ہے۔ پرانے record IDs اور باقی ریکارڈ ڈیٹا برقرار رکھا گیا ہے۔
+
+ورژن 25.3 میں شامل تبدیلی:
+- HSE ریکارڈ کے ساتھ تصاویر کے علاوہ MP4 اور WebM ویڈیو evidence بھی منسلک کی جا سکتی ہے۔
+- تصویر کی حد 8 MB اور ویڈیو کی حد 20 MB رکھی گئی ہے۔
+- ریکارڈ کی تفصیل میں ویڈیو براہ راست controls کے ساتھ دیکھی جا سکتی ہے۔
+- JSON backup/import میں ویڈیو evidence بھی برقرار رہے گی۔
+- یہ تبدیلی موجودہ ریکارڈ، 14 ماڈیولز اور موجودہ ڈیٹا بیس ڈھانچے کو تبدیل یا حذف نہیں کرتی۔
+- Cloud storage اور مختلف صارفین کے درمیان ویڈیو sync کی عملی آزمائش ابھی باقی ہے؛ اس build کو مکمل A-to-Z منظوری نہ سمجھا جائے۔

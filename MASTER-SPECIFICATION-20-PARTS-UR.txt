@@ -1,0 +1,507 @@
+# BHPP-CGGC HSE
+## Complete Integrated HSE Management Application
+
+### بنیادی ہدف
+
+موجودہ BHPP-CGGC HSE ایپ کو مکمل، مربوط، محفوظ اور پروفیشنل HSE Department Management System میں تبدیل کرنا ہے۔
+
+ایپ کے ذریعے آفس، سائٹ، HSE ٹیم، Senior Management اور Admin کے تمام کام ایک ہی پلیٹ فارم پر انجام پائیں۔
+
+Health، Safety اور Environment کے کسی اہم شعبے، سرگرمی، ریکارڈ یا ورک فلو کو نظر انداز نہ کیا جائے۔
+
+---
+
+# حصہ 1: ایپ کا بنیادی ڈھانچہ
+
+1. موجودہ ایپ کو ہی بہتر بنایا جائے، نئی غیر ضروری ایپ نہ بنائی جائے۔
+2. موجودہ 14 بنیادی ماڈیولز کی اندرونی ساخت برقرار رکھی جائے۔
+3. کسی فیچر کو صرف ماڈیولز کے نام کی وجہ سے محدود نہ کیا جائے۔
+4. Admin کو تمام متعلقہ نام، شعبے، Categories اور Activities تبدیل کرنے کا اختیار ہو۔
+5. نئے شعبے اور کام شامل کیے جا سکیں۔
+6. غیر ضروری حصے Hide یا Disable کیے جا سکیں۔
+7. کسی حصے کو Disable کرنے سے اس کا پرانا ریکارڈ حذف نہ ہو۔
+8. ایک ہی کام کے لیے دو الگ الگ نظام نہ بنائے جائیں۔
+9. ہر فیچر اپنی متعلقہ جگہ پر ہو اور دوسرے فیچرز سے مربوط ہو۔
+
+# حصہ 2: مکمل HSE Coverage
+
+سسٹم میں درج ذیل تمام شعبوں کی ضروریات شامل ہوں:
+
+- Health and Occupational Safety
+- Environmental Management
+- PPE Management
+- Electrical Safety
+- Mechanical Safety
+- Civil and Construction Safety
+- Tunnelling and Underground Safety
+- Commissioning Safety
+- Work at Height
+- Excavation and Confined Space
+- Welding and Gas Cutting
+- Lifting Operations
+- Scaffolding and Ladder Safety
+- Equipment and Tools
+- Vehicles and Mobile Plant
+- Warehouse and Material Management
+- PTW and Isolation
+- Risk Assessment and Method Statements
+- Training and TBT
+- Emergency, Fire and Rescue
+- Incident and Near Miss
+- Good and Bad Observations
+- Corrective Actions
+- HSE Audit and Reporting
+
+چار بنیادی Safety Pillars بھی مربوط ہوں:
+
+1. People Safety
+2. Equipment, Tools, Vehicles and Machinery Safety
+3. Material and Warehouse Safety
+4. Work Activity and Operational Safety
+
+ہر شعبے کا متعلقہ ریکارڈ، فارم، چیک لسٹ اور رپورٹ ایک دوسرے سے منسلک ہو۔
+
+# حصہ 3: مکمل Customization
+
+Admin کو اختیار ہو:
+
+- Module/Section Name تبدیل کرنا
+- Department شامل کرنا
+- Activity شامل یا تبدیل کرنا
+- Site اور Sub-Area شامل کرنا
+- Inspection Categories تبدیل کرنا
+- Checklist میں سوالات شامل یا تبدیل کرنا
+- Risk Categories ترتیب دینا
+- Status Names تبدیل کرنا
+- غیر ضروری Categories بند کرنا
+- نئے Tools اور Equipment شامل کرنا
+
+Customization کے باوجود:
+
+- Dashboard کی ترتیب خراب نہ ہو۔
+- پرانا ڈیٹا محفوظ رہے۔
+- Search اور Filters درست کام کریں۔
+- رپورٹس صحیح Categories میں جائیں۔
+- دوسرے فیچرز کے ساتھ Integration برقرار رہے۔
+
+اندرونی Database IDs مستقل رہیں۔ صرف ظاہری نام تبدیل ہوں۔
+
+# حصہ 4: User Registration and Identity
+
+فون نمبر کے ذریعے نئے یوزرز شامل کرنے کا نظام ہو۔
+
+ہر یوزر کی معلومات:
+
+- مکمل نام
+- پروفائل تصویر
+- فون نمبر
+- عہدہ
+- متعلقہ سائٹ
+- User ID
+- User Role
+- Approval Status
+
+ہر رپورٹ کے ساتھ یوزر کی شناخت خودکار طور پر شامل ہو۔
+
+یوزر کی تصویر اور معلومات اس کی اجازت کے مطابق آفس کو نظر آئیں۔
+
+# حصہ 5: Admin and Access Control
+
+سسٹم میں:
+
+- Main Admin
+- Additional Admin
+- HSE Office Users
+- Senior In-charge
+- Site Safety Officers
+- Approved Site Reporters
+
+کے الگ اختیارات ہوں۔
+
+Main Admin دوسرے شخص کو Admin بنا سکے۔
+
+Admin:
+- یوزرز شامل کرے۔
+- منظوری دے۔
+- غیر فعال کرے۔
+- Site Access مقرر کرے۔
+- Roles تبدیل کرے۔
+- Permissions کنٹرول کرے۔
+
+Site Reporters صرف اپنی اجازت کے مطابق ڈیٹا دیکھ سکیں۔
+
+مجاز Office Users تمام سائٹس کا ڈیٹا دیکھ سکیں۔
+
+# حصہ 6: Site Reporting
+
+سائٹ سے آنے والی ہر رپورٹ میں مکمل تفصیل ہو:
+
+- Sender Name
+- Profile Photo
+- Phone/User ID
+- Site Name
+- Sub-Area
+- Exact Work Location
+- Date and Time
+- Shift
+- Activity
+- Hazards
+- Risk Level
+- Safety Controls
+- PTW
+- RA/HIRA/JSA
+- Method Statement
+- PPE
+- Equipment and Tools
+- Emergency Arrangements
+- Rescue Plan
+- Photos and Videos
+- Required Action
+
+رپورٹ کی نوعیت کے مطابق فارم میں متعلقہ معلومات ظاہر ہوں۔
+
+# حصہ 7: Office Control Room
+
+آفس کے کمپیوٹر پر مرکزی HSE Control Room Dashboard ہو۔
+
+اس میں:
+
+- New Submissions
+- Pending Sync
+- Received Reports
+- Observations
+- Inspections
+- PTW
+- Daily HSE Logbook
+- Incidents
+- Near Miss
+- Corrective Actions
+- Training
+- PPE
+- Equipment
+- Vehicles
+- Environmental Reports
+- Site Performance
+- HSE KPI
+
+دکھائی دیں۔
+
+ہر سائٹ کا الگ ریکارڈ اور تمام سائٹس کا مجموعی Dashboard دستیاب ہو۔
+
+# حصہ 8: Two-Way Communication
+
+آفس اور سائٹ کے درمیان مکمل رابطے کا نظام ہو۔
+
+### آفس سے سائٹ
+
+- HSE Instructions
+- Safety Alerts
+- Announcements
+- Emergency Messages
+- Inspection Instructions
+- Corrective Action Requests
+- Training Instructions
+- Documents
+- Checklists
+
+### سائٹ سے آفس
+
+- Observations
+- Inspection Reports
+- Activity Reports
+- Incident Reports
+- Photos
+- Videos
+- Corrective Action Evidence
+
+### Reply System
+
+ہر رپورٹ کے اندر Reply کا آپشن ہو۔
+
+آفس:
+- Accept
+- Reject with Reason
+- Request More Information
+- Return for Correction
+- Assign Action
+- Set Due Date
+- Verify
+- Close
+
+سائٹ:
+- Reply
+- Submit Correction
+- Upload New Evidence
+- Update Action Status
+
+ہر گفتگو ایک ہی رپورٹ کے اندر محفوظ ہو۔
+
+Conversation History میں نام، وقت اور کارروائی واضح ہو۔
+
+# حصہ 9: Notifications
+
+Senior In-charge کے پیغامات متعلقہ یوزرز کے Dashboard پر نظر آئیں۔
+
+Push Notifications جہاں سپورٹ ہوں وہاں موبائل اور کمپیوٹر پر بھی آئیں۔
+
+نئی رپورٹ، آفس کا جواب، واپس کی گئی رپورٹ اور اہم کارروائی کی اطلاع متعلقہ یوزر کو ملے۔
+
+# حصہ 10: Risk Assessment
+
+Activity اور Hazards کے مطابق Risk Level خودکار طور پر تجویز ہو:
+
+- Low
+- Medium
+- High
+- Critical
+
+Risk Assessment میں:
+
+- Hazard
+- Consequence
+- Likelihood
+- Existing Controls
+- Initial Risk
+- Additional Controls
+- Residual Risk
+
+موجود ہوں۔
+
+مجاز HSE Officer تجویز کردہ Risk Level کی تصدیق یا تبدیلی کر سکے۔
+
+# حصہ 11: Inspection System
+
+ہر Activity، Tool اور Equipment کے لیے مختصر متعلقہ Inspection Form ہو۔
+
+مثلاً Grinding Machine:
+
+1. Physical Condition
+2. Cable and Plug
+3. Earthing
+4. Safety Guard
+5. Switch Condition
+6. Visible Damage
+7. PPE Requirements
+8. Safe for Use
+
+Inspection کے ساتھ:
+
+- Green Tag
+- Red Tag
+- Pending Inspection
+
+کا انتظام ہو۔
+
+تصویر اپ لوڈ کرنے کی جگہ موجود ہو۔
+
+Red Tag کی صورت میں Equipment کے استعمال پر پابندی ہو۔
+
+مرمت، Re-Inspection اور Authorized Release کا ریکارڈ محفوظ ہو۔
+
+Checklist میں ضرورت کے مطابق سات سے آٹھ یا اس سے زیادہ متعلقہ Points رکھے جا سکیں۔
+
+Admin اپنی Checklists بنا اور اپ ڈیٹ کر سکے۔
+
+# حصہ 12: PPE, Equipment, Vehicles and Warehouse
+
+### PPE
+- Stock
+- Issue
+- Return
+- Inspection
+- Replacement
+- Condition
+- Responsible Person
+
+### Equipment
+- Equipment Register
+- Tool Inspection
+- Green/Red Tag
+- Defect Reporting
+- Repair
+- Re-Inspection
+- Release Approval
+
+### Vehicles
+- Vehicle Register
+- Pre-Start Inspection
+- Driver Authorization
+- Defect Reporting
+- Maintenance
+- Repair and Clearance
+
+### Warehouse
+- Material Receiving
+- Inspection
+- Acceptance
+- Quarantine
+- Rejection
+- Storage
+- Material Handling
+- Disposal
+
+ہر چیز کی مکمل History محفوظ ہو۔
+
+# حصہ 13: Daily HSE Logbook
+
+ہر سائٹ کی روزانہ Logbook میں:
+
+- Morning Briefing
+- Daily Inspections
+- PTW Issued/Suspended/Closed
+- Good Observations
+- Bad Observations
+- Unsafe Acts
+- Unsafe Conditions
+- Incidents
+- Near Misses
+- Corrective Actions
+- TBT
+- Training Attendance
+- Emergency Events
+- Evening Handover
+
+شامل ہوں۔
+
+# حصہ 14: Corrective Action System
+
+ہر مسئلے کے ساتھ:
+
+- Description
+- Evidence
+- Responsible Person
+- Assigned By
+- Due Date
+- Action Status
+- Completion Evidence
+- Verification
+- Closure Approval
+
+موجود ہو۔
+
+ایک مرکزی Corrective Action Register ہو تاکہ ایک ہی مسئلے کے لیے مختلف جگہوں پر ڈپلیکیٹ ریکارڈ نہ بنیں۔
+
+# حصہ 15: Site Structure
+
+Dashboard پر یہ بنیادی سائٹس ہوں:
+
+1. Dam Side
+2. Power House
+3. Tunnel & Underground
+4. Crusher Plant
+5. Switchyard
+6. Other Project Areas
+
+ہر سائٹ کے اندر متعلقہ Sub-Areas ہوں۔
+
+Admin نئی سائٹ اور Sub-Area شامل، تبدیل یا غیر فعال کر سکے۔
+
+تمام رپورٹس صحیح Site اور Location سے منسلک ہوں۔
+
+# حصہ 16: Cloud, Offline and Data Protection
+
+سسٹم میں:
+
+- Cloud Database
+- Online Reporting
+- Offline Data Entry
+- Automatic Synchronization
+- Photo and Video Evidence
+- Duplicate Prevention
+- Sync Status
+- Backup
+- Record History
+
+موجود ہوں۔
+
+Offline رپورٹ کو Pending Sync دکھایا جائے۔
+
+Cloud پر کامیاب محفوظ ہونے کے بعد ہی اسے Synced دکھایا جائے۔
+
+پہلے سے موجود Database، Records اور Evidence محفوظ رکھے جائیں۔
+
+# حصہ 17: Mobile and Desktop Application
+
+ایپ Responsive PWA ہو۔
+
+Android، iPhone، Windows 10/11، Laptop اور Desktop پر جانچی جائے۔
+
+آسان App Link سے Install کیا جا سکے۔
+
+جہاں براؤزر سپورٹ کرے وہاں Install App کا آپشن سامنے آئے۔
+
+Mobile اور Desktop دونوں پر:
+
+- Dashboard
+- Forms
+- Uploads
+- Notifications
+- Reports
+- Navigation
+
+درست کام کریں۔
+
+# حصہ 18: HSE Reports and KPI
+
+رپورٹس:
+
+- Daily
+- Weekly
+- Monthly
+- Site-wise
+- Department-wise
+- Contractor-wise
+- Observation
+- Inspection
+- PTW
+- Incident
+- Training
+- PPE
+- Equipment
+- Corrective Action
+- Environment
+- HSE KPI
+
+CGGC Logo اور Branding کے ساتھ Export اور Print کا انتظام ہو۔
+
+# حصہ 19: Branding and Interface
+
+اصل CGGC Logo استعمال ہو۔
+
+- App Header میں اصل CGGC Logo نمایاں ہو۔
+- BHPP-CGGC HSE کا نام مختصر اور صاف ہو۔
+- App Launcher Icons میں CGGC Logo ہو۔
+- Duplicate Logos اور غیر ضروری بڑے Headings نہ ہوں۔
+- موبائل Dashboard Compact اور Professional ہو۔
+- Navigation آسان ہو۔
+- غیر ضروری Cards اور Duplicate Sections ختم ہوں۔
+
+# حصہ 20: Final Audit and Delivery
+
+حتمی ڈیلیوری سے پہلے مکمل جانچ:
+
+1. تمام ضروری فیچرز کی موجودگی۔
+2. Duplicate Features کا خاتمہ۔
+3. تمام Forms کی جانچ۔
+4. تمام Workflows کی جانچ۔
+5. User Roles and Permissions۔
+6. Office/Site Communication۔
+7. Reply and Conversation History۔
+8. Inspection and Tagging۔
+9. Corrective Action Closure۔
+10. Cloud Synchronization۔
+11. Offline Functionality۔
+12. Data Preservation۔
+13. Mobile Compatibility۔
+14. Desktop Compatibility۔
+15. Branding and Icons۔
+16. Reports and Export۔
+17. Security and Access Control۔
+
+حتمی فائل ایک ہی مکمل ZIP میں دی جائے۔
+
+ZIP میں تمام ضروری HTML، CSS، JavaScript، Manifest، Service Worker، Icons، Logos، Vendor Files، Configuration اور Installation Instructions شامل ہوں۔
+
+کوئی الگ Icon ZIP یا Integration ZIP نہ ہو۔
+
+نامکمل فیچر کو مکمل ظاہر نہ کیا جائے۔

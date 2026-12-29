@@ -1,0 +1,18 @@
+BHPP-CGGC HSE v25.5 - Ordered Observation and Quick-Access Update
+
+Changes in this update:
+1. Good Observation and Bad Observation are grouped under Incident, Near Miss & Medical Management.
+2. Unsafe Act, Unsafe Condition, Near Miss, Incident and medical categories remain in the same reporting module.
+3. Daily HSE Logbook is grouped under HSE Reporting & KPI.
+4. Dashboard quick-access buttons now point to the exact current module names and categories for Inspection, PTW and TBT.
+5. Service-worker cache version updated to v25.5 so browsers can fetch the new files.
+
+GitHub update:
+Replace these three files in the repository root with the same files from this package:
+- app.js
+- index.html
+- service-worker.js
+Commit the changes to branch main. Cloudflare Builds should deploy automatically.
+Then open the Worker URL and press Ctrl+F5.
+
+This is an ordered incremental update, not a claim that all 20 project instruction parts are complete.

@@ -1,0 +1,27 @@
+BHPP-CGGC HSE v25.10.3
+GitHub Deployment Candidate — Release Status
+
+VERIFIED IN THIS PACKAGE
+- Exactly 14 top-level HSE modules retained.
+- 38/38 static QA checks pass.
+- app.js passes Node.js syntax validation.
+- PWA manifest, service worker and local vendor Supabase client are present.
+- Contact links, record conversations, office announcements, evidence policy SQL and read receipt logic are covered by static checks.
+- Original submitter identity is preserved when an existing report is edited.
+- Private evidence bucket SQL allows configured image/video MIME types and sets 20 MB file limit.
+
+NOT CERTIFIED AS LIVE / PRODUCTION
+- SQL migrations have not been applied to live Supabase by this package build.
+- No successful live multi-account RLS/Storage test is claimed.
+- No real device end-to-end test is claimed for Android, iPhone or Windows.
+- Offline/cloud conflict resolution and cross-device synchronization need live testing.
+- SMS OTP and push notifications need external provider configuration.
+- Profile photo upload workflow is not complete; avatar display depends on available avatar_url.
+- Native PDF/Word/Excel export is not certified as complete.
+- GitHub repository has not been modified or deployed automatically by this package build.
+
+SAFE DEPLOYMENT RULES
+- Back up the current GitHub repository first.
+- Do not rerun supabase-schema.sql on the existing live Supabase project.
+- Review and run SECURITY-AND-MESSAGING-MIGRATION-v25.8.sql only once, then STORAGE-BUCKET-SETUP.sql, with an authorized database administrator.
+- Never expose a service_role secret in frontend code or GitHub.

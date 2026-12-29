@@ -1,0 +1,42 @@
+BHPP-CGGC HSE v25.6 - Audit Baseline (29 Dec 2026)
+
+Source baseline:
+- Current live Worker page reviewed: https://bhpp-cggc-hse-v24-complete.bhppcggchseapp.workers.dev/
+- Latest ordered source archive available in the conversation Library: BHPP-CGGC-HSE-v25.5-ORDERED-OBSERVATIONS-UPDATE.zip
+- CGGC launcher icon assets taken from the later icon-only archive. Its older app.js was NOT used to avoid replacing the newer v25.5 application code.
+
+Static baseline confirmed:
+- JavaScript syntax valid.
+- Manifest JSON valid.
+- Exactly 14 top-level modules.
+- Good Observation and Bad Observation categories present.
+- Daily HSE Logbook present.
+- No duplicate HTML IDs.
+- PWA manifest, service worker and launcher icon files present.
+- Supabase client, profile approval, site-role checks, hse_records sync functions and private evidence upload functions exist in source.
+
+Important gaps requiring implementation and live testing:
+- Site/office two-way messages, per-report replies, return-for-correction and conversation audit trail are not present as a complete workflow.
+- Profile phone number and avatar display are not fully implemented in the user-management interface.
+- Senior-in-charge broadcast and push-notification delivery are not implemented as a verified end-to-end workflow.
+- Customizable module/category/site/checklist master data is not a complete admin-managed workflow.
+- Inspection templates are currently a central static checklist; activity/tool-specific versioned templates need implementation.
+- Full role/RLS isolation, separate-account testing, and end-to-end online/offline sync conflict tests remain unverified.
+- Current live page indicates local storage is the default and cross-device sync requires Cloud setup/login; cloud sync must be confirmed on each approved account.
+
+Safety constraints:
+- Do not rerun the existing Supabase base migration.
+- Any database changes must be additive and separately documented.
+- Do not claim remote deployment, push notification delivery, security validation or full mobile compatibility until tested.
+- Preserve existing IndexedDB/local records and cloud records.
+
+Implemented in this working pass (not yet deployed):
+- Added compact 8-point, category-specific inspection templates for General Site, Equipment, Electrical Tools, Mechanical Tools, Scaffolding, Ladder, Lifting Equipment, Vehicle, PPE, Fire Equipment, Warehouse and Environmental inspections.
+- Inspection form now changes its checklist when the selected inspection category changes.
+- Saved checklist labels are stored with the record so historical inspection details remain readable if templates are later edited.
+- Failed inspection items now create follow-up records in the central Incident / Corrective Action register with a valid "Actions Open" status and source record reference.
+- Kept the 14 top-level modules unchanged.
+- Updated PWA cache-busting references to v25.6 and retained the CGGC launcher icon assets.
+- Updated footer wording to explain that cloud sync requires setup, approved login and a successful sync.
+
+Static QA after this pass: 16 checks passed; no JavaScript syntax errors; no duplicate HTML IDs. These are static checks only, not end-to-end device, Supabase RLS or multi-user tests.

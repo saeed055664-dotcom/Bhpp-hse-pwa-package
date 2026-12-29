@@ -1,0 +1,53 @@
+BHPP-CGGC HSE v25.9 communication progress audit
+
+Implemented in source:
+- Admin user directory shows saved phone contacts and profile photos when avatar_url is available.
+- User contact actions: WhatsApp deep link, SMS composer, phone call, and native share sheet / copy fallback.
+- Office announcements include Share / WhatsApp action using the device share sheet or copy fallback.
+- New cloud-submitted records store submitter name, phone, avatar URL, and auth user ID from the signed-in profile.
+- Record details expose submitter phone contact actions when a phone number exists.
+- No SMS or WhatsApp is sent automatically. The user confirms and sends from the selected app.
+
+Verification:
+- Static JavaScript syntax and static QA only.
+- Actual WhatsApp/SMS app handoff, profile-photo URL access, Supabase RLS, cloud sync, push notifications, and two-account isolation require device/cloud testing.
+- Phone OTP and push notification provider configuration are external setup requirements.
+
+
+Follow-up correction (v25.9.1):
+- Editing an existing report now preserves the original submitter name, phone, avatar reference and user ID instead of replacing them with the editor's identity.
+- Legacy records fall back to their original reporter / createdBy fields where available.
+- PWA cache and asset references advanced to v25.9.1 to prevent stale cached JavaScript after deployment.
+- Added a static regression check for submitter-identity preservation.
+
+Verification status: static checks only; no live Supabase, two-account, push-notification or device end-to-end test is claimed.
+- Corrected the private evidence-bucket setup SQL so the configured 20 MB bucket limit and allowed MIME types match the app's MP4/WebM video upload support as well as image uploads. This is a setup-script correction only; it has not been applied to the live Supabase project.
+
+Latest static QA result: 31 checks passed, 0 failed. JavaScript syntax check passed. These checks validate source structure only and do not substitute for live account, RLS, storage, notification or device testing.
+
+Follow-up communication enhancement (v25.10.1):
+- Dashboard announcement views now create per-user read receipts in the existing hse_message_reads table.
+- Site users see their own Read/Unread status; approved office roles see aggregate "Seen by N users" counts.
+- Receipt writes use conflict-safe upsert with ignoreDuplicates so an existing first-read timestamp is not replaced.
+- Receipt queries are filtered to the currently displayed announcements and paginated in 1,000-row pages to avoid Supabase's default row cap silently undercounting larger teams.
+- No new table or database migration is required because hse_message_reads is already created by the v25.8 additive migration.
+
+Verification v25.10.1:
+- node --check app.js: passed.
+- Static QA: 35 checks passed, 0 failed.
+- This is still static source validation. Live RLS/read-receipt behavior and multi-account counts have not yet been tested against Supabase.
+
+Security review addition (migration hardening):
+- Added a database trigger to the existing additive v25.8 migration. Office roles can process a site report and update its workflow details, but cannot change its original created_by owner or site_id scope. Only the root Admin can reassign owner/site.
+- This is a source-level migration addition and has not been executed against live Supabase. It must be reviewed and tested before deployment.
+
+Latest static QA after migration hardening: 36 checks passed, 0 failed. JavaScript syntax check passed. SQL runtime validation and real multi-role tests remain outstanding.
+
+Storage security audit finding and correction (v25.10.2):
+- The app already uploaded evidence into a private bucket and generated signed URLs, but the delivered storage setup SQL did not define object-level RLS policies. This would prevent authorized uploads/downloads or leave access dependent on unknown pre-existing policies.
+- Added explicit private-bucket object policies: record owner and approved Office roles can read; approved users can upload; Office can add evidence into the original report owner's folder; owner/Office update and delete follow the same access boundary.
+- Updated upload paths to remain under record.createdBy rather than the currently signed-in editor, so Site Officers can still access evidence added by Office to their own reports.
+- Added a query to inspect all existing storage.objects policies. Existing permissive policies must be reviewed because PostgreSQL combines permissive policies with OR logic.
+- Cache-busting advanced to v25.10.2 after the app.js storage-path change.
+
+Verification v25.10.2: JavaScript syntax passed; 38 static QA checks passed, 0 failed. Storage policy behavior remains unverified against the live Supabase project. The SQL must be applied only after the v25.8 security migration creates the referenced helper functions.
