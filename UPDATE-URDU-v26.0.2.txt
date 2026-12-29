@@ -1,0 +1,23 @@
+BHPP-CGGC HSE App v26.0.2
+
+اس اپڈیٹ میں اصل Welcome / Hero Banner دوبارہ فعال کیا گیا ہے۔
+- PROJECT HSE · BALAKOT
+- Safety Starts with Us
+- A clearer view of site safety. One place for every inspection, permit, incident and action.
+- New Record بٹن
+- Protecting People. Building Safety.
+- ترچھا CGGC لوگو کارڈ، HSE، SAFETY، QUALITY، ENVIRONMENT
+- HYDROPOWER PROJECT SAFETY
+- BHPP × CGGC × CEC ENERGY CHINA
+- HEALTH · SAFETY · ENVIRONMENT
+
+Welcome Banner کو ڈیسک ٹاپ، لیپ ٹاپ اور موبائل کے لیے responsive بنایا گیا ہے۔
+پرانا Dashboard، 14 HSE Modules، Quick Access، Records اور باقی workflows برقرار رکھے گئے ہیں۔
+Service Worker cache ورژن v26.0.2 کیا گیا ہے۔
+
+QA:
+node --check app.js: PASS
+node --check service-worker.js: PASS
+npm test: PASS (13/13)
+
+نوٹ: یہ static QA ہے۔ Cloud sync، Supabase permissions، push/SMS اور مختلف حقیقی devices پر operational testing الگ سے ضروری ہے۔

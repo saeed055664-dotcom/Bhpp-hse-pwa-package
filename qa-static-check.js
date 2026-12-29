@@ -16,7 +16,7 @@ const checks=[
  ['CGGC and Energy China logos visible in header',/top-cggc-logo[\s\S]*top-energy-logo/.test(html)],
  ['Four reference quick-access cards', (html.match(/class="quick-card /g)||[]).length===4],
  ['PWA icon uses CGGC logo files',manifest.icons.some(x=>x.src.includes('icon-192.png'))&&manifest.icons.some(x=>x.src.includes('icon-512.png'))],
- ['Service worker cache bumped',/bhpp-hse-v26-0-1/.test(sw)],
+ ['Service worker cache bumped',/bhpp-hse-v26-0-2/.test(sw)],
  ['Cloud/Admin/communication controls preserved',/cloudDialog/.test(html)&&/announcementAdminPanel/.test(html)&&/adminUsersPanel/.test(html)],
  ['No duplicate HTML IDs',(()=>{const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);return new Set(ids).size===ids.length})()]
 ];

@@ -111,9 +111,9 @@ const CHECKLIST_TEMPLATES = {
 const CLOSED_STATUSES = new Set(["completed", "closed", "verified", "competency verified", "approved", "archived", "handed over", "resolved", "compliant", "safe to proceed", "released for use", "energized", "fit for work", "test passed", "tagged / safe for use"]);
 const UI_TEXT = {
   en: {
-    liveProject: "PROJECT HSE · BALAKOT", welcomeTitle: "Safety starts with us.",
+    liveProject: "PROJECT HSE · BALAKOT", welcomeTitle: "Safety Starts with Us.",
     welcomeSubtitle: "A clearer view of site safety. One place for every inspection, permit, incident and action.",
-    welcomeNote: "Protecting people. Building safely.", welcomeVersion: "HEALTH · SAFETY · ENVIRONMENT",
+    welcomeNote: "Protecting People. Building Safety.", welcomeVersion: "HEALTH · SAFETY · ENVIRONMENT",
     quickAccess: "QUICK ACCESS", quickActions: "What do you need to record?", quickHint: "Choose a common HSE task",
     quickIncident: "Report an incident", quickIncidentNote: "Incident · Near miss · Unsafe condition",
     quickInspection: "Start an inspection", quickInspectionNote: "Site · equipment · compliance",
@@ -127,7 +127,7 @@ const UI_TEXT = {
     searchRecords: "Search records...", allModules: "All modules", allStatus: "All statuses", recordActivity: "Record / activity",
     module: "Module", location: "Location", risk: "Risk", status: "Status", date: "Date", actions: "Actions",
     noRecords: "No records yet", emptyRecordsHelp: "Add an HSE record or adjust your search and filters.",
-    createFirstRecord: "Create your first record", footerNote: "BHPP HSE v26.0.1 · Offline-ready · Cloud sync is available after secure project setup and login.",
+    createFirstRecord: "Create your first record", footerNote: "BHPP HSE v26.0.2 · Offline-ready · Cloud sync is available after secure project setup and login.",
     recordEyebrow: "BHPP · HSE RECORD", newRecordTitle: "New HSE record", editRecordTitle: "Edit HSE record",
     hseModule: "HSE Module", category: "Category", activity: "Activity", riskLevel: "Risk Level", time: "Time",
     reporter: "Reporter", description: "Description", correctiveAction: "Corrective / Closure Action", attachments: "Attachments",
@@ -155,9 +155,9 @@ const UI_TEXT = {
     imageFormatError: "Unsupported image format: {name}"
   },
   ur: {
-    liveProject: "پراجیکٹ HSE · بالاکوٹ", welcomeTitle: "محفوظ کام، ہماری مشترکہ ذمہ داری۔",
+    liveProject: "پراجیکٹ HSE · بالاکوٹ", welcomeTitle: "Safety Starts with Us",
     welcomeSubtitle: "سائٹ سیفٹی کی واضح تصویر—معائنہ، پرمٹ، حادثہ اور corrective action ایک جگہ۔",
-    welcomeNote: "لوگوں کا تحفظ، محفوظ تعمیر۔", welcomeVersion: "صحت · سیفٹی · ماحول",
+    welcomeNote: "Protecting People. Building Safety.", welcomeVersion: "صحت · سیفٹی · ماحول",
     quickAccess: "فوری رسائی", quickActions: "آپ کیا ریکارڈ کرنا چاہتے ہیں؟", quickHint: "عام HSE کام منتخب کریں",
     quickIncident: "حادثہ رپورٹ کریں", quickIncidentNote: "حادثہ · Near Miss · غیر محفوظ حالت",
     quickInspection: "معائنہ شروع کریں", quickInspectionNote: "سائٹ · آلات · تعمیل",
@@ -171,7 +171,7 @@ const UI_TEXT = {
     searchRecords: "ریکارڈ تلاش کریں...", allModules: "تمام ماڈیولز", allStatus: "تمام Status", recordActivity: "ریکارڈ / سرگرمی",
     module: "ماڈیول", location: "مقام", risk: "خطرہ", status: "حالت / Status", date: "تاریخ", actions: "اقدامات",
     noRecords: "ابھی کوئی ریکارڈ نہیں", emptyRecordsHelp: "نیا HSE ریکارڈ شامل کریں یا Search / Filter تبدیل کریں۔",
-    createFirstRecord: "پہلا ریکارڈ بنائیں", footerNote: "BHPP HSE v26.0.1 · Offline-ready · Cloud sync کے لیے project setup اور login ضروری ہے۔",
+    createFirstRecord: "پہلا ریکارڈ بنائیں", footerNote: "BHPP HSE v26.0.2 · Offline-ready · Cloud sync کے لیے project setup اور login ضروری ہے۔",
     recordEyebrow: "BHPP · HSE ریکارڈ", newRecordTitle: "نیا HSE ریکارڈ", editRecordTitle: "ریکارڈ میں ترمیم",
     hseModule: "HSE ماڈیول", category: "زمرہ", activity: "سرگرمی", riskLevel: "خطرے کی سطح", time: "وقت",
     reporter: "رپورٹ کنندہ", description: "تفصیلات", correctiveAction: "اصلاحی / بندش کا اقدام", attachments: "تصاویر / فائلیں",
@@ -199,9 +199,9 @@ const UI_TEXT = {
     imageFormatError: "تصویر کا format درست نہیں: {name}"
   },
   zh: {
-    liveProject: "项目 HSE · 巴拉科特", welcomeTitle: "安全始于我们。",
+    liveProject: "项目 HSE · 巴拉科特", welcomeTitle: "Safety Starts with Us",
     welcomeSubtitle: "清晰掌握现场安全：检查、许可、事故和整改措施，一站管理。",
-    welcomeNote: "保护员工，安全建设。", welcomeVersion: "健康 · 安全 · 环境",
+    welcomeNote: "Protecting People. Building Safety.", welcomeVersion: "健康 · 安全 · 环境",
     quickAccess: "快捷入口", quickActions: "您要记录什么？", quickHint: "选择常用 HSE 任务",
     quickIncident: "报告事故", quickIncidentNote: "事故 · 未遂事件 · 不安全状态",
     quickInspection: "开始检查", quickInspectionNote: "现场 · 设备 · 合规",
@@ -215,7 +215,7 @@ const UI_TEXT = {
     searchRecords: "搜索记录...", allModules: "所有模块", allStatus: "所有状态", recordActivity: "记录 / 活动",
     module: "模块", location: "地点", risk: "风险", status: "状态", date: "日期", actions: "操作",
     noRecords: "暂无记录", emptyRecordsHelp: "添加 HSE 记录，或调整搜索条件和筛选器。",
-    createFirstRecord: "创建第一条记录", footerNote: "BHPP HSE v26.0.1 · 支持离线 · 数据保存在此浏览器，不会自动同步到其他设备。",
+    createFirstRecord: "创建第一条记录", footerNote: "BHPP HSE v26.0.2 · 支持离线 · 数据保存在此浏览器，不会自动同步到其他设备。",
     recordEyebrow: "BHPP · HSE 记录", newRecordTitle: "新建 HSE 记录", editRecordTitle: "编辑 HSE 记录",
     hseModule: "HSE 模块", category: "类别", activity: "活动", riskLevel: "风险等级", time: "时间",
     reporter: "报告人", description: "描述", correctiveAction: "纠正 / 关闭措施", attachments: "图片 / 附件",
