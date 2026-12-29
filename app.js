@@ -1,4 +1,4 @@
-const MODULES = [
+const SOURCE_MODULES = [
   { name: "Project Management & Controls", categories: ["HSE Project Plan", "Objectives & Targets", "Organization & Responsibilities", "Contractor Coordination", "HSE Budget & Resources", "Management Meeting", "Performance Monitoring"], statuses: ["Draft", "Under Review", "Approved", "In Progress", "Completed", "Closed"], fields: [{key:"referenceNo",label:"Reference Number"},{key:"department",label:"Department"},{key:"contractor",label:"Contractor"},{key:"responsible",label:"Responsible Person"},{key:"dueDate",label:"Target Date",type:"date"}] },
   { name: "HSE Management System", categories: ["HSE Policy", "ISO 45001:2018", "Legal Compliance", "HSE Procedure", "HSE Committee", "Management Review", "Internal Audit", "External Audit", "Continual Improvement"], statuses: ["Draft", "Under Review", "Approved", "Implemented", "Non-compliant", "Closed"], fields: [{key:"documentNo",label:"Document / Procedure No."},{key:"revision",label:"Revision"},{key:"owner",label:"Process Owner"},{key:"reviewDate",label:"Next Review Date",type:"date"}] },
   { name: "Risk Assessment & Work Planning", categories: ["HIRA", "JSA", "Risk Register", "Method Statement", "Activity Risk Assessment", "Rescue Plan", "SIMOPS", "Management of Change", "Dynamic Risk Assessment"], statuses: ["Draft", "Under Review", "Approved", "Controls Implemented", "Reviewed", "Closed"], fields: [{key:"task",label:"Task / Activity"},{key:"hazard",label:"Hazards"},{key:"initialRisk",label:"Initial Risk Rating"},{key:"controls",label:"Control Measures"},{key:"residualRisk",label:"Residual Risk Rating"},{key:"rescuePlan",label:"Rescue / Emergency Plan"},{key:"reviewedBy",label:"Reviewed / Approved By"}] },
@@ -20,6 +20,37 @@ const MODULES = [
   { name: "Environmental Management", categories: ["Environmental Aspect Review", "Environmental Monitoring", "Waste Management", "Chemical / Spill Management", "Dust Suppression", "Wastewater / Sedimentation", "Noise / Vibration Monitoring", "Water Quality", "Fuel / Oil Storage", "Environmental Incident", "Rehabilitation / Restoration"], statuses: ["Planned", "Compliant", "Issue Identified", "Controls Applied", "Action Required", "Verified", "Closed"], fields: [{key:"environmentalAspect",label:"Environmental Aspect"},{key:"monitoringLocation",label:"Monitoring Location"},{key:"monitoringResult",label:"Monitoring Result"},{key:"wasteType",label:"Waste Type / Quantity"},{key:"disposalMethod",label:"Disposal / Treatment Method"},{key:"spillDetails",label:"Spill / Release Details"},{key:"permitReference",label:"Environmental Permit / Reference"}] }
 ];
 
+// Keep the familiar 14-module BHPP dashboard while nesting all newer workflows inside the correct parent module.
+const MODULE_GROUPS = [
+  ["Project Management & Controls", ["Project Management & Controls"]],
+  ["HSE Management System", ["HSE Management System", "Corrective Action Management"]],
+  ["Risk Assessment & Work Planning", ["Risk Assessment & Work Planning"]],
+  ["PTW & Isolation Management", ["PTW & Isolation Management"]],
+  ["Training & Competency", ["Training & Competency"]],
+  ["Inspection & Audit", ["Inspection & Audit"]],
+  ["Incident, Near Miss & Medical Management", ["Incident, Near Miss & Medical Management", "HSE Observation Management"]],
+  ["Civil, Dam & Tunnelling Safety", ["Civil, Dam & Tunnelling Safety"]],
+  ["Mechanical, Electrical & Commissioning Safety", ["Mechanical, Electrical & Commissioning Safety"]],
+  ["Plant, Lifting, Transport & Warehouse", ["Plant, Lifting, Transport & Warehouse"]],
+  ["Emergency, Fire, Rescue & Business Continuity", ["Emergency, Fire, Rescue & Business Continuity"]],
+  ["Occupational Health, Welfare & Environment", ["Occupational Health & Welfare", "PPE Management", "Environmental Management"]],
+  ["HSE Documentation & Records", ["HSE Documentation & Records"]],
+  ["HSE Reporting & KPI", ["HSE Reporting & KPI", "Daily HSE Logbook"]]
+];
+const MODULE_ALIASES = Object.fromEntries(MODULE_GROUPS.flatMap(([target, sources]) => sources.map(source => [source, target])));
+const MODULES = MODULE_GROUPS.map(([name, sources]) => {
+  const parts = sources.map(source => SOURCE_MODULES.find(module => module.name === source)).filter(Boolean);
+  const unique = key => [...new Set(parts.flatMap(part => part[key] || []))];
+  const fields = new Map();
+  parts.forEach(part => (part.fields || []).forEach(field => { if (!fields.has(field.key)) fields.set(field.key, field); }));
+  return {
+    name,
+    categories: unique("categories"),
+    statuses: unique("statuses"),
+    fields: [...fields.values()]
+  };
+});
+
 // Shared traceability fields are attached only to modules where they are operationally relevant.
 const ACTIVITY_LINK_FIELDS = [
   { key: "linkedPermitNo", label: "Linked PTW / Permit Number" },
@@ -37,15 +68,15 @@ const ACTION_TRACKING_FIELDS = [
 const MODULE_FIELD_GROUPS = {
   activityLinks: new Set([
     "Risk Assessment & Work Planning", "PTW & Isolation Management", "Inspection & Audit",
-    "HSE Observation Management", "Incident, Near Miss & Medical Management", "Daily HSE Logbook",
+    "Incident, Near Miss & Medical Management", "HSE Reporting & KPI",
     "Civil, Dam & Tunnelling Safety", "Mechanical, Electrical & Commissioning Safety",
     "Plant, Lifting, Transport & Warehouse", "Emergency, Fire, Rescue & Business Continuity",
-    "Corrective Action Management", "PPE Management", "Environmental Management"
+    "HSE Management System", "Occupational Health, Welfare & Environment"
   ]),
   actionTracking: new Set([
-    "Inspection & Audit", "HSE Observation Management", "Incident, Near Miss & Medical Management",
-    "Daily HSE Logbook", "Corrective Action Management", "Environmental Management",
-    "Emergency, Fire, Rescue & Business Continuity", "HSE Management System"
+    "Inspection & Audit", "Incident, Near Miss & Medical Management",
+    "HSE Reporting & KPI", "HSE Management System", "Occupational Health, Welfare & Environment",
+    "Emergency, Fire, Rescue & Business Continuity"
   ])
 };
 MODULES.forEach((module) => {
@@ -96,7 +127,7 @@ const UI_TEXT = {
     searchRecords: "Search records...", allModules: "All modules", allStatus: "All statuses", recordActivity: "Record / activity",
     module: "Module", location: "Location", risk: "Risk", status: "Status", date: "Date", actions: "Actions",
     noRecords: "No records yet", emptyRecordsHelp: "Add an HSE record or adjust your search and filters.",
-    createFirstRecord: "Create your first record", footerNote: "BHPP HSE v24 · Offline-ready · Cloud sync is available after secure project setup and login.",
+    createFirstRecord: "Create your first record", footerNote: "BHPP HSE v26.0.0 · Offline-ready · Cloud sync is available after secure project setup and login.",
     recordEyebrow: "BHPP · HSE RECORD", newRecordTitle: "New HSE record", editRecordTitle: "Edit HSE record",
     hseModule: "HSE Module", category: "Category", activity: "Activity", riskLevel: "Risk Level", time: "Time",
     reporter: "Reporter", description: "Description", correctiveAction: "Corrective / Closure Action", attachments: "Attachments",
@@ -140,7 +171,7 @@ const UI_TEXT = {
     searchRecords: "ریکارڈ تلاش کریں...", allModules: "تمام ماڈیولز", allStatus: "تمام Status", recordActivity: "ریکارڈ / سرگرمی",
     module: "ماڈیول", location: "مقام", risk: "خطرہ", status: "حالت / Status", date: "تاریخ", actions: "اقدامات",
     noRecords: "ابھی کوئی ریکارڈ نہیں", emptyRecordsHelp: "نیا HSE ریکارڈ شامل کریں یا Search / Filter تبدیل کریں۔",
-    createFirstRecord: "پہلا ریکارڈ بنائیں", footerNote: "BHPP HSE v24 · Offline-ready · Cloud sync کے لیے project setup اور login ضروری ہے۔",
+    createFirstRecord: "پہلا ریکارڈ بنائیں", footerNote: "BHPP HSE v26.0.0 · Offline-ready · Cloud sync کے لیے project setup اور login ضروری ہے۔",
     recordEyebrow: "BHPP · HSE ریکارڈ", newRecordTitle: "نیا HSE ریکارڈ", editRecordTitle: "ریکارڈ میں ترمیم",
     hseModule: "HSE ماڈیول", category: "زمرہ", activity: "سرگرمی", riskLevel: "خطرے کی سطح", time: "وقت",
     reporter: "رپورٹ کنندہ", description: "تفصیلات", correctiveAction: "اصلاحی / بندش کا اقدام", attachments: "تصاویر / فائلیں",
@@ -184,7 +215,7 @@ const UI_TEXT = {
     searchRecords: "搜索记录...", allModules: "所有模块", allStatus: "所有状态", recordActivity: "记录 / 活动",
     module: "模块", location: "地点", risk: "风险", status: "状态", date: "日期", actions: "操作",
     noRecords: "暂无记录", emptyRecordsHelp: "添加 HSE 记录，或调整搜索条件和筛选器。",
-    createFirstRecord: "创建第一条记录", footerNote: "BHPP HSE v24 · 支持离线 · 数据保存在此浏览器，不会自动同步到其他设备。",
+    createFirstRecord: "创建第一条记录", footerNote: "BHPP HSE v26.0.0 · 支持离线 · 数据保存在此浏览器，不会自动同步到其他设备。",
     recordEyebrow: "BHPP · HSE 记录", newRecordTitle: "新建 HSE 记录", editRecordTitle: "编辑 HSE 记录",
     hseModule: "HSE 模块", category: "类别", activity: "活动", riskLevel: "风险等级", time: "时间",
     reporter: "报告人", description: "描述", correctiveAction: "纠正 / 关闭措施", attachments: "图片 / 附件",
@@ -220,15 +251,13 @@ const MODULE_NAMES = {
     "حادثات، Near Miss اور طبی انتظام", "سول، ڈیم اور ٹنل سیفٹی",
     "مکینیکل، برقی اور کمیشننگ سیفٹی", "پلانٹ، لفٹنگ، ٹرانسپورٹ اور ویئر ہاؤس",
     "ہنگامی صورتحال، آگ، ریسکیو اور کاروباری تسلسل", "پیشہ ورانہ صحت، فلاح و بہبود اور ماحول",
-    "HSE دستاویزات اور ریکارڈ", "HSE رپورٹنگ اور KPI", "HSE مشاہدات کا انتظام", "روزانہ HSE لاگ بک",
-    "اصلاحی اقدامات کا انتظام", "ذاتی حفاظتی سامان (PPE)", "ماحولیاتی انتظام"
+    "HSE دستاویزات اور ریکارڈ", "HSE رپورٹنگ اور KPI"
   ],
   zh: [
     "项目管理与控制", "HSE 管理体系", "风险评估与工作计划", "作业许可与隔离管理",
     "培训与能力", "检查与审核", "事故、未遂事件与医疗管理", "土建、大坝与隧道安全",
     "机械、电气与调试安全", "厂区、起重、运输与仓库", "应急、消防、救援与业务连续性",
-    "职业健康、福利与环境", "HSE 文件与记录", "HSE 报告与 KPI", "HSE 观察管理", "每日 HSE 日志",
-    "纠正措施管理", "个人防护用品管理", "环境管理"
+    "职业健康、福利与环境", "HSE 文件与记录", "HSE 报告与 KPI"
   ]
 };
 
@@ -1018,6 +1047,7 @@ async function deleteCloudRecord(id) {
 }
 
 const LEGACY_MODULE_MAP = {
+  ...MODULE_ALIASES,
   "HSE Governance & Project HSE Coordination": "Project Management & Controls",
   "HSE Management & Implementation": "HSE Management System",
   "Permit to Work & Isolation Control": "PTW & Isolation Management",
@@ -1029,7 +1059,7 @@ const LEGACY_MODULE_MAP = {
   "Occupational Health & Industrial Hygiene": "Occupational Health, Welfare & Environment",
   "HSE Documentation & Document Control": "HSE Documentation & Records",
   "Tunnel & Underground Construction Safety": "Civil, Dam & Tunnelling Safety",
-  "Occupational Health, Welfare & Environment": "Occupational Health & Welfare"
+  "Occupational Health & Welfare": "Occupational Health, Welfare & Environment"
 };
 function normalizeLegacyRecord(record) {
   const mapped = LEGACY_MODULE_MAP[record.module];

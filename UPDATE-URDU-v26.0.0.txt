@@ -1,0 +1,11 @@
+BHPP-CGGC HSE v26.0.0
+
+1) اصل BHPP v24 طرز کا 14 ماڈیول ڈیش بورڈ برقرار رکھا گیا ہے۔
+2) نئے Observation، Daily HSE Logbook، Corrective Action، PPE اور Environmental workflows کو متعلقہ 14 بنیادی ماڈیولز کے اندر ضم کیا گیا ہے۔
+3) پرانے 19-module records کو import/load کے وقت متعلقہ parent module میں map کیا جاتا ہے؛ categories اور details محفوظ رہتی ہیں۔
+4) Dashboard کے چار بنیادی Quick Access shortcuts برقرار ہیں۔
+5) Header میں CGGC اور Energy China دونوں logos دکھائے جاتے ہیں۔
+6) Android/PWA/iPhone home-screen icon میں CGGC logo کو بڑا اور واضح کیا گیا ہے۔
+7) Cloud, Admin, Office-Site Communication, backup/export اور موجودہ HSE workflows برقرار رکھے گئے ہیں۔
+
+اہم: یہ deployment package ہے۔ Live Supabase, multi-user sync, push notifications اور حقیقی Android/iPhone install tests الگ سے verify کرنا ضروری ہے۔

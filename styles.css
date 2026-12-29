@@ -250,3 +250,11 @@ tbody tr:hover{background:#f5faff}
 .top-branding .top-cggc-logo{width:96px;height:34px;object-fit:contain}
 @media(max-width:760px){.top-branding .top-cggc-logo{width:68px;height:27px}}
 @media(max-width:430px){.top-branding .top-cggc-logo{width:54px;height:23px}}
+
+/* Reference-dashboard dual company branding */
+.top-branding{gap:8px;padding:5px 9px}
+.top-branding .top-cggc-logo{width:58px;height:26px;object-fit:contain}
+.top-branding .top-energy-logo{width:58px;height:26px;object-fit:contain;border-left:1px solid #e5ebef;padding-left:7px}
+.top-brand-copy{white-space:nowrap;font-size:11px;color:#163b5a}
+@media(max-width:760px){.top-branding{gap:4px;padding:4px 5px}.top-branding .top-cggc-logo,.top-branding .top-energy-logo{width:38px;height:21px}.top-branding .top-energy-logo{padding-left:4px}.top-brand-copy{font-size:9px}}
+@media(max-width:430px){.top-branding .top-cggc-logo,.top-branding .top-energy-logo{width:30px;height:18px}.top-brand-copy{font-size:8px}}

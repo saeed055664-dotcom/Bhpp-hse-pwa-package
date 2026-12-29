@@ -37,3 +37,11 @@ BHPP-CGGC HSE v25.10.4 — GitHub اپلوڈ گائیڈ
 
 Local test (اختیاری):
 Node.js انسٹال ہونے کے بعد Repository میں npm test چلائیں۔ پھر Python 3 سے python3 -m http.server 8080 چلائیں اور http://localhost:8080 کھولیں۔
+
+
+نسخہ 26.0.0 کی اضافی تصدیق:
+- Dashboard میں HSE MODULES کی تعداد 14 ہونی چاہیے۔
+- Sidebar میں پرانے BHPP v24 والے 14 ماڈیول نام نظر آنے چاہئیں۔
+- Android/PWA app icon پر CGGC کا اصل لوگو بڑا اور واضح نظر آنا چاہیے۔
+- اگر پرانا icon نظر آئے تو Home Screen سے پرانی app ہٹا کر تازہ Pages deploy کے بعد دوبارہ install کریں۔
+- پرانے 19-module records کو نئے 14 parent modules میں map کیا جاتا ہے؛ export/backup پہلے ضرور رکھیں۔

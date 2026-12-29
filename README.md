@@ -1,10 +1,10 @@
-# BHPP-CGGC HSE Department Management System | v25.11.0
+# BHPP-CGGC HSE Department Management System | v26.0.0
 
 **Balakot Hydropower Project — CGGC HSE Department**
 
 This is an additive update to the existing BHPP-CGGC HSE PWA. The existing Dashboard, 14 original core modules, branding assets, local storage, Supabase integration, office announcements, report conversations, contact actions, and evidence workflows are retained. Five dedicated HSE modules have been added, bringing the active module count to 19.
 
-## v25.11.0 changes
+## v26.0.0 changes
 
 - Added **HSE Observation Management** for Good Observation, Positive Safety Practice, Unsafe Act, Unsafe Condition, Hazard Identification, and Stop Work Intervention.
 - Separated **Incident, Near Miss & Medical Management** from observation records.
@@ -15,7 +15,7 @@ This is an additive update to the existing BHPP-CGGC HSE PWA. The existing Dashb
 - Added a dashboard quick action for observations and made the module count dynamic.
 - Applied shared PTW/RA/action traceability fields only to relevant modules rather than injecting every shared field into every module.
 - Added a dedicated eight-point Green Tag / Red Tag inspection checklist.
-- Updated PWA cache version to v25.11.0.
+- Updated PWA cache version to v26.0.0.
 - Included the full user-provided 20-part master instruction as `MASTER-PROJECT-INSTRUCTION-FULL-20-PARTS.txt`, plus the Urdu translation `MASTER-SPECIFICATION-20-PARTS-UR.txt`.
 
 ## Modules

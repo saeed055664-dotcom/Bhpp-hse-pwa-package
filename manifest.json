@@ -1,6 +1,6 @@
 {
   "name": "BHPP-CGGC HSE Department Management System",
-  "short_name": "BHPP-CGGC",
+  "short_name": "BHPP HSE",
   "description": "BHPP-CGGC HSE Department Management App",
   "lang": "ur",
   "dir": "rtl",
@@ -28,5 +28,6 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "version": "26.0.0"
 }

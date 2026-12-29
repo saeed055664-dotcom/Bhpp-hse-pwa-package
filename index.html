@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a24">
   <meta name="description" content="BHPP / CGGC HSE Department online and offline safety management app">
-  <link rel="manifest" href="./manifest.json?v=25-11-0">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json?v=26-0-0">
+  <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="stylesheet" href="./styles.css?v=25-11-0">
+  <link rel="stylesheet" href="./styles.css?v=26-0-0">
   <title>BHPP-CGGC HSE</title>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="dashboard">ڈیش بورڈ</span></button>
-      <div class="nav-heading"><span data-i18n="modules">HSE MODULES</span><span class="module-count" id="moduleCount">19</span></div>
+      <div class="nav-heading"><span data-i18n="modules">HSE MODULES</span><span class="module-count" id="moduleCount">14</span></div>
       <nav id="moduleNav" class="module-nav" aria-label="HSE modules"></nav>
       <div class="sidebar-foot">
         <span class="storage-dot"></span>
@@ -29,6 +29,7 @@
         <div class="breadcrumbs"><strong id="crumbCurrent">Dashboard</strong></div>
         <div class="top-branding" aria-label="BHPP-CGGC HSE">
           <img class="top-cggc-logo" src="./cggc-logo.png" alt="CGGC official logo">
+          <img class="top-energy-logo" src="./energy-china-logo.png" alt="Energy China logo">
           <span class="top-brand-copy"><strong>BHPP-CGGC HSE</strong></span>
         </div>
         <div class="top-actions">
@@ -75,7 +76,6 @@
           <div class="quick-heading"><div><span class="section-kicker" data-i18n="quickAccess">QUICK ACCESS</span><h2 data-i18n="quickActions">What do you need to record?</h2></div><span data-i18n="quickHint">Choose a common HSE task</span></div>
           <div class="quick-grid">
             <button class="quick-card quick-incident" data-quick-module="Incident, Near Miss & Medical Management" data-quick-category="Near Miss"><span class="quick-icon">!</span><span class="quick-card-copy"><strong data-i18n="quickIncident">Report an incident</strong><small data-i18n="quickIncidentNote">Incident · Near miss · Unsafe condition</small></span><span class="quick-arrow">↗</span></button>
-            <button class="quick-card quick-observation" data-quick-module="HSE Observation Management" data-quick-category="Good Observation"><span class="quick-icon">◉</span><span class="quick-card-copy"><strong data-i18n="quickObservation">سیفٹی مشاہدہ رپورٹ کریں</strong><small data-i18n="quickObservationNote">اچھا عمل · غیر محفوظ عمل · غیر محفوظ حالت</small></span><span class="quick-arrow">↗</span></button>
             <button class="quick-card quick-inspection" data-quick-module="Inspection & Audit" data-quick-category="General Site Inspection"><span class="quick-icon">✓</span><span class="quick-card-copy"><strong data-i18n="quickInspection">Start an inspection</strong><small data-i18n="quickInspectionNote">Site · equipment · compliance</small></span><span class="quick-arrow">↗</span></button>
             <button class="quick-card quick-permit" data-quick-module="PTW & Isolation Management" data-quick-category="Hot Work Permit"><span class="quick-icon">▤</span><span class="quick-card-copy"><strong data-i18n="quickPermit">Create a work permit</strong><small data-i18n="quickPermitNote">Hot work · confined space · LOTO</small></span><span class="quick-arrow">↗</span></button>
             <button class="quick-card quick-training" data-quick-module="Training & Competency" data-quick-category="Toolbox Talk"><span class="quick-icon">◎</span><span class="quick-card-copy"><strong data-i18n="quickTraining">Log a toolbox talk</strong><small data-i18n="quickTrainingNote">TBT · induction · competency</small></span><span class="quick-arrow">↗</span></button>
@@ -115,7 +115,7 @@
             <div class="empty-state" id="emptyState" hidden><span>▤</span><strong data-i18n="noRecords">ابھی کوئی ریکارڈ نہیں</strong><p data-i18n="emptyRecordsHelp">نیا HSE ریکارڈ شامل کریں یا Search/Filter تبدیل کریں۔</p><button class="button button-primary" id="emptyNewBtn" data-i18n="createFirstRecord">پہلا ریکارڈ بنائیں</button></div>
           </div>
         </section>
-        <footer class="footer-note" data-i18n="footerNote">BHPP HSE v25 · Offline-ready · یہ browser میں مقامی طور پر محفوظ ہے؛ دوسرے devices کے ساتھ خودکار sync نہیں ہوتا۔</footer>
+        <footer class="footer-note" data-i18n="footerNote">BHPP HSE v26.0.0 · Offline-ready · یہ browser میں مقامی طور پر محفوظ ہے؛ دوسرے devices کے ساتھ خودکار sync نہیں ہوتا۔</footer>
       </section>
     </main>
   </div>
@@ -265,6 +265,6 @@
   </dialog>
   <input id="importInput" type="file" accept="application/json,.json" hidden>
   <script src="./vendor/supabase.js"></script>
-  <script src="./app.js?v=25-11-0" defer></script>
+  <script src="./app.js?v=26-0-0" defer></script>
 </body>
 </html>
