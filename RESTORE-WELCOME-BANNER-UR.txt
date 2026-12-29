@@ -1,0 +1,20 @@
+BHPP-CGGC HSE v26.0.1 – Welcome Banner Restore Patch
+
+Purpose: restore the original Dashboard welcome/hero section:
+- PROJECT HSE · BALAKOT
+- Safety starts with us.
+- A clearer view of site safety...
+- New record button and Protecting people. Building safely.
+- BALAKOT HYDROPOWER PROJECT · HSE DEPARTMENT
+- HEALTH · SAFETY · ENVIRONMENT
+
+Upload these three files to the ROOT of the existing GitHub repository and choose Replace existing files:
+1. index.html
+2. styles.css
+3. service-worker.js
+
+Do not delete the repository, app.js, manifest, icons, vendor folder, database files, or any existing records. Commit to main and wait for GitHub Pages deployment to complete.
+
+After deployment: on desktop press Ctrl+F5. On an installed phone PWA, close the app completely and reopen it while online; if still stale, remove the old home-screen shortcut and reinstall from the live site. Do not clear browser storage/site data because it may contain local HSE records.
+
+The three files are taken from the v26.0.0 package where the requested welcome banner is already present. Cache version is advanced to v26.0.1 to force updated assets.
