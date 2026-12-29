@@ -1,0 +1,28 @@
+BHPP-CGGC HSE — اپڈیٹ v25.11.0
+
+اس اپڈیٹ میں موجودہ ایپ کو برقرار رکھتے ہوئے 5 نئے الگ HSE ماڈیولز شامل کیے گئے ہیں۔ اب فعال ماڈیولز کی تعداد 19 ہے۔
+
+1) HSE Observation Management: Good Observation، Positive Safety Practice، Unsafe Act، Unsafe Condition اور Hazard Identification کے لیے الگ ماڈیول۔
+2) Incident, Near Miss & Medical Management: حادثات، Near Miss، چوٹ، طبی کیس، تحقیقات اور Root Cause کے لیے مخصوص ماڈیول۔
+3) Daily HSE Logbook: Morning Briefing، روزانہ سائٹ مانیٹرنگ، PTW Review، Inspection، TBT، High-Risk Work Monitoring اور Evening Handover۔
+4) Corrective Action Management: Action Owner، Due Date، Evidence، Verification اور Closure کے ساتھ مرکزی Action Register۔ Inspection Checklist میں Fail ہونے والی آئٹم اب اسی ماڈیول میں Action بناتی ہے۔
+5) PPE Management: PPE Register، Issue، Return، Inspection، Replacement اور Stock Control۔
+6) Environmental Management: Waste، Spill، Dust Suppression، Wastewater، Noise اور Environmental Monitoring۔
+
+اہم تحفظ:
+- موجودہ Dashboard اور پہلے سے موجود بنیادی ماڈیولز برقرار ہیں۔
+- پرانے ریکارڈز کی categories کو نئے ریکارڈ فارم سے الگ رکھا گیا ہے؛ پرانے ریکارڈ میں ترمیم کرتے وقت Legacy category دستیاب رہے گی۔
+- موجودہ ڈیٹا یا Supabase schema کو حذف یا دوبارہ بنانے کی کوئی ہدایت شامل نہیں۔
+- PTW، RA اور Corrective Action کے مشترکہ fields صرف متعلقہ ماڈیولز میں دکھائے جاتے ہیں۔
+- Green Tag / Red Tag Inspection کے لیے 8 نکات کی مخصوص Checklist شامل ہے۔
+- PWA Cache Version v25.11.0 کر دیا گیا ہے۔
+- مکمل صارف فراہم کردہ 20-Part Master Instruction اصل فائل کے طور پر ZIP میں شامل ہے، اس کے ساتھ اردو ترجمہ بھی موجود ہے۔
+
+ٹیسٹ:
+- JavaScript Syntax: PASS
+- Static QA: 53/53 PASS
+- HTML Duplicate IDs: کوئی نہیں
+
+یہ Static QA ہے۔ Live Supabase/RLS، متعدد حقیقی اکاؤنٹس، Offline/Cloud Conflict، Push/SMS، اور اصل Android/iPhone/Windows ڈیوائس ٹیسٹنگ ابھی الگ سے کرنا ضروری ہے۔ اس لیے اسے Production-Certified نہیں کہا جا رہا۔
+
+GitHub پر اپ لوڈ کرنے سے پہلے موجودہ Repository کا Backup بنائیں۔ ZIP Extract کرکے اندر موجود تمام فائلیں Repository کے Root میں اپ لوڈ کریں۔ موجودہ Supabase Base Schema کو دوبارہ Run نہ کریں۔ Service Role Secret کو کبھی Frontend یا GitHub میں شامل نہ کریں۔

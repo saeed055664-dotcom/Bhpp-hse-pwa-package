@@ -1,7 +1,7 @@
 {
   "name": "cggc-bhpp-hse",
-  "version": "25.10.2",
-  "description": "BHPP-CGGC Hydropower Project HSE Progressive Web App",
+  "version": "25.11.0",
+  "description": "BHPP-CGGC HSE Department Management PWA",
   "main": "app.js",
   "scripts": {
     "test": "node qa-static-check.js",

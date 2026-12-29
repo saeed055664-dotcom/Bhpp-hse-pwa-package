@@ -1,0 +1,37 @@
+BHPP-CGGC HSE v25.11.0 — RELEASE / AUDIT STATUS
+
+VERIFIED IN THIS PACKAGE
+- 19 active modules (14 original functional areas retained, plus 5 dedicated modules).
+- Observation categories are separated from Incident/Near Miss records for new submissions.
+- Daily HSE Logbook has a dedicated module and operational fields.
+- Corrective Action Management has dedicated action, assignment, due-date, evidence, verification and closure fields.
+- Failed Inspection checklist items create Corrective Action Management records.
+- PPE and Environmental Management have separate modules.
+- Legacy categories remain available when editing historical records.
+- Module-specific shared traceability fields are applied only to relevant modules.
+- Green Tag / Red Tag inspection checklist contains eight inspection controls.
+- Original CGGC header branding and PWA icon assets retained.
+- Full original 20-part user master instruction and Urdu translation are included.
+- app.js and QA script pass Node syntax checks.
+- Static QA: 53/53 checks passed.
+- No duplicate HTML IDs detected.
+
+NOT CERTIFIED AS LIVE / PRODUCTION
+- Live Supabase RLS/Storage testing with separate real accounts.
+- Actual cross-device/offline synchronization and conflict recovery.
+- SMS OTP or push notification delivery.
+- Full profile photo upload.
+- Native PDF/Word/Excel export.
+- Actual Android, iPhone, Windows and desktop end-to-end testing.
+- Operational acceptance of every form by BHPP HSE users.
+
+DATA SAFETY
+- No base schema rerun or destructive database migration is included in this update.
+- Back up the repository and export existing local records before replacing deployed files.
+- Do not rerun supabase-schema.sql on the existing live project.
+- Never expose a service_role key in frontend code or GitHub.
+
+DEPLOYMENT
+- This ZIP is a development/deployment candidate.
+- Upload the extracted contents to the existing repository root after backup.
+- Existing GitHub Pages deployment should be retained.

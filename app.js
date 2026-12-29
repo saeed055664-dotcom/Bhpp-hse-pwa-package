@@ -5,22 +5,28 @@ const MODULES = [
   { name: "PTW & Isolation Management", categories: ["General Work Permit", "Hot Work Permit", "Confined Space Permit", "Work at Height Permit", "Excavation Permit", "Electrical Work Permit", "Lifting Permit", "Underground Work Permit", "Maintenance Permit", "LOTO & Energy Isolation", "Permit Suspension", "Permit Closure"], statuses: ["Draft", "Pending Authorization", "Issued", "Active", "Suspended", "Completed", "Closed", "Expired"], fields: [{key:"permitNo",label:"Permit Number"},{key:"validFrom",label:"Valid From",type:"datetime-local"},{key:"validUntil",label:"Valid Until",type:"datetime-local"},{key:"permitHolder",label:"Permit Holder"},{key:"issuer",label:"Permit Issuer"},{key:"isolations",label:"Isolation Points / Locks"},{key:"gasTest",label:"Gas Test Readings"},{key:"toolboxTalk",label:"TBT Completed (Yes/No)"},{key:"handover",label:"Handover / Closure Details"}] },
   { name: "Training & Competency", categories: ["Worker Induction", "Site Orientation", "Toolbox Talk", "Specialized Training", "Operator Competency", "Driver License Verification", "Rigger / Banksman Competency", "First Aid Training", "Emergency Response Training", "Refresher Training"], statuses: ["Planned", "Scheduled", "In Progress", "Completed", "Competency Verified", "Expired"], fields: [{key:"trainingTopic",label:"Training Topic"},{key:"trainer",label:"Trainer"},{key:"attendees",label:"Attendee Count",type:"number"},{key:"attendeeNames",label:"Worker Names / IDs"},{key:"certificateNo",label:"Certificate Number"},{key:"expiryDate",label:"Certificate Expiry",type:"date"},{key:"competency",label:"Competency Outcome"}] },
   { name: "Inspection & Audit", categories: ["General Site Inspection", "Equipment Inspection", "Electrical Tools Inspection", "Mechanical Tools Inspection", "Green Tag / Red Tag", "Scaffolding Inspection", "Ladder Inspection", "Lifting Equipment Inspection", "Vehicle Inspection", "PPE Inspection", "Fire Equipment Inspection", "Warehouse Inspection", "Contractor Inspection", "Environmental Inspection", "Audit Finding"], statuses: ["Planned", "Inspection in Progress", "Findings Raised", "Pending Action", "Pending Verification", "Verified", "Closed"], fields: [{key:"assetId",label:"Equipment / Vehicle ID"},{key:"serialNo",label:"Serial Number"},{key:"inspector",label:"Inspector"},{key:"inspectionDate",label:"Inspection Date",type:"date"},{key:"nextInspection",label:"Next Inspection Due",type:"date"},{key:"checkResult",label:"Inspection Result (Pass/Fail/NA)"},{key:"tagStatus",label:"Tag Status (Green/Red/Pending)"},{key:"defect",label:"Defect / Finding"},{key:"repairStatus",label:"Repair / Re-inspection Status"},{key:"approval",label:"Authorized Approval"}] },
-  { name: "Incident, Near Miss & Medical Management", categories: ["Good Observation", "Bad Observation", "Unsafe Act", "Unsafe Condition", "Near Miss", "Incident", "Injury", "Medical Case", "First Aid Case", "Property Damage", "Equipment Damage", "Investigation", "Root Cause Analysis", "Lessons Learned", "Corrective Action"], statuses: ["Reported", "Under Investigation", "Actions Open", "Pending Review", "Closed", "Reopened"], fields: [{key:"incidentRef",label:"Incident Reference"},{key:"incidentType",label:"Incident Type"},{key:"personInvolved",label:"Person / Contractor Involved"},{key:"injuryType",label:"Injury / Damage Details"},{key:"immediateCause",label:"Immediate Cause"},{key:"rootCause",label:"Root Cause"},{key:"witnesses",label:"Witnesses"},{key:"notificationTime",label:"Notification Time"}] },
+  { name: "Incident, Near Miss & Medical Management", categories: ["Near Miss", "Incident", "Injury", "Medical Case", "First Aid Case", "Medical Treatment Case", "Lost Time Injury", "Property Damage", "Equipment Damage", "Environmental Incident", "Incident Investigation", "Root Cause Analysis", "Lessons Learned"], statuses: ["Reported", "Under Investigation", "Actions Open", "Pending Review", "Closed", "Reopened"], fields: [{key:"incidentRef",label:"Incident Reference"},{key:"incidentType",label:"Incident Type"},{key:"personInvolved",label:"Person / Contractor Involved"},{key:"injuryType",label:"Injury / Damage Details"},{key:"immediateCause",label:"Immediate Cause"},{key:"rootCause",label:"Root Cause"},{key:"witnesses",label:"Witnesses"},{key:"notificationTime",label:"Notification Time"},{key:"medicalFacility",label:"Medical Facility / Treatment"},{key:"notificationTo",label:"Notified To / Time"}] },
   { name: "Civil, Dam & Tunnelling Safety", categories: ["Dam Construction", "Diversion Tunnel", "Intake Works", "Excavation & Earthworks", "Underground Tunnelling", "Adit / Shaft Operations", "Rock Bolting", "Scaling & Ground Support", "Lattice Girder Installation", "Concrete Works", "Rebar & Formwork", "Grouting", "Blasting (if applicable)", "Water Ingress / Flooding", "Crusher & Aggregate"], statuses: ["Planned", "Controls Verified", "Work in Progress", "On Hold", "Completed", "Closed"], fields: [{key:"workFront",label:"Work Front / Chainage"},{key:"groundCondition",label:"Ground Condition"},{key:"supportSystem",label:"Ground Support Installed"},{key:"ventilation",label:"Ventilation Status"},{key:"waterIngress",label:"Water Ingress / Pumping"},{key:"escapeRoute",label:"Emergency Escape Route"}] },
   { name: "Mechanical, Electrical & Commissioning Safety", categories: ["Mechanical Maintenance", "Electrical Maintenance", "Pumps & Motors", "Welding & Gas Cutting", "Electrical Installation", "Switchyard / HV", "Generators & Transformers", "Cable & Distribution", "Machine Guarding", "Hydraulic / Pneumatic Systems", "Pressure Systems", "Rotating Machinery", "Testing & Commissioning", "Mechanical / Electrical LOTO"], statuses: ["Planned", "Isolation Requested", "Isolated / LOTO Applied", "Work in Progress", "Testing", "Completed", "Closed"], fields: [{key:"plantAsset",label:"Plant / Asset ID"},{key:"energySource",label:"Energy Sources"},{key:"isolationRef",label:"Isolation / LOTO Reference"},{key:"testProcedure",label:"Test Procedure"},{key:"competentPerson",label:"Competent Person"},{key:"commissioningStage",label:"Commissioning Stage"}] },
   { name: "Plant, Lifting, Transport & Warehouse", categories: ["Heavy Vehicle Register", "Vehicle Pre-Start Inspection", "Mobile Plant Inspection", "Crane / Forklift", "Lifting Plan & Accessories", "Traffic Management", "Journey Management", "Mechanical Equipment Register", "Equipment Defect / Tagging", "Material Receiving", "Warehouse & Store Inspection", "Chemical / Gas Storage", "PPE Stock & Issue", "Material Handling"], statuses: ["Registered", "Inspection Due", "Operational", "Defect Found", "Red Tagged / Out of Service", "Under Repair", "Awaiting Re-inspection", "Released for Use", "Quarantined", "Rejected", "Disposed"], fields: [{key:"assetId",label:"Asset / Vehicle / Material ID"},{key:"assetType",label:"Type / Category"},{key:"serialNo",label:"Serial / Registration Number"},{key:"ownerContractor",label:"Owner / Contractor"},{key:"operator",label:"Operator / Storekeeper"},{key:"quantity",label:"Quantity",type:"number"},{key:"unit",label:"Unit"},{key:"supplier",label:"Supplier"},{key:"receivedDate",label:"Received Date",type:"date"},{key:"storageLocation",label:"Storage Location"},{key:"sdsExpiry",label:"SDS / Expiry Date",type:"date"},{key:"prestartResult",label:"Pre-start / Inspection Result"},{key:"defects",label:"Defects / Damage"},{key:"repairDetails",label:"Repair / Quarantine Details"},{key:"reinspection",label:"Re-inspection Approval"}] },
   { name: "Emergency, Fire, Rescue & Business Continuity", categories: ["Emergency Response Plan", "Fire Prevention", "Fire Extinguisher Inspection", "Hydrant System", "Hooter / Alarm", "First Aid / Ambulance", "Underground Rescue", "Confined Space Rescue", "Evacuation", "Assembly Point", "Emergency Drill", "Emergency Communication", "Business Continuity"], statuses: ["Planned", "Ready", "Drill in Progress", "Action Required", "Reviewed", "Closed"], fields: [{key:"scenario",label:"Emergency Scenario"},{key:"responseTeam",label:"Response Team"},{key:"assemblyPoint",label:"Assembly Point"},{key:"equipmentStatus",label:"Emergency Equipment Status"},{key:"drillDate",label:"Drill Date",type:"date"},{key:"lessons",label:"Lessons / Improvement Actions"}] },
-  { name: "Occupational Health, Welfare & Environment", categories: ["PPE Management", "PPE Issue / Return", "PPE Inspection / Replacement", "Medical Fitness", "Health Surveillance", "Dust / Silica Exposure", "Noise Exposure", "Heat / Cold Stress", "Fatigue Management", "Manual Handling", "Drinking Water", "Sanitation / Welfare", "Environmental Monitoring", "Waste Management", "Chemical / Spill Management", "Dust Suppression", "Wastewater / Sedimentation"], statuses: ["Planned", "Compliant", "Exposure Identified", "Controls Applied", "Replacement Due", "Fit for Work", "Non-compliant", "Closed"], fields: [{key:"workerId",label:"Worker ID / Name"},{key:"ppeItem",label:"PPE Item / Specification"},{key:"ppeSize",label:"Size / Fit"},{key:"issueQty",label:"Quantity Issued",type:"number"},{key:"issueDate",label:"Issue Date",type:"date"},{key:"expiryDate",label:"Expiry / Replacement Date",type:"date"},{key:"returnCondition",label:"Return / Damage Condition"},{key:"exposureReading",label:"Exposure Reading / Unit"},{key:"controlMeasure",label:"Control Measure"}] },
+  { name: "Occupational Health & Welfare", categories: ["Medical Fitness", "Health Surveillance", "Dust / Silica Exposure", "Noise Exposure", "Heat / Cold Stress", "Fatigue Management", "Manual Handling", "Drinking Water", "Sanitation / Welfare", "Worker Welfare Inspection", "Occupational Hygiene Monitoring"], statuses: ["Planned", "Compliant", "Exposure Identified", "Controls Applied", "Fit for Work", "Non-compliant", "Closed"], fields: [{key:"workerId",label:"Worker ID / Name"},{key:"healthTopic",label:"Health / Welfare Topic"},{key:"exposureType",label:"Exposure Type"},{key:"monitoringResult",label:"Monitoring Result"},{key:"medicalReferral",label:"Medical Referral / Follow-up"},{key:"welfareIssue",label:"Welfare Issue"}] },
   { name: "HSE Documentation & Records", categories: ["HSE Document Register", "Approved Procedures", "Inspection Checklists", "Equipment Certificates", "Vehicle Documents", "Training Certificates", "Safety Data Sheets", "Permit Records", "Risk Assessment Documents", "Method Statements", "Photographic Evidence", "Revision Control", "Registers & Archives"], statuses: ["Draft", "Under Review", "Approved", "Superseded", "Archived", "Closed"], fields: [{key:"documentNo",label:"Document Number"},{key:"revision",label:"Revision"},{key:"documentOwner",label:"Document Owner"},{key:"approval",label:"Approval"},{key:"effectiveDate",label:"Effective Date",type:"date"},{key:"reviewDate",label:"Next Review Date",type:"date"}] },
-  { name: "HSE Reporting & KPI", categories: ["Daily HSE Logbook", "Daily HSE Report", "Weekly HSE Report", "Monthly HSE Report", "Site-wise Report", "Department-wise Report", "Contractor-wise Report", "Inspection Statistics", "Observation Statistics", "PTW Statistics", "Training Statistics", "PPE Compliance", "Equipment Status", "Incident Statistics", "Corrective Action Status", "Environmental Statistics", "HSE KPI"], statuses: ["Draft", "Generated", "Under Review", "Approved", "Issued", "Closed"], fields: [{key:"reportPeriod",label:"Reporting Period"},{key:"manHours",label:"Man-hours",type:"number"},{key:"workforce",label:"Average Workforce",type:"number"},{key:"inspections",label:"Inspections",type:"number"},{key:"toolboxTalks",label:"TBT Sessions",type:"number"},{key:"openActions",label:"Open Corrective Actions",type:"number"},{key:"preparedBy",label:"Prepared By"},{key:"reviewedBy",label:"Reviewed By"}] }
+  { name: "HSE Reporting & KPI", categories: ["Daily HSE Report", "Weekly HSE Report", "Monthly HSE Report", "Site-wise Report", "Department-wise Report", "Contractor-wise Report", "Inspection Statistics", "Observation Statistics", "PTW Statistics", "Training Statistics", "PPE Compliance", "Equipment Status", "Incident Statistics", "Corrective Action Status", "Environmental Statistics", "HSE KPI"], statuses: ["Draft", "Generated", "Under Review", "Approved", "Issued", "Closed"], fields: [{key:"reportPeriod",label:"Reporting Period"},{key:"manHours",label:"Man-hours",type:"number"},{key:"workforce",label:"Average Workforce",type:"number"},{key:"inspections",label:"Inspections",type:"number"},{key:"toolboxTalks",label:"TBT Sessions",type:"number"},{key:"openActions",label:"Open Corrective Actions",type:"number"},{key:"preparedBy",label:"Prepared By"},{key:"reviewedBy",label:"Reviewed By"}] },
+  { name: "HSE Observation Management", categories: ["Good Observation", "Positive Safety Practice", "Safety Improvement Suggestion", "Unsafe Act", "Unsafe Condition", "Hazard Identification", "At-Risk Behaviour", "Stop Work Intervention"], statuses: ["Reported", "Assigned", "Action in Progress", "Pending Verification", "Verified", "Closed", "Reopened"], fields: [{key:"observationRef",label:"Observation Reference"},{key:"observationType",label:"Observation Type"},{key:"hazardSource",label:"Hazard / Unsafe Practice"},{key:"personOrTeam",label:"Person / Team Involved"},{key:"immediateControl",label:"Immediate Control Taken"},{key:"positiveAction",label:"Good Practice / Improvement"},{key:"actionOwner",label:"Action Owner"},{key:"actionDueDate",label:"Action Due Date",type:"date"}] },
+  { name: "Daily HSE Logbook", categories: ["Morning Briefing", "Daily Site Monitoring", "PTW Review", "Site Inspection Round", "Good / Bad Observation Summary", "Unsafe Act / Condition Follow-up", "Toolbox Talk Summary", "Training Activity", "High-Risk Work Monitoring", "Emergency Readiness Check", "Environmental Monitoring", "Evening Handover"], statuses: ["Draft", "Submitted", "Reviewed", "Action Required", "Approved", "Closed"], fields: [{key:"shift",label:"Shift (Day / Night)"},{key:"workforce",label:"Workforce on Site",type:"number"},{key:"activitiesMonitored",label:"Activities / Work Fronts Monitored"},{key:"permitsChecked",label:"Permits Checked",type:"number"},{key:"inspectionsCompleted",label:"Inspections Completed",type:"number"},{key:"tbtTopic",label:"TBT / Briefing Topic"},{key:"keyIssues",label:"Key Issues / Good Practices"},{key:"handoverTo",label:"Handover To / Next Shift"}] },
+  { name: "Corrective Action Management", categories: ["Inspection Finding", "Observation Action", "Incident Action", "Audit Non-Conformity", "PTW Deficiency", "Equipment Defect", "Environmental Action", "Management Review Action"], statuses: ["Open", "Assigned", "In Progress", "Pending Evidence", "Pending Verification", "Verified", "Closed", "Overdue", "Reopened"], fields: [{key:"actionRef",label:"Corrective Action Reference"},{key:"sourceRecordId",label:"Source Record Reference"},{key:"findingDescription",label:"Finding / Root Cause"},{key:"immediateCorrection",label:"Immediate Correction"},{key:"preventiveAction",label:"Corrective / Preventive Action"},{key:"actionOwner",label:"Responsible Person"},{key:"actionDueDate",label:"Target Completion Date",type:"date"},{key:"verificationBy",label:"Verified By"},{key:"closureDate",label:"Closure Date",type:"date"}] },
+  { name: "PPE Management", categories: ["PPE Register", "PPE Issue", "PPE Return", "PPE Inspection", "PPE Replacement", "PPE Stock Control", "PPE Non-Compliance", "Specialized PPE Assessment"], statuses: ["In Stock", "Issued", "Returned", "Inspection Due", "Replacement Due", "Damaged", "Quarantined", "Disposed", "Closed"], fields: [{key:"workerId",label:"Worker ID / Name"},{key:"ppeItem",label:"PPE Item / Specification"},{key:"ppeSize",label:"Size / Fit"},{key:"issueQty",label:"Quantity",type:"number"},{key:"issueDate",label:"Issue Date",type:"date"},{key:"expiryDate",label:"Expiry / Replacement Date",type:"date"},{key:"returnCondition",label:"Return / Damage Condition"},{key:"stockBalance",label:"Stock Balance",type:"number"},{key:"issuedBy",label:"Issued By"}] },
+  { name: "Environmental Management", categories: ["Environmental Aspect Review", "Environmental Monitoring", "Waste Management", "Chemical / Spill Management", "Dust Suppression", "Wastewater / Sedimentation", "Noise / Vibration Monitoring", "Water Quality", "Fuel / Oil Storage", "Environmental Incident", "Rehabilitation / Restoration"], statuses: ["Planned", "Compliant", "Issue Identified", "Controls Applied", "Action Required", "Verified", "Closed"], fields: [{key:"environmentalAspect",label:"Environmental Aspect"},{key:"monitoringLocation",label:"Monitoring Location"},{key:"monitoringResult",label:"Monitoring Result"},{key:"wasteType",label:"Waste Type / Quantity"},{key:"disposalMethod",label:"Disposal / Treatment Method"},{key:"spillDetails",label:"Spill / Release Details"},{key:"permitReference",label:"Environmental Permit / Reference"}] }
 ];
 
-// Common traceability fields connect the 14 modules to PTW, risk assessment,
-// accountable action owners and verified close-out without creating duplicate modules.
-const COMMON_CONTROL_FIELDS = [
+// Shared traceability fields are attached only to modules where they are operationally relevant.
+const ACTIVITY_LINK_FIELDS = [
   { key: "linkedPermitNo", label: "Linked PTW / Permit Number" },
   { key: "linkedRiskAssessment", label: "Linked HIRA / JSA / RA Reference" },
-  { key: "linkedMethodStatement", label: "Linked Method Statement Reference" },
+  { key: "linkedMethodStatement", label: "Linked Method Statement Reference" }
+];
+const ACTION_TRACKING_FIELDS = [
   { key: "actionOwner", label: "Corrective Action Responsible Person" },
   { key: "actionDueDate", label: "Corrective Action Due Date", type: "date" },
   { key: "actionStatus", label: "Corrective Action Status (Open / In Progress / Verified / Closed)" },
@@ -28,9 +34,27 @@ const COMMON_CONTROL_FIELDS = [
   { key: "closureDate", label: "Verified Closure Date", type: "date" },
   { key: "evidenceReference", label: "Closure Evidence / Document Reference" }
 ];
+const MODULE_FIELD_GROUPS = {
+  activityLinks: new Set([
+    "Risk Assessment & Work Planning", "PTW & Isolation Management", "Inspection & Audit",
+    "HSE Observation Management", "Incident, Near Miss & Medical Management", "Daily HSE Logbook",
+    "Civil, Dam & Tunnelling Safety", "Mechanical, Electrical & Commissioning Safety",
+    "Plant, Lifting, Transport & Warehouse", "Emergency, Fire, Rescue & Business Continuity",
+    "Corrective Action Management", "PPE Management", "Environmental Management"
+  ]),
+  actionTracking: new Set([
+    "Inspection & Audit", "HSE Observation Management", "Incident, Near Miss & Medical Management",
+    "Daily HSE Logbook", "Corrective Action Management", "Environmental Management",
+    "Emergency, Fire, Rescue & Business Continuity", "HSE Management System"
+  ])
+};
 MODULES.forEach((module) => {
   const existing = new Set((module.fields || []).map((field) => field.key));
-  module.fields = [...(module.fields || []), ...COMMON_CONTROL_FIELDS.filter((field) => !existing.has(field.key))];
+  const relevant = [
+    ...(MODULE_FIELD_GROUPS.activityLinks.has(module.name) ? ACTIVITY_LINK_FIELDS : []),
+    ...(MODULE_FIELD_GROUPS.actionTracking.has(module.name) ? ACTION_TRACKING_FIELDS : [])
+  ];
+  module.fields = [...(module.fields || []), ...relevant.filter((field) => !existing.has(field.key))];
 });
 
 const CHECKLISTS = [
@@ -48,7 +72,9 @@ const CHECKLIST_TEMPLATES = {
   "PPE Inspection": ["Correct PPE type for task hazard", "Physical condition and damage", "Correct size, fit and compatibility", "Expiry date / service life", "Cleanliness and hygiene", "Certification/standard marking", "Issue and replacement record", "Worker trained in correct use"],
   "Fire Equipment Inspection": ["Correct equipment type and location", "Access clear and signage visible", "Pressure gauge / indicator normal", "Safety pin and tamper seal", "Hose, nozzle and body condition", "Inspection/service date current", "Mounting and bracket secure", "Defect reported and equipment available"],
   "Warehouse Inspection": ["Safe stacking and load stability", "Racking condition and load limits", "Aisles and exits unobstructed", "Fire protection and access", "Electrical panels and cables safe", "Chemical segregation and SDS", "Spill kit and secondary containment", "Housekeeping and waste segregation"],
-  "Environmental Inspection": ["Waste segregation and labelled bins", "Dust suppression controls", "Noise controls and monitoring", "Fuel/oil spill prevention", "Drainage and sediment control", "Wastewater discharge controls", "Chemical storage and spill kit", "Environmental records and corrective actions"]
+  "Environmental Inspection": ["Waste segregation and labelled bins", "Dust suppression controls", "Noise controls and monitoring", "Fuel/oil spill prevention", "Drainage and sediment control", "Wastewater discharge controls", "Chemical storage and spill kit", "Environmental records and corrective actions"],
+  "Green Tag / Red Tag": ["Asset identity and unique ID verified", "Physical condition and structural integrity", "Guards and safety devices fitted", "Electrical cable, plug and earthing condition", "Controls, emergency stop and interlocks", "Inspection and maintenance records current", "Competent operator / user confirmed", "Defects recorded and tag status applied"],
+  "PPE Inspection": ["Correct PPE selected for task hazards", "Condition free from damage or deterioration", "Correct fit, size and compatibility", "Certification and standard markings legible", "Expiry / service life within limit", "Cleanliness and hygiene acceptable", "Issue / inspection record updated", "Defective PPE removed from service"]
 };
 
 const CLOSED_STATUSES = new Set(["completed", "closed", "verified", "competency verified", "approved", "archived", "handed over", "resolved", "compliant", "safe to proceed", "released for use", "energized", "fit for work", "test passed", "tagged / safe for use"]);
@@ -60,6 +86,7 @@ const UI_TEXT = {
     quickAccess: "QUICK ACCESS", quickActions: "What do you need to record?", quickHint: "Choose a common HSE task",
     quickIncident: "Report an incident", quickIncidentNote: "Incident · Near miss · Unsafe condition",
     quickInspection: "Start an inspection", quickInspectionNote: "Site · equipment · compliance",
+    quickObservation: "Report an observation", quickObservationNote: "Good practice · Unsafe act · Unsafe condition",
     quickPermit: "Create a work permit", quickPermitNote: "Hot work · confined space · LOTO",
     quickTraining: "Log a toolbox talk", quickTrainingNote: "TBT · induction · competency",
     dashboard: "Dashboard", modules: "HSE MODULES", localStorage: "Device storage", deviceOnly: "Stored on this device",
@@ -103,6 +130,7 @@ const UI_TEXT = {
     quickAccess: "فوری رسائی", quickActions: "آپ کیا ریکارڈ کرنا چاہتے ہیں؟", quickHint: "عام HSE کام منتخب کریں",
     quickIncident: "حادثہ رپورٹ کریں", quickIncidentNote: "حادثہ · Near Miss · غیر محفوظ حالت",
     quickInspection: "معائنہ شروع کریں", quickInspectionNote: "سائٹ · آلات · تعمیل",
+    quickObservation: "سیفٹی مشاہدہ رپورٹ کریں", quickObservationNote: "اچھا عمل · غیر محفوظ عمل · غیر محفوظ حالت",
     quickPermit: "Work Permit بنائیں", quickPermitNote: "Hot Work · Confined Space · LOTO",
     quickTraining: "Toolbox Talk درج کریں", quickTrainingNote: "TBT · انڈکشن · قابلیت",
     dashboard: "ڈیش بورڈ", modules: "HSE ماڈیولز", localStorage: "ڈیوائس اسٹوریج", deviceOnly: "اسی ڈیوائس میں محفوظ",
@@ -146,6 +174,7 @@ const UI_TEXT = {
     quickAccess: "快捷入口", quickActions: "您要记录什么？", quickHint: "选择常用 HSE 任务",
     quickIncident: "报告事故", quickIncidentNote: "事故 · 未遂事件 · 不安全状态",
     quickInspection: "开始检查", quickInspectionNote: "现场 · 设备 · 合规",
+    quickObservation: "报告安全观察", quickObservationNote: "良好做法 · 不安全行为 · 不安全状态",
     quickPermit: "创建作业许可", quickPermitNote: "动火 · 受限空间 · LOTO",
     quickTraining: "记录班前会", quickTrainingNote: "班前会 · 入场教育 · 能力",
     dashboard: "仪表盘", modules: "HSE 模块", localStorage: "设备存储", deviceOnly: "保存在此设备",
@@ -191,13 +220,15 @@ const MODULE_NAMES = {
     "حادثات، Near Miss اور طبی انتظام", "سول، ڈیم اور ٹنل سیفٹی",
     "مکینیکل، برقی اور کمیشننگ سیفٹی", "پلانٹ، لفٹنگ، ٹرانسپورٹ اور ویئر ہاؤس",
     "ہنگامی صورتحال، آگ، ریسکیو اور کاروباری تسلسل", "پیشہ ورانہ صحت، فلاح و بہبود اور ماحول",
-    "HSE دستاویزات اور ریکارڈ", "HSE رپورٹنگ اور KPI"
+    "HSE دستاویزات اور ریکارڈ", "HSE رپورٹنگ اور KPI", "HSE مشاہدات کا انتظام", "روزانہ HSE لاگ بک",
+    "اصلاحی اقدامات کا انتظام", "ذاتی حفاظتی سامان (PPE)", "ماحولیاتی انتظام"
   ],
   zh: [
     "项目管理与控制", "HSE 管理体系", "风险评估与工作计划", "作业许可与隔离管理",
     "培训与能力", "检查与审核", "事故、未遂事件与医疗管理", "土建、大坝与隧道安全",
     "机械、电气与调试安全", "厂区、起重、运输与仓库", "应急、消防、救援与业务连续性",
-    "职业健康、福利与环境", "HSE 文件与记录", "HSE 报告与 KPI"
+    "职业健康、福利与环境", "HSE 文件与记录", "HSE 报告与 KPI", "HSE 观察管理", "每日 HSE 日志",
+    "纠正措施管理", "个人防护用品管理", "环境管理"
   ]
 };
 
@@ -997,7 +1028,8 @@ const LEGACY_MODULE_MAP = {
   "Plant, Machinery & Equipment Safety": "Plant, Lifting, Transport & Warehouse",
   "Occupational Health & Industrial Hygiene": "Occupational Health, Welfare & Environment",
   "HSE Documentation & Document Control": "HSE Documentation & Records",
-  "Tunnel & Underground Construction Safety": "Civil, Dam & Tunnelling Safety"
+  "Tunnel & Underground Construction Safety": "Civil, Dam & Tunnelling Safety",
+  "Occupational Health, Welfare & Environment": "Occupational Health & Welfare"
 };
 function normalizeLegacyRecord(record) {
   const mapped = LEGACY_MODULE_MAP[record.module];
@@ -1006,6 +1038,13 @@ function normalizeLegacyRecord(record) {
 function moduleByName(name) {
   return MODULES.find((module) => module.name === (LEGACY_MODULE_MAP[name] || name)) || MODULES[0];
 }
+
+// Categories moved into dedicated modules remain available when editing historical records.
+const LEGACY_CATEGORIES = {
+  "Incident, Near Miss & Medical Management": ["Good Observation", "Bad Observation", "Unsafe Act", "Unsafe Condition", "Corrective Action", "Investigation", "Root Cause Analysis", "Lessons Learned"],
+  "HSE Reporting & KPI": ["Daily HSE Logbook"],
+  "Occupational Health, Welfare & Environment": ["PPE Management", "PPE Issue / Return", "PPE Inspection / Replacement", "Environmental Monitoring", "Waste Management", "Chemical / Spill Management", "Dust Suppression", "Wastewater / Sedimentation"]
+};
 
 function t(key) {
   return UI_TEXT[currentLanguage]?.[key] || UI_TEXT.en[key] || key;
@@ -1060,6 +1099,7 @@ function statusIsClosed(status) {
 }
 
 function renderModuleNavigation() {
+  $("#moduleCount").textContent = String(MODULES.length);
   const selectedFilter = $("#moduleFilter")?.value || "";
   const selectedRecordModule = $("#recordModule")?.value || "";
   $("#moduleNav").innerHTML = MODULES.map((module, index) =>
@@ -1171,7 +1211,16 @@ function resetForm(record = null) {
   $("#recordModule").value = record?.module || activeModule || MODULES[0].name;
   updateCategories();
   if (record) {
-    $("#recordCategory").value = record.category || "";
+    const legacySourceModule = record.legacyModule || record.module;
+    const availableCategories = [...(moduleByName(record.module).categories || []), ...(LEGACY_CATEGORIES[legacySourceModule] || [])];
+    if (record.category && !availableCategories.includes(record.category)) availableCategories.push(record.category);
+    const categorySelect = $("#recordCategory");
+    for (const category of availableCategories) {
+      if (![...categorySelect.options].some((option) => option.value === category)) {
+        const option = document.createElement("option"); option.value = category; option.textContent = `${tContent(category)} · Legacy`; categorySelect.append(option);
+      }
+    }
+    categorySelect.value = record.category || "";
     renderInspectionChecklist({}, false);
     $("#recordActivity").value = record.activity || "";
     $("#recordStatus").value = record.status || "";
@@ -1307,10 +1356,10 @@ async function submitRecord(event) {
       if (records.some((item) => item.extra?.sourceRecordId === record.id && item.activity === followUpTitle)) continue;
       const followUp = {
         id: newId(),
-        module: "Incident, Near Miss & Medical Management",
-        category: "Corrective Action",
+        module: "Corrective Action Management",
+        category: "Inspection Finding",
         activity: followUpTitle,
-        status: "Actions Open",
+        status: "Open",
         risk: record.risk,
         date: record.date,
         time: record.time,

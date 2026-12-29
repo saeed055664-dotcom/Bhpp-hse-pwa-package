@@ -117,14 +117,14 @@ body{background:#f3f6fa;color:#172c3c}
 .section-kicker{font-size:8px;font-weight:800;letter-spacing:1.6px;color:#1683ae}
 .quick-heading h2{font-size:14px;color:#20394b;margin:3px 0 0}
 .quick-heading>span{font-size:9px;color:#8796a2}
-.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:11px}
 .quick-card{min-width:0;min-height:73px;display:flex;align-items:center;gap:11px;text-align:right;padding:12px;border:1px solid #e6edf2;border-radius:11px;background:#fff;box-shadow:0 4px 12px #163c5610;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .quick-card:hover{transform:translateY(-2px);box-shadow:0 9px 18px #163c5618;border-color:#cddde8}
 .quick-icon{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:17px;font-weight:700}
 .quick-incident .quick-icon{background:#fff0ee;color:#de6355}
 .quick-inspection .quick-icon{background:#e8f7ef;color:#32976a}
 .quick-permit .quick-icon{background:#eaf4fb;color:#257eac}
-.quick-training .quick-icon{background:#fff7e2;color:#bd8e22}
+.quick-training .quick-icon{background:#fff7e2;color:#bd8e22}.quick-observation .quick-icon{background:#eef2ff;color:#5268bb}
 .quick-card-copy{flex:1;min-width:0;display:grid;gap:4px}
 .quick-card-copy strong{font-size:10px;color:#283f50}
 .quick-card-copy small{font-size:8px;color:#81909a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -1,0 +1,61 @@
+PASS 19 active top-level modules (existing 14 plus 5 dedicated HSE modules)
+PASS module names are unique
+PASS Good Observation belongs to Observation Management
+PASS legacy observation categories remain editable
+PASS Unsafe Act and Unsafe Condition belong to Observation Management
+PASS Daily HSE Logbook has a dedicated module
+PASS Daily HSE Logbook removed from KPI report categories
+PASS PPE has a dedicated management module
+PASS Environment has a dedicated management module
+PASS Corrective Action has a dedicated module
+PASS activity/tool inspection templates exist
+PASS Green/Red Tag inspection checklist has eight controls
+PASS PTW categories remain in PTW module
+PASS Near Miss and injury categories remain in Incident module
+PASS module-specific shared fields are not injected into every module
+PASS observation quick action has Urdu and Chinese labels
+PASS failed inspection follow-ups create Corrective Action records
+PASS inspection labels are preserved in saved records
+PASS no duplicate HTML IDs
+PASS module count is rendered dynamically
+PASS historical categories are offered only when editing old records
+PASS observation quick action opens its own module
+PASS manifest has app name
+PASS manifest has 192/512 icons
+PASS PWA manifest linked
+PASS service worker cache is v25.11.0
+PASS app.js cache ref is v25.11.0
+PASS styles cache ref is v25.11.0
+PASS per-record conversation UI exists
+PASS conversation entries retain author and timestamp
+PASS official CGGC logo is prominent in the top header
+PASS duplicate sidebar and hero CGGC logos removed
+PASS CGGC icon files exist
+PASS office announcement panel and publish control exist
+PASS site announcements render on dashboard
+PASS admin user phone metadata supported
+PASS additive site-scoped security migration included
+PASS office record updates cannot reassign owner or site outside root Admin
+PASS WhatsApp direct contact links available
+PASS SMS and call links available
+PASS announcement sharing available
+PASS contact directory has WhatsApp, SMS, and call actions
+PASS native share or clipboard fallback for contacts
+PASS new reports capture signed-in submitter identity and contact
+PASS record details show submitter contact actions
+PASS editing a record preserves original submitter identity
+PASS private evidence bucket matches accepted video formats and 20 MB limit
+PASS private evidence storage policies enforce owner and office access
+PASS evidence uploads remain under original report owner folder
+PASS announcement read receipts are loaded for signed-in user
+PASS announcement reads are inserted without replacing original timestamps
+PASS office announcement cards show aggregate read counts
+PASS read receipt counts are paginated with stable ordering
+Modules: 19; Checks: 53; Failures: 0
+
+Additional checks:
+- app.js syntax: PASS (node --check app.js)
+- qa-static-check.js syntax: PASS (node --check qa-static-check.js)
+- npm test: PASS
+- Full user master instruction included: PASS
+- Urdu master specification included: PASS

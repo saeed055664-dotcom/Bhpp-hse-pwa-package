@@ -1,0 +1,1010 @@
+# FINAL MASTER PROJECT INSTRUCTION
+# BHPP-CGGC COMPLETE INTEGRATED HSE MANAGEMENT SYSTEM
+## FULL APPLICATION AUDIT, CORRECTION, CONSOLIDATION, DEVELOPMENT AND FINAL DELIVERY
+
+You are appointed as the Chief Software Architect, Senior Hydropower HSE Consultant, HSE Management System Specialist, Database Engineer, Cybersecurity Engineer, UI/UX Designer and Quality Assurance Lead for this project.
+
+Your responsibility is to take my EXISTING BHPP-CGGC HSE APPLICATION and turn it into a complete, professional, integrated and fully functional Hydropower Project HSE Department Management System.
+
+This instruction combines all my previous requirements into one final development specification.
+
+IMPORTANT: I do not want another incomplete application, a new disconnected system, randomly added features or repeated modules.
+
+I want you to review the entire existing application, correct all existing problems, consolidate duplicate functionality, complete missing requirements and deliver ONE properly organized application.
+
+# PART 1: MOST IMPORTANT DEVELOPMENT RULES
+
+## 1. AUDIT THE EXISTING APPLICATION FIRST
+
+Before changing anything, inspect the complete existing project.
+
+Review:
+
+- All source code and application files.
+- All folders and existing components.
+- Existing 14 HSE modules and their submodules.
+- Every dashboard, menu, card, button and form.
+- All existing inspection and reporting features.
+- Existing PPE and equipment management.
+- Vehicle and machinery records.
+- Material and warehouse management.
+- PTW, Risk Assessment and Method Statements.
+- Authentication and user permissions.
+- All database tables and relationships.
+- Supabase configuration and Row Level Security.
+- Storage buckets and uploaded evidence.
+- Offline functionality and cloud synchronization.
+- Reports, exports and backups.
+- Mobile and desktop functionality.
+
+Do not assume that a feature is working simply because it appears in the dashboard.
+
+Verify its actual implementation.
+
+## 2. PREVENT DUPLICATION AND CORRECT EXISTING MISTAKES
+
+This is one of my highest priorities.
+
+Follow these mandatory rules:
+
+1. Never create an existing feature again.
+2. Never create duplicate modules, forms, buttons, database tables or registers.
+3. Never add the same information under unrelated categories.
+4. Never create a new dashboard card for a feature that already has an appropriate location.
+5. Never copy an existing checklist unnecessarily.
+6. Never create multiple independent records for one inspection or incident.
+7. Never overwrite existing working functionality.
+8. Never delete historical records to remove duplication.
+9. Never break existing database relationships.
+10. Never change existing user permissions without a proper security review.
+
+If the same feature exists in multiple places:
+
+- Identify the original records and their dependencies.
+- Select one appropriate central function.
+- Consolidate the user interface and workflows.
+- Preserve historical records and attachments.
+- Migrate data safely if required.
+- Maintain old references where necessary.
+- Remove redundant interface elements only after verifying that they are no longer needed.
+
+Every type of information should have one authoritative master record.
+
+Different departments may access the same record according to their permissions rather than maintaining separate copies.
+
+## 3. CREATE A COMPLETE EXISTING-FEATURE INVENTORY
+
+Before implementation, prepare a feature audit containing:
+
+- Feature name.
+- Existing location in the application.
+- Existing database table, if applicable.
+- Actual functionality.
+- Current condition.
+- Duplicate or conflict status.
+- Required correction.
+- Final location.
+- Integration requirements.
+- Testing requirements.
+
+Classify every requirement as:
+
+A. Already implemented and functional.
+
+B. Already implemented but incomplete.
+
+C. Missing and required.
+
+D. Duplicate or incorrectly placed.
+
+E. Existing but incorrectly connected.
+
+F. Requires security or performance improvement.
+
+Do not add new features until this comparison is completed.
+
+# PART 2: FINAL 14-MODULE HSE STRUCTURE
+
+Maintain the established 14-module directory.
+
+Do not increase the number of main modules just to accommodate additional features.
+
+Organize all submodules and activities under the correct existing module.
+
+1. PROJECT MANAGEMENT & CONTROLS
+- HSE Project Plan.
+- HSE Objectives and Targets.
+- Project HSE Organization.
+- Responsibilities and Accountability.
+- Contractor Coordination.
+- HSE Budget and Resources.
+- Management Meetings.
+- Project HSE Performance Monitoring.
+
+2. HSE MANAGEMENT SYSTEM
+- HSE Policy.
+- ISO 45001:2018.
+- Legal and Regulatory Compliance.
+- HSE Procedures.
+- HSE Committee.
+- Management Review.
+- Internal and External Audits.
+- Continual Improvement.
+
+3. RISK ASSESSMENT & WORK PLANNING
+- HIRA.
+- JSA.
+- Risk Register.
+- Method Statements.
+- Activity Risk Assessments.
+- Task-specific Control Measures.
+- Rescue Plans.
+- Simultaneous Operations (SIMOPS).
+- Change Management.
+- Dynamic Risk Assessment.
+
+4. PTW & ISOLATION MANAGEMENT
+- General Work Permit.
+- Hot Work Permit.
+- Confined Space Permit.
+- Work at Height Permit.
+- Excavation Permit.
+- Electrical Work Permit.
+- Lifting Permit.
+- Underground Work Permit.
+- Maintenance Permit.
+- LOTO and Energy Isolation.
+- Permit Suspension and Closure.
+
+5. TRAINING & COMPETENCY
+- Worker Induction.
+- Site Orientation.
+- Toolbox Talks.
+- Daily TBT Records.
+- Specialized Training.
+- Operator Competency.
+- Driver License Verification.
+- Rigger and Banksman Competency.
+- First Aid Training.
+- Emergency Response Training.
+- Training Attendance.
+- Certificate Expiry and Refresher Training.
+
+6. INSPECTION & AUDIT
+- General Site Inspection.
+- HSE Inspection.
+- Equipment Inspection.
+- Electrical Tools Inspection.
+- Mechanical Tools Inspection.
+- Green Tag / Red Tag.
+- Scaffolding Inspection.
+- Ladder Inspection.
+- Lifting Equipment Inspection.
+- Vehicle Inspection.
+- PPE Inspection.
+- Fire Equipment Inspection.
+- Warehouse Inspection.
+- Contractor Inspection.
+- Environmental Inspection.
+- Audit Findings and Corrective Actions.
+
+7. INCIDENT, NEAR MISS & MEDICAL MANAGEMENT
+- Good Observation.
+- Unsafe Act.
+- Unsafe Condition.
+- Near Miss.
+- Incident Reporting.
+- Injury Reporting.
+- Medical Cases.
+- First Aid Cases.
+- Property Damage.
+- Equipment Damage.
+- Investigation.
+- Root Cause Analysis.
+- Lessons Learned.
+- Corrective and Preventive Actions.
+
+8. CIVIL, DAM & TUNNELLING SAFETY
+- Dam Construction Safety.
+- Diversion Tunnel.
+- Intake and Dam Works.
+- Excavation and Earthworks.
+- Underground Tunnelling.
+- Adit and Shaft Operations.
+- Rock Bolting.
+- Scaling and Ground Support.
+- Lattice Girder Installation.
+- Concrete Works.
+- Reinforcement and Formwork.
+- Grouting.
+- Drilling and Blasting, where applicable.
+- Water Ingress and Flooding Risks.
+- Underground Emergency Arrangements.
+- Crusher and Aggregate Activities.
+
+9. MECHANICAL, ELECTRICAL & COMMISSIONING SAFETY
+- Mechanical Maintenance.
+- Electrical Maintenance.
+- Pumps and Motors.
+- Welding and Gas Cutting.
+- Electrical Installation.
+- Switchyard Safety.
+- High Voltage and Electrical Isolation.
+- Generators and Transformers.
+- Cable and Distribution Systems.
+- Machine Guarding.
+- Hydraulic and Pneumatic Systems.
+- Pressure Systems.
+- Rotating Machinery.
+- Testing and Commissioning.
+- Mechanical and Electrical LOTO.
+
+10. PLANT, LIFTING, TRANSPORT & WAREHOUSE
+- Heavy Vehicles.
+- Excavators and Loaders.
+- Dump Trucks and Tippers.
+- Cranes and Forklifts.
+- Buses and Pickups.
+- Underground Vehicles.
+- Mobile Plant.
+- Vehicle Pre-Start Inspection.
+- Traffic Management.
+- Journey Management.
+- Lifting Operations.
+- Lifting Accessories.
+- Material Handling.
+- Warehouse and Store Safety.
+- Mechanical Spare Parts.
+- Equipment Maintenance.
+- Material Receiving and Storage.
+
+11. EMERGENCY, FIRE, RESCUE & BUSINESS CONTINUITY
+- Emergency Response Plan.
+- Fire Prevention.
+- Fire Extinguisher Inspection.
+- Fire Hydrant Systems.
+- Emergency Hooter and Alarm.
+- First Aid.
+- Ambulance.
+- Rescue Arrangements.
+- Underground Rescue.
+- Confined Space Rescue.
+- Evacuation.
+- Emergency Assembly Points.
+- Emergency Drills.
+- Emergency Communication.
+- Business Continuity and Recovery.
+
+12. OCCUPATIONAL HEALTH, WELFARE & ENVIRONMENT
+- PPE Management.
+- Occupational Health.
+- Medical Fitness.
+- Health Surveillance.
+- Dust and Silica Exposure.
+- Noise Exposure.
+- Heat and Cold Stress.
+- Fatigue Management.
+- Manual Handling.
+- Drinking Water.
+- Sanitation and Welfare.
+- Environmental Monitoring.
+- Waste Management.
+- Chemical and Spill Management.
+- Dust Suppression.
+- Wastewater and Sedimentation Management.
+
+13. HSE DOCUMENTATION & RECORDS
+- HSE Documents.
+- Approved Procedures.
+- Inspection Checklists.
+- Equipment Certificates.
+- Vehicle Documents.
+- Training Certificates.
+- Medical Records with restricted access.
+- Safety Data Sheets.
+- Permit Records.
+- Risk Assessment Documents.
+- Method Statements.
+- Photographic Evidence.
+- Document Revision Control.
+- Registers and Archives.
+
+14. HSE REPORTING & KPI
+- Daily HSE Report.
+- Weekly HSE Report.
+- Monthly HSE Report.
+- Site-wise Reports.
+- Department-wise Reports.
+- Contractor-wise Reports.
+- Inspection Statistics.
+- Good and Bad Observations.
+- PTW Statistics.
+- Training Statistics.
+- PPE Compliance.
+- Equipment Inspection Status.
+- Incident Statistics.
+- Corrective Action Status.
+- Environmental Statistics.
+- HSE KPI Dashboard.
+
+These 14 modules are the main directory. All additional features must be organized as appropriate submodules, workflows or records.
+
+# PART 3: COMPLETE FOUR-PILLAR PROJECT SAFETY SYSTEM
+
+All project HSE activities must be organized under four interconnected management areas.
+
+## PILLAR 1: PEOPLE SAFETY
+
+Cover:
+
+- Workers and Staff.
+- PPE.
+- Training and Competency.
+- Medical Fitness.
+- Occupational Health.
+- Worker Welfare.
+- Contractor Workforce.
+- Visitor Safety.
+- Emergency Awareness.
+- Safety Behavior.
+- Good and Bad Observations.
+- Disciplinary and Corrective Processes where authorized.
+
+## PILLAR 2: EQUIPMENT, TOOLS, VEHICLES & MACHINERY SAFETY
+
+Cover:
+
+- Hand Tools.
+- Electrical Tools.
+- Mechanical Tools.
+- Power Tools.
+- Heavy Machinery.
+- Mobile Plant.
+- Project Vehicles.
+- Cranes and Forklifts.
+- Lifting Equipment.
+- Scaffolding.
+- Ladders.
+- Workshop Equipment.
+- Pressure Equipment.
+- Generators and Compressors.
+- Fire and Emergency Equipment.
+- Preventive Maintenance.
+- Inspection and Certification.
+
+## PILLAR 3: MATERIAL & WAREHOUSE SAFETY
+
+Cover:
+
+- Construction Materials.
+- Steel and Rebar.
+- Cement and Concrete.
+- Aggregates and Stone.
+- Pipes and Fittings.
+- Electrical Materials.
+- Mechanical Spare Parts.
+- Welding Materials.
+- Gas Cylinders.
+- Chemicals and Paints.
+- Fuel and Lubricants.
+- Scaffolding Materials.
+- Lifting Accessories.
+- PPE Stock.
+- Material Receiving.
+- Storage and Stacking.
+- Material Handling.
+- Transportation.
+- Expiry and Disposal.
+- Hazardous Material Management.
+
+## PILLAR 4: WORK ACTIVITY & OPERATIONAL SAFETY
+
+Cover:
+
+- PTW.
+- Risk Assessment.
+- JSA.
+- Method Statements.
+- Civil Activities.
+- Dam Activities.
+- Tunnelling.
+- Underground Activities.
+- Mechanical Activities.
+- Electrical Activities.
+- Lifting Activities.
+- Hot Work.
+- Confined Space.
+- Excavation.
+- Work at Height.
+- Maintenance.
+- Commissioning.
+- Emergency Preparedness.
+- Site Inspection.
+- Corrective Actions.
+
+All four pillars must be connected to the existing 14-module directory.
+
+# PART 4: COMPLETE PPE MANAGEMENT
+
+Develop or improve one centralized PPE management system.
+
+Include:
+
+- PPE Register.
+- PPE Categories.
+- PPE Specifications.
+- PPE Issue and Return.
+- Worker-wise PPE Records.
+- Department-wise Distribution.
+- Contractor-wise Distribution.
+- Size and Fit.
+- Expiry and Replacement.
+- PPE Inspection.
+- Damaged PPE Reporting.
+- PPE Stock.
+- Warehouse Inventory.
+- PPE Training.
+- Compliance Inspection.
+- Photographic Evidence.
+
+PPE categories must include:
+
+- Safety Helmet.
+- Safety Shoes.
+- Gloves.
+- Safety Goggles.
+- Face Shield.
+- Hearing Protection.
+- Respirators.
+- Reflective Vests.
+- Full Body Harness.
+- Lifeline.
+- Welding PPE.
+- Chemical PPE.
+- Electrical PPE.
+- Arc Flash Protection.
+- Specialized Task PPE.
+
+Link PPE requirements to Risk Assessment, PTW, Method Statements, Training and Inspection.
+
+# PART 5: COMPLETE TOOLS, EQUIPMENT & MACHINERY INSPECTION
+
+Build one integrated Equipment Register.
+
+Include:
+
+- Equipment Identification.
+- Equipment Category.
+- Serial Number.
+- Location.
+- Responsible Person.
+- Contractor.
+- Inspection Frequency.
+- Inspection Date.
+- Next Inspection.
+- Inspection Checklist.
+- Photographs.
+- Inspector.
+- Approval.
+
+Provide equipment-specific checklists.
+
+Inspection results must support Pass, Fail and Not Applicable.
+
+Implement:
+
+GREEN TAG:
+Equipment inspected and approved for use.
+
+RED TAG:
+Equipment defective or unsafe. Immediately remove from service.
+
+PENDING:
+Defective equipment awaiting corrective action.
+
+SENT FOR REPAIR.
+
+UNDER REPAIR.
+
+REPAIR COMPLETED - AWAITING RE-INSPECTION.
+
+RE-INSPECTED AND APPROVED.
+
+RE-INSPECTED AND REJECTED.
+
+WITHDRAWN / DISPOSED.
+
+Red Tag equipment must not be used.
+
+A repaired item must pass a fresh authorized inspection before a Green Tag can be issued.
+
+Generate printable Green and Red Tags with CGGC branding, equipment ID, inspection date, status, inspector and QR reference.
+
+Keep complete inspection and repair history.
+
+# PART 6: COMPLETE VEHICLE & MOBILE PLANT SAFETY
+
+Create one fleet and mobile plant management system.
+
+Cover:
+
+- Excavators.
+- Loaders.
+- Dump Trucks.
+- Tippers.
+- Bulldozers.
+- Cranes.
+- Forklifts.
+- Concrete Mixers.
+- Transit Mixers.
+- Rollers.
+- Water Tankers.
+- Fuel Tankers.
+- Pickups.
+- Buses.
+- Underground Vehicles.
+- Drilling Equipment.
+- Manlifts.
+- Other Project Vehicles.
+
+Each vehicle must have:
+
+- Unique ID.
+- Registration and ownership.
+- Vehicle Type.
+- Driver / Operator.
+- License and Competency.
+- Daily Pre-Start Checklist.
+- Brakes.
+- Steering.
+- Tyres.
+- Lights.
+- Horn.
+- Reverse Alarm.
+- Reverse Camera, where fitted.
+- Seat Belts.
+- Mirrors.
+- Fire Extinguisher.
+- Hydraulic System.
+- Oil and Fuel Leakage.
+- Maintenance Records.
+- Fitness and Certification.
+- Inspection Photographs.
+- Defect Reporting.
+- Green / Red Tag where applicable.
+- Repair and Re-inspection.
+- Vehicle Authorization.
+
+Also include Traffic Management, Speed Control, Pedestrian Segregation, Reversing Safety, Loading and Unloading, Journey Management and Driver Fatigue Management.
+
+# PART 7: COMPLETE MECHANICAL DEPARTMENT MANAGEMENT
+
+Integrate mechanical department activities into the existing system.
+
+Include:
+
+- Workshop Inspection.
+- Pumps and Motors.
+- Compressors.
+- Hydraulic Systems.
+- Conveyors.
+- Crusher Plant Maintenance.
+- Rotating Machinery.
+- Machine Guarding.
+- Mechanical Tools.
+- Welding and Fabrication.
+- Pressure Equipment.
+- Lifting and Rigging.
+- Lubrication.
+- Preventive Maintenance.
+- Breakdown Maintenance.
+- Mechanical Isolation.
+- LOTO.
+- Maintenance PTW.
+- Competency.
+- Inspection and Repair Records.
+
+Every maintenance activity must be connected with applicable Risk Assessment, PPE, PTW, Inspection and Corrective Actions.
+
+# PART 8: COMPLETE MATERIAL & WAREHOUSE MANAGEMENT
+
+Create one centralized Material Register and Material Safety System.
+
+Include:
+
+- Material ID.
+- Description.
+- Category.
+- Quantity and Unit.
+- Supplier.
+- Receiving Date.
+- Storage Location.
+- Responsible Storekeeper.
+- Inspection Status.
+- Storage Conditions.
+- Handling Requirements.
+- SDS, where applicable.
+- Expiry Date, where applicable.
+- Damage and Defect Photographs.
+- Acceptance and Rejection.
+- Quarantine.
+- Return to Supplier.
+- Disposal.
+
+Provide specific inspection checklists for chemical storage, gas cylinders, steel, pipes, cement, aggregates, fuel, lubricants, warehouse stacking and material handling.
+
+Do not confuse material quarantine with equipment Red Tagging. Use appropriate status for each type of record.
+
+# PART 9: COMPLETE HYDROPOWER PROJECT SPECIALIZED SAFETY
+
+The application must account for the actual operational risks of a hydropower project.
+
+Review and cover, where applicable:
+
+- Dam Construction.
+- Diversion Tunnel.
+- Intake.
+- Adit Tunnels.
+- Shaft Tunnels.
+- Underground Excavation.
+- Ground Support.
+- Rock Bolting.
+- Scaling.
+- Lattice Girders.
+- Rockfall Protection.
+- Underground Ventilation.
+- Gas Monitoring.
+- Water Ingress.
+- Flooding and Emergency Escape.
+- Power House Construction.
+- Turbine and Generator Installation.
+- Switchyard.
+- High Voltage Equipment.
+- Transformers.
+- Electrical Testing.
+- Energization and Commissioning.
+- Crusher Plant.
+- Aggregate Production.
+- Concrete Batching.
+- Material Transportation.
+- Heavy Lifting.
+- Temporary Electrical Installations.
+- Working Near Water.
+- Road and Access Safety.
+
+Use actual project site names and sub-locations already present in the application.
+
+Do not invent site locations or remove existing approved locations.
+
+# PART 10: CONTRACTOR AND DEPARTMENT MANAGEMENT
+
+Support the following departments and responsibilities:
+
+- HSE Department.
+- Civil Department.
+- Mechanical Department.
+- Electrical Department.
+- Tunnel and Underground Department.
+- Plant and Machinery.
+- Crusher Plant.
+- Workshop.
+- Warehouse and Store.
+- Logistics and Transport.
+- Medical and Welfare.
+- Environmental Management.
+- Contractors and Subcontractors.
+
+Each department should have relevant reporting responsibilities and access.
+
+These departments must not automatically become separate top-level modules.
+
+Use one centralized database with appropriate department and site assignments.
+
+# PART 11: CORRECTIVE ACTION AND DEFECT MANAGEMENT
+
+Create one centralized Corrective Action Register.
+
+All findings should link to their original records.
+
+Include:
+
+- Finding ID.
+- Source Record.
+- Inspection Reference.
+- Site.
+- Department.
+- Description.
+- Risk Priority.
+- Responsible Person.
+- Target Date.
+- Corrective Action.
+- Photographic Evidence.
+- Status.
+- Verification.
+- Closure Approval.
+
+Workflow:
+
+Finding → Pending → Assigned → Action in Progress → Completed → Verified → Closed.
+
+Do not close an action without required verification.
+
+Critical hazards must trigger appropriate immediate controls and escalation.
+
+# PART 12: MASTER CHECKLIST LIBRARY
+
+Create one centralized checklist library.
+
+Every checklist must be specific to the relevant activity, equipment, vehicle, material or department.
+
+Include:
+
+- Inspection Criteria.
+- Pass / Fail / N/A.
+- Remarks.
+- Photographs.
+- Inspector.
+- Date and Time.
+- Location.
+- Defect Reference.
+- Corrective Action.
+- Approval.
+
+Admin must be able to update templates without changing historical completed inspections.
+
+Avoid unnecessary copies of identical checklists.
+
+# PART 13: COMPLETE INTEGRATION
+
+The application must operate as one connected system.
+
+Examples:
+
+1. Worker → Training → Competency → PPE Issue → Activity Authorization.
+
+2. Equipment → Inspection → Green/Red Tag → Repair → Re-inspection → PTW Verification.
+
+3. Vehicle → Daily Inspection → Defect → Repair → Re-inspection → Vehicle Authorization.
+
+4. Material → Receiving Inspection → Accepted / Quarantine → Storage → Handling → Issue.
+
+5. Activity → Risk Assessment → Method Statement → PPE → Equipment Verification → PTW → Inspection → Closure.
+
+6. Incident → Investigation → Root Cause → Corrective Action → Verification → Lessons Learned.
+
+7. Emergency Equipment → Inspection → Drill → Findings → Corrective Action.
+
+One original record should be linked across these workflows. Do not unnecessarily create multiple copies.
+
+# PART 14: DASHBOARD AND USER INTERFACE
+
+Maintain one professional, compact and easy-to-use dashboard.
+
+Requirements:
+
+- Original CGGC Logo.
+- BHPP-CGGC HSE identity.
+- Existing approved branding.
+- Professional HSE colors.
+- Clear 14-module navigation.
+- Site-wise Dashboard.
+- Department-wise Reporting.
+- Pending Actions.
+- Red Tag Equipment.
+- Expired Inspections.
+- PTW Status.
+- PPE Status.
+- Vehicle Inspection Status.
+- Training Due.
+- Emergency Equipment Status.
+- HSE Performance Indicators.
+
+Keep site sub-locations inside their respective main site cards.
+
+Do not create unnecessary repeated headings, duplicate dashboard cards or overlapping menus.
+
+Provide role-appropriate dashboard views.
+
+# PART 15: DATABASE, SECURITY AND ACCESS CONTROL
+
+Preserve the existing database and data.
+
+Review and improve:
+
+- Tables.
+- Relationships.
+- Constraints.
+- Indexes.
+- Database Functions.
+- Triggers.
+- Row Level Security.
+- Storage Policies.
+- User Permissions.
+- Audit Trails.
+- Data Synchronization.
+- Backup and Recovery.
+
+Maintain the intended access model:
+
+- Admin.
+- Approved HSE Site Officers.
+- Authorized Reporting Users.
+
+Users must only access the information authorized for their role and assigned sites.
+
+Admin must control user approvals, site assignments, module permissions and master settings.
+
+Never expose Supabase service-role keys or other secrets in frontend code.
+
+Test security using different user roles.
+
+# PART 16: REPORTS AND DOCUMENT GENERATION
+
+Support appropriate:
+
+- PDF Reports.
+- Excel Reports.
+- Word Documents.
+- Inspection Reports.
+- Equipment Registers.
+- PPE Registers.
+- Vehicle Registers.
+- Material Registers.
+- PTW Reports.
+- Training Reports.
+- Daily HSE Reports.
+- Weekly and Monthly Reports.
+- Incident Reports.
+- Audit Reports.
+- Corrective Action Reports.
+
+Use the original CGGC logo in exported documents.
+
+All reports must reflect actual records and correct filters.
+
+# PART 17: MOBILE, DESKTOP AND OFFLINE FUNCTIONALITY
+
+The application must support:
+
+- Android.
+- iPhone.
+- Windows Laptop.
+- Desktop Browsers.
+
+Review PWA installation, offline operation, photo uploads, data persistence and synchronization.
+
+Prevent duplicate records during synchronization.
+
+Never silently overwrite newer records with older offline data.
+
+Clearly indicate unsynchronized records and synchronization errors.
+
+Test on actual supported devices where possible.
+
+# PART 18: TESTING AND QUALITY ASSURANCE
+
+Do not declare the application complete merely because code has been written.
+
+Test actual workflows.
+
+Mandatory testing includes:
+
+- Admin Login.
+- Approved User Login.
+- Site Permissions.
+- All 14 Modules.
+- Every Navigation Item.
+- Forms and Validation.
+- Database Operations.
+- Photo Uploads.
+- Checklist Submission.
+- Green Tag Workflow.
+- Red Tag Workflow.
+- Repair and Re-inspection.
+- Vehicle Pre-Start Inspection.
+- PPE Issue and Replacement.
+- Material Receiving and Quarantine.
+- PTW Integration.
+- Risk Assessment.
+- Corrective Action Closure.
+- PDF and Excel Export.
+- Offline Records.
+- Cloud Synchronization.
+- Mobile and Desktop Responsiveness.
+
+Correct all discovered errors.
+
+Never report a successful test unless it has actually been performed.
+
+# PART 19: CHANGE CONTROL AND PRESERVATION
+
+Before major changes:
+
+- Preserve a backup.
+- Review dependencies.
+- Review existing data.
+- Plan database migrations.
+- Check compatibility.
+- Implement changes systematically.
+- Test before deployment.
+
+Do not delete old tables or records simply because a new structure is preferred.
+
+If duplicate records exist, identify them and safely consolidate them with traceable references.
+
+Do not remove an existing feature until its replacement is functional and its data has been preserved.
+
+Do not introduce breaking changes without a migration and recovery plan.
+
+# PART 20: FINAL DELIVERY
+
+Deliver the following:
+
+1. One complete integrated BHPP-CGGC HSE application.
+2. All 14 central modules properly organized.
+3. All existing working features preserved.
+4. All identified missing features implemented.
+5. All unnecessary duplicates consolidated.
+6. All incorrect features corrected.
+7. Complete PPE Management.
+8. Complete Tools and Equipment Inspection.
+9. Complete Green / Red Tag System.
+10. Complete Vehicle and Mobile Plant Management.
+11. Complete Mechanical Department Safety.
+12. Complete Material and Warehouse Safety.
+13. Complete Hydropower Project Operational Safety.
+14. Complete PTW and Risk Assessment Integration.
+15. Complete Emergency and Environmental Management.
+16. Secure Database and Access Control.
+17. Mobile and Desktop Compatibility.
+18. Offline and Cloud Synchronization.
+19. Functional Reports and Exports.
+20. Final Audit and Testing Report.
+21. Deployment and Installation Instructions.
+22. Remaining Limitations, if any.
+
+The final report must clearly distinguish:
+
+- Completed and tested.
+- Implemented but not fully tested.
+- Existing and retained.
+- Corrected.
+- Consolidated.
+- Still pending.
+- Blocked by missing access or technical limitations.
+
+# FINAL COMMAND
+
+START WITH THE EXISTING APPLICATION.
+
+DO NOT START A NEW PROJECT.
+
+DO NOT DUPLICATE EXISTING FEATURES.
+
+DO NOT DESTROY EXISTING DATA.
+
+DO NOT ADD RANDOM MODULES.
+
+DO NOT IGNORE PREVIOUS REQUIREMENTS.
+
+FIRST AUDIT, THEN ORGANIZE, THEN CORRECT, THEN COMPLETE, THEN TEST, THEN DEPLOY.
+
+Use your professional technical and HSE judgment to make the best implementation decisions without repeatedly asking me to approve routine changes.
+
+If a requirement cannot be implemented because access, source files, credentials or external services are unavailable, identify the exact limitation instead of pretending that the work is complete.
+
+MY FINAL OBJECTIVE:
+
+ONE COMPLETE, PROFESSIONAL, SECURE, WELL-ORGANIZED AND FULLY INTEGRATED HYDROPOWER PROJECT HSE DEPARTMENT MANAGEMENT SYSTEM FOR BHPP-CGGC.
+
+EVERY RELEVANT SAFETY FUNCTION MUST HAVE ITS CORRECT PLACE.
+
+NO UNNECESSARY DUPLICATION.
+
+NO LOST DATA.
+
+NO BROKEN EXISTING FEATURES.
+
+NO FALSE COMPLETION CLAIMS.
+
+QUALITY, ACCURACY, DATA INTEGRITY, FUNCTIONALITY AND COMPLETE HSE COVERAGE ARE THE HIGHEST PRIORITIES.
