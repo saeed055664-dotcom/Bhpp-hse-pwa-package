@@ -5,17 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a24">
   <meta name="description" content="BHPP / CGGC HSE Department online and offline safety management app">
-  <link rel="manifest" href="./manifest.json?v=26-0-0">
-  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="manifest" href="./manifest.json?v=24.9.1">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="stylesheet" href="./styles.css?v=26-0-0">
-  <title>BHPP-CGGC HSE</title>
+  <link rel="stylesheet" href="./styles.css?v=24.9.1">
+  <title>BHPP HSE | CGGC</title>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="BHPP HSE home">
+        <span class="brand-logos">
+          <img src="./cggc-logo.png" alt="CGGC">
+          <img src="./energy-china-logo.png" alt="Energy China">
+        </span>
+        <span class="brand-copy"><strong>BHPP HSE</strong><small>Safety Management</small></span>
+      </a>
       <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="dashboard">ڈیش بورڈ</span></button>
-      <div class="nav-heading"><span data-i18n="modules">HSE MODULES</span><span class="module-count" id="moduleCount">14</span></div>
+      <div class="nav-heading"><span data-i18n="modules">HSE MODULES</span><span class="module-count">14</span></div>
       <nav id="moduleNav" class="module-nav" aria-label="HSE modules"></nav>
       <div class="sidebar-foot">
         <span class="storage-dot"></span>
@@ -26,11 +33,11 @@
     <main class="main">
       <header class="topbar">
         <button class="icon-button mobile-menu" id="menuToggle" aria-label="مینو کھولیں">☰</button>
-        <div class="breadcrumbs"><strong id="crumbCurrent">Dashboard</strong></div>
-        <div class="top-branding" aria-label="BHPP-CGGC HSE">
-          <img class="top-cggc-logo" src="./cggc-logo.png" alt="CGGC official logo">
-          <img class="top-energy-logo" src="./energy-china-logo.png" alt="Energy China logo">
-          <span class="top-brand-copy"><strong>BHPP-CGGC HSE</strong></span>
+        <div class="breadcrumbs"><span>BHPP</span><i>/</i><strong id="crumbCurrent">Dashboard</strong></div>
+        <div class="top-branding" aria-label="CGGC and Energy China">
+          <span class="top-cggc-label">CGGC</span>
+          <img class="top-cggc-logo" src="./cggc-logo.png" alt="CGGC">
+          <img src="./energy-china-logo.png" alt="Energy China">
         </div>
         <div class="top-actions">
           <span class="today" id="todayLabel"></span>
@@ -51,21 +58,14 @@
               <span class="welcome-note"><span class="welcome-shield">✓</span><span data-i18n="welcomeNote">Protecting people. Building safely.</span></span>
             </div>
           </div>
-          <div class="welcome-art" aria-label="CGGC HSE Safety Quality Environment branding">
+          <div class="welcome-art" aria-hidden="true">
             <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
             <div class="art-glow"></div>
-            <div class="art-logo">
-              <img src="./cggc-logo.png" alt="CGGC official logo">
-              <strong>HSE</strong>
-              <span>SAFETY · QUALITY · ENVIRONMENT</span>
-            </div>
+            <div class="art-logo"><img src="./cggc-logo.png" alt=""><span>HSE</span><small>SAFETY · QUALITY · ENVIRONMENT</small></div>
             <div class="art-check check-one">✓</div><div class="art-check check-two">+</div>
             <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
           </div>
-          <div class="welcome-bottom">
-            <span class="welcome-project-brand">HYDROPOWER PROJECT SAFETY <b>·</b> PROTECTING PEOPLE · BUILDING SAFETY</span>
-            <span class="welcome-company-brand">BHPP <b>×</b> CGGC <b>×</b> CEC ENERGY CHINA <i>·</i> HEALTH · SAFETY · ENVIRONMENT</span>
-          </div>
+          <div class="welcome-bottom"><span>BHPP <b>×</b> CGGC <b>×</b> ENERGY CHINA</span><span data-i18n="welcomeVersion">HEALTH · SAFETY · ENVIRONMENT</span></div>
         </section>
         <div class="page-heading">
           <div>
@@ -84,16 +84,12 @@
           <div class="quick-heading"><div><span class="section-kicker" data-i18n="quickAccess">QUICK ACCESS</span><h2 data-i18n="quickActions">What do you need to record?</h2></div><span data-i18n="quickHint">Choose a common HSE task</span></div>
           <div class="quick-grid">
             <button class="quick-card quick-incident" data-quick-module="Incident, Near Miss & Medical Management" data-quick-category="Near Miss"><span class="quick-icon">!</span><span class="quick-card-copy"><strong data-i18n="quickIncident">Report an incident</strong><small data-i18n="quickIncidentNote">Incident · Near miss · Unsafe condition</small></span><span class="quick-arrow">↗</span></button>
-            <button class="quick-card quick-inspection" data-quick-module="Inspection & Audit" data-quick-category="General Site Inspection"><span class="quick-icon">✓</span><span class="quick-card-copy"><strong data-i18n="quickInspection">Start an inspection</strong><small data-i18n="quickInspectionNote">Site · equipment · compliance</small></span><span class="quick-arrow">↗</span></button>
-            <button class="quick-card quick-permit" data-quick-module="PTW & Isolation Management" data-quick-category="Hot Work Permit"><span class="quick-icon">▤</span><span class="quick-card-copy"><strong data-i18n="quickPermit">Create a work permit</strong><small data-i18n="quickPermitNote">Hot work · confined space · LOTO</small></span><span class="quick-arrow">↗</span></button>
-            <button class="quick-card quick-training" data-quick-module="Training & Competency" data-quick-category="Toolbox Talk"><span class="quick-icon">◎</span><span class="quick-card-copy"><strong data-i18n="quickTraining">Log a toolbox talk</strong><small data-i18n="quickTrainingNote">TBT · induction · competency</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card quick-inspection" data-quick-module="Inspection, Audit & Compliance Assurance" data-quick-category="Daily Site Inspection"><span class="quick-icon">✓</span><span class="quick-card-copy"><strong data-i18n="quickInspection">Start an inspection</strong><small data-i18n="quickInspectionNote">Site · equipment · compliance</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card quick-permit" data-quick-module="Permit to Work & Isolation Control" data-quick-category="Hot Work"><span class="quick-icon">▤</span><span class="quick-card-copy"><strong data-i18n="quickPermit">Create a work permit</strong><small data-i18n="quickPermitNote">Hot work · confined space · LOTO</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card quick-training" data-quick-module="Training, Competency & Awareness" data-quick-category="Daily TBT"><span class="quick-icon">◎</span><span class="quick-card-copy"><strong data-i18n="quickTraining">Log a toolbox talk</strong><small data-i18n="quickTrainingNote">TBT · induction · competency</small></span><span class="quick-arrow">↗</span></button>
           </div>
         </section>
 
-        <section class="panel announcement-panel" id="announcementPanel" hidden aria-live="polite">
-          <div class="panel-heading"><div><h2>Office Announcements / آفس ہدایات</h2><p>Senior In-charge کی طرف سے جاری کردہ تازہ ہدایات</p></div><span class="panel-icon">◉</span></div>
-          <div id="announcementList" class="announcement-list"></div>
-        </section>
         <div class="stats-grid" id="statsGrid"></div>
         <div class="dashboard-grid">
           <section class="panel risk-panel">
@@ -123,7 +119,7 @@
             <div class="empty-state" id="emptyState" hidden><span>▤</span><strong data-i18n="noRecords">ابھی کوئی ریکارڈ نہیں</strong><p data-i18n="emptyRecordsHelp">نیا HSE ریکارڈ شامل کریں یا Search/Filter تبدیل کریں۔</p><button class="button button-primary" id="emptyNewBtn" data-i18n="createFirstRecord">پہلا ریکارڈ بنائیں</button></div>
           </div>
         </section>
-        <footer class="footer-note" data-i18n="footerNote">BHPP HSE v26.0.0 · Offline-ready · یہ browser میں مقامی طور پر محفوظ ہے؛ دوسرے devices کے ساتھ خودکار sync نہیں ہوتا۔</footer>
+        <footer class="footer-note" data-i18n="footerNote">BHPP HSE v24 · Offline-ready · یہ browser میں مقامی طور پر محفوظ ہے؛ دوسرے devices کے ساتھ خودکار sync نہیں ہوتا۔</footer>
       </section>
     </main>
   </div>
@@ -179,8 +175,8 @@
           <textarea id="recordAction" rows="2" maxlength="2000" data-i18n-placeholder="actionPlaceholder" placeholder="اقدام، ذمہ دار شخص یا closure notes"></textarea>
         </label>
         <label class="field field-wide"><span data-i18n="attachments">تصاویر / Attachments</span>
-          <input id="recordImages" type="file" accept="image/*,video/mp4,video/webm" multiple>
-          <small class="field-hint" data-i18n="imageHelp">تصاویر 8 MB تک اور MP4 / WebM ویڈیو 20 MB تک محفوظ کی جا سکتی ہے۔</small>
+          <input id="recordImages" type="file" accept="image/*" multiple>
+          <small class="field-hint" data-i18n="imageHelp">تصاویر browser میں compress کر کے محفوظ ہوں گی۔ ہر تصویر 8 MB سے کم ہونی چاہیے۔</small>
           <span id="existingImages" class="existing-images"></span>
         </label>
         <div class="field field-wide checklist-field" id="checklistField" hidden>
@@ -200,16 +196,6 @@
   <dialog id="detailDialog" class="record-dialog detail-dialog">
     <div class="dialog-heading"><div><p class="eyebrow" data-i18n="recordDetails">RECORD DETAILS</p><h2 id="detailTitle">ریکارڈ</h2></div><button class="icon-button close-dialog" id="closeDetails" aria-label="بند کریں">×</button></div>
     <div id="detailContent"></div>
-    <section class="record-conversation" aria-label="HSE communication thread">
-      <h3>آفس / سائٹ جواب اور گفتگو</h3>
-      <div id="recordConversation" class="conversation-list"><p class="cloud-help">ابھی کوئی جواب موجود نہیں۔</p></div>
-      <label class="field">جواب / Reply
-        <textarea id="recordReplyText" rows="2" maxlength="2000" placeholder="جواب، ہدایات یا مزید معلومات درج کریں"></textarea>
-      </label>
-      <p class="field-hint">جواب اسی رپورٹ کے ساتھ محفوظ ہوگا۔ Cloud پر بھیجنے کے لیے منظور شدہ اکاؤنٹ اور کامیاب Sync ضروری ہے۔</p>
-      <button type="button" class="button button-primary" id="sendRecordReply">جواب محفوظ کریں</button>
-      <p class="form-error" id="recordReplyError" role="alert"></p>
-    </section>
     <div class="dialog-actions"><button class="button button-outline" id="detailDelete" data-i18n="delete">حذف کریں</button><button class="button button-outline" id="detailEdit" data-i18n="edit">ترمیم کریں</button><button class="button button-primary" id="detailDone" data-i18n="close">بند کریں</button></div>
   </dialog>
   <dialog id="cloudDialog" class="record-dialog cloud-dialog">
@@ -247,17 +233,6 @@
       <div class="sync-summary"><span><strong id="cloudSyncCount">0</strong><small>Local records</small></span><span><strong id="cloudSyncedCount">0</strong><small>Cloud records</small></span></div>
       <p class="cloud-help">Sync سے local اور shared records merge ہوں گے۔ ایک record کو آخر میں کس device نے update کیا، اسے updated_at کے مطابق محفوظ رکھا جائے گا۔</p>
       <p class="form-error" id="syncError"></p>
-      <section id="announcementAdminPanel" class="cloud-admin-users" hidden>
-        <div class="dialog-heading"><div><p class="eyebrow">OFFICE COMMUNICATION</p><h3>Send Site Announcement</h3></div></div>
-        <label class="field">عنوان / Title<input id="announcementTitle" maxlength="140" placeholder="HSE instruction / notice"></label>
-        <label class="field">پیغام / Message<textarea id="announcementBody" rows="3" maxlength="3000" placeholder="تمام متعلقہ سائٹس کے لیے ہدایات درج کریں"></textarea></label>
-        <label class="field">Target sites (comma-separated IDs). خالی چھوڑیں تو تمام سائٹس کو جائے گا
-          <input id="announcementSites" placeholder="dam-side, crusher-plant">
-        </label>
-        <p class="field-hint">Site IDs: dam-side, power-house, tunnel-underground, crusher-plant, switchyard, other-areas</p>
-        <p class="form-error" id="announcementError" role="alert"></p>
-        <button type="button" class="button button-primary" id="sendAnnouncement">Publish Announcement</button>
-      </section>
       <section id="adminUsersPanel" class="cloud-admin-users" hidden>
         <div class="dialog-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h3>Site User Approval</h3></div><button type="button" class="button button-outline" id="refreshAdminUsers">Refresh</button></div>
         <p class="cloud-help">صرف Root Admin نئے صارفین کو منظور کرے اور ان کا کردار مقرر کرے۔ Reporter زیرِ التوا اکاؤنٹ ہے۔</p>
@@ -273,6 +248,6 @@
   </dialog>
   <input id="importInput" type="file" accept="application/json,.json" hidden>
   <script src="./vendor/supabase.js"></script>
-  <script src="./app.js?v=26-0-0" defer></script>
+  <script src="./app.js?v=24.9.1" defer></script>
 </body>
 </html>

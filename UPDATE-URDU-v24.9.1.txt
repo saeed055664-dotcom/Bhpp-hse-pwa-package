@@ -1,0 +1,25 @@
+BHPP-CGGC HSE v24.9.1 — CGGC + ENERGY CHINA APP ICON / PWA UPDATE
+
+یہ پیکیج آپ کے پہلے سے موجود BHPP-CGGC-HSE-v24-COMPLETE v24.9 سورس پر بنایا گیا ہے۔
+
+اس اپڈیٹ میں صرف یہ تبدیلیاں ہیں:
+1) App launcher icon میں اصل CGGC لوگو اور اصل Energy China چینی/انگریزی لوگو ایک متوازن، درمیانے سائز میں شامل کیے گئے ہیں۔
+2) 192px، 512px، Apple touch icon اور SVG icon ایک ہی ڈیزائن کے مطابق اپڈیٹ کیے گئے ہیں۔
+3) Service Worker cache version اور static asset version اپڈیٹ کیے گئے ہیں تاکہ اسی ویب ایپ کے نئے ورژن کو موجودہ انسٹالیشن تک پہنچایا جا سکے۔
+
+جان بوجھ کر برقرار رکھی گئی چیزیں:
+- App name: BHPP / CGGC HSE Department
+- Short name: BHPP HSE
+- start_url، scope اور display
+- موجودہ Dashboard، 14 HSE Modules، app.js، styles.css، database schema، record IDs اور محفوظ ڈیٹا کی ساخت
+- اصل CGGC اور Energy China source logo files
+
+GitHub/Cloudflare update:
+1) موجودہ اصل repository کا backup/ZIP پہلے سے محفوظ رکھیں۔
+2) اس ZIP کے اندر موجود تمام فائلیں اسی موجودہ repository کے root میں upload کرکے صرف matching files replace کریں۔
+3) Commit/Deploy کریں۔ موجودہ app کا URL اور PWA identity تبدیل نہ کریں۔
+4) Deployment مکمل ہونے کے بعد پہلے سے انسٹال ایپ بند کرکے دوبارہ کھولیں؛ Service Worker نیا cache version لے گا۔
+5) Home-screen icon بعض Android/iOS لانچرز میں پرانی تصویر cache رکھ سکتا ہے؛ app update کے بعد icon refresh ہونے میں وقت لگ سکتا ہے۔ یہ نیا app یا نیا URL نہیں ہے۔
+
+اہم حد:
+یہ icon اور same-installation PWA update patch ہے۔ یہ مکمل 20-part HSE integration یا Cloud database setup کا دعویٰ نہیں کرتا۔ کسی database migration یا موجودہ records کو حذف/overwrite کرنے والی SQL کو اس patch میں شامل نہیں کیا گیا۔

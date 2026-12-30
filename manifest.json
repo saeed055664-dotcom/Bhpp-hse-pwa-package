@@ -1,7 +1,7 @@
 {
-  "name": "BHPP-CGGC HSE Department Management System",
+  "name": "BHPP / CGGC HSE Department",
   "short_name": "BHPP HSE",
-  "description": "BHPP-CGGC HSE Department Management App · v26.0.2",
+  "description": "HSE records and safety management for Balakot Hydro Power Project",
   "lang": "ur",
   "dir": "rtl",
   "start_url": "./",
@@ -28,6 +28,5 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ],
-  "version": "26.0.1"
+  ]
 }
