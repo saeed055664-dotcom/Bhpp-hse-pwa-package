@@ -1,0 +1,16 @@
+{
+  "appId": "com.cggc.bhpphse",
+  "appName": "BHPP-CGGC HSE",
+  "webDir": "www",
+  "server": {
+    "url": "https://saeed055664-dotcom.github.io/Bhpp-hse-pwa-package/",
+    "cleartext": false,
+    "allowNavigation": [
+      "saeed055664-dotcom.github.io",
+      "*.supabase.co"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
