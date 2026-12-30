@@ -1,11 +1,10 @@
 {
   "name": "cggc-bhpp-hse",
-  "version": "26.0.2",
-  "description": "BHPP-CGGC HSE Department Management PWA",
+  "version": "1.0.0",
+  "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "node qa-static-check.js",
-    "check:syntax": "node --check app.js && node --check service-worker.js"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",

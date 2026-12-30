@@ -117,14 +117,14 @@ body{background:#f3f6fa;color:#172c3c}
 .section-kicker{font-size:8px;font-weight:800;letter-spacing:1.6px;color:#1683ae}
 .quick-heading h2{font-size:14px;color:#20394b;margin:3px 0 0}
 .quick-heading>span{font-size:9px;color:#8796a2}
-.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:11px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
 .quick-card{min-width:0;min-height:73px;display:flex;align-items:center;gap:11px;text-align:right;padding:12px;border:1px solid #e6edf2;border-radius:11px;background:#fff;box-shadow:0 4px 12px #163c5610;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .quick-card:hover{transform:translateY(-2px);box-shadow:0 9px 18px #163c5618;border-color:#cddde8}
 .quick-icon{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:17px;font-weight:700}
 .quick-incident .quick-icon{background:#fff0ee;color:#de6355}
 .quick-inspection .quick-icon{background:#e8f7ef;color:#32976a}
 .quick-permit .quick-icon{background:#eaf4fb;color:#257eac}
-.quick-training .quick-icon{background:#fff7e2;color:#bd8e22}.quick-observation .quick-icon{background:#eef2ff;color:#5268bb}
+.quick-training .quick-icon{background:#fff7e2;color:#bd8e22}
 .quick-card-copy{flex:1;min-width:0;display:grid;gap:4px}
 .quick-card-copy strong{font-size:10px;color:#283f50}
 .quick-card-copy small{font-size:8px;color:#81909a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -213,118 +213,3 @@ tbody tr:hover{background:#f5faff}
 .admin-user-row small { font-size:.72rem; opacity:.7; }
 .admin-user-row select,.admin-user-row input { min-width:0; width:100%; padding:.55rem; border:1px solid var(--line, #d8e0e8); border-radius:7px; }
 @media(max-width:700px){.admin-user-row{grid-template-columns:1fr 1fr}.admin-user-row>div{grid-column:1/-1}.admin-user-row button{width:100%}}
-
-/* v25.3 evidence media */
-.detail-images video{width:min(320px,100%);max-height:220px;background:#102a24;border-radius:6px;object-fit:contain}
-
-.record-conversation{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:grid;gap:10px}.record-conversation h3{font-size:13px;margin:0;color:#293d34}.conversation-list{display:grid;gap:8px;max-height:220px;overflow:auto}.conversation-message{background:#f7faf8;border:1px solid #e6eee9;border-radius:7px;padding:9px 11px}.conversation-meta{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#597064}.conversation-meta time{font-size:9px;color:#89978f}.conversation-message p{font-size:11px;color:#33463c;white-space:pre-wrap;margin:6px 0 0;overflow-wrap:anywhere}.record-conversation textarea{width:100%;border:1px solid #dfe7e2;border-radius:6px;padding:9px 10px;font-size:11px;resize:vertical}
-
-/* v25.8 office announcement strip */
-.announcement-panel{margin:1rem 0}.announcement-list{display:grid;gap:.65rem}.announcement-card{border:1px solid var(--line,#d8e0e8);border-left:4px solid var(--accent,#167a55);border-radius:9px;padding:.75rem;background:var(--surface-soft,#f7f9fb)}.announcement-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}.announcement-meta strong{font-size:.92rem}.announcement-meta time,.announcement-card small{font-size:.72rem;color:var(--muted,#687780)}.announcement-card p{margin:.45rem 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem}
-
-.contact-actions,.announcement-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}.contact-actions .button,.announcement-actions .button{font-size:.72rem;padding:.38rem .6rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.admin-user-row>div:first-child{min-width:0}.announcement-actions{padding-top:.35rem}
-
-.admin-user-avatar{width:42px;height:42px;object-fit:cover;border-radius:50%;border:1px solid var(--line);display:block;margin:5px 0}.contact-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.contact-actions .button{font-size:11px;padding:6px 9px;text-decoration:none;display:inline-flex;align-items:center}
-
-/* v25.10.3: single official CGGC brand in the application top header */
-.brand-logos,.top-branding img[src*="energy-china-logo"],.top-cggc-label{display:none!important}
-.top-branding{display:flex;align-items:center;gap:10px;margin-inline-start:auto;margin-inline-end:14px;padding:5px 10px;background:#fff;border:1px solid #dbe5eb;border-radius:8px;min-height:44px;box-shadow:0 2px 8px rgba(11,49,86,.05)}
-.top-branding .top-cggc-logo{display:block!important;width:82px;height:32px;object-fit:contain}
-.top-brand-copy{display:grid;gap:2px;line-height:1.15;text-align:right}
-.top-brand-copy strong{font-size:13px;font-weight:800;color:#0b3156;letter-spacing:.15px}
-.top-brand-copy small{font-size:8px;color:#6d8292;letter-spacing:.65px}
-.welcome-art .art-logo{display:flex!important}
-@media(max-width:760px){.top-branding{gap:7px;margin:0 3px;padding:4px 7px;min-height:36px}.top-branding .top-cggc-logo{width:62px;height:26px}.top-brand-copy strong{font-size:11px}.top-brand-copy small{font-size:7px}}
-@media(max-width:430px){.top-branding{gap:5px;padding:3px 5px;min-height:32px}.top-branding .top-cggc-logo{width:48px;height:22px}.top-brand-copy strong{font-size:10px}.top-brand-copy small{font-size:6px;letter-spacing:.2px}.top-actions{gap:4px}}
-
-/* v25.10.4 brand cleanup: one compact CGGC identity in the app header */
-.welcome-banner{display:none!important}
-.top-branding{gap:9px;min-height:42px;padding:5px 10px;margin-inline-start:auto;margin-inline-end:12px;background:#fff;border:1px solid #dbe5eb;border-radius:7px}
-.top-branding .top-cggc-logo{width:88px;height:30px;object-fit:contain}
-.top-brand-copy{display:block;text-align:right;line-height:1.1}
-.top-brand-copy strong{font-size:12px;font-weight:800;color:#0b3156;letter-spacing:.15px}
-@media(max-width:760px){.top-branding{gap:6px;min-height:35px;padding:3px 6px;margin:0 3px}.top-branding .top-cggc-logo{width:60px;height:24px}.top-brand-copy strong{font-size:10px}}
-@media(max-width:430px){.top-branding{gap:4px;min-height:31px;padding:2px 4px}.top-branding .top-cggc-logo{width:48px;height:20px}.top-brand-copy strong{font-size:9px}.top-actions{gap:4px}}
-
-/* v25.10.5: prioritize the official CGGC mark in the compact app header. */
-.top-branding .top-cggc-logo{width:96px;height:34px;object-fit:contain}
-@media(max-width:760px){.top-branding .top-cggc-logo{width:68px;height:27px}}
-@media(max-width:430px){.top-branding .top-cggc-logo{width:54px;height:23px}}
-
-/* Reference-dashboard dual company branding */
-.top-branding{gap:8px;padding:5px 9px}
-.top-branding .top-cggc-logo{width:58px;height:26px;object-fit:contain}
-.top-branding .top-energy-logo{width:58px;height:26px;object-fit:contain;border-left:1px solid #e5ebef;padding-left:7px}
-.top-brand-copy{white-space:nowrap;font-size:11px;color:#163b5a}
-@media(max-width:760px){.top-branding{gap:4px;padding:4px 5px}.top-branding .top-cggc-logo,.top-branding .top-energy-logo{width:38px;height:21px}.top-branding .top-energy-logo{padding-left:4px}.top-brand-copy{font-size:9px}}
-@media(max-width:430px){.top-branding .top-cggc-logo,.top-branding .top-energy-logo{width:30px;height:18px}.top-brand-copy{font-size:8px}}
-
-
-/* v26.0.1 branding refinement: clear CGGC + Energy China marks */
-.topbar .top-branding{
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  min-height:48px;padding:6px 12px;margin-inline:10px;
-  background:#fff;border:1px solid #dfe7ec;border-radius:9px;
-  box-shadow:0 2px 8px rgba(16,42,36,.06);flex:0 0 auto;
-}
-.topbar .top-branding .top-cggc-logo{display:block;width:88px;height:34px;object-fit:contain}
-.topbar .top-branding .top-energy-logo{display:block;width:86px;height:32px;object-fit:contain;padding-left:10px;border-left:1px solid #dfe7ec}
-.topbar .top-branding .top-brand-copy strong{font-size:12px;white-space:nowrap}
-@media(max-width:760px){
- .topbar .top-branding{gap:6px;min-height:38px;padding:4px 6px;margin-inline:3px}
- .topbar .top-branding .top-cggc-logo{width:58px;height:25px}
- .topbar .top-branding .top-energy-logo{width:54px;height:24px;padding-left:5px}
- .topbar .top-branding .top-brand-copy strong{font-size:9px}
-}
-@media(max-width:430px){
- .topbar .top-branding{gap:4px;padding:3px 4px}
- .topbar .top-branding .top-cggc-logo{width:48px;height:21px}
- .topbar .top-branding .top-energy-logo{width:42px;height:20px;padding-left:4px}
- .topbar .top-branding .top-brand-copy strong{font-size:8px}
-}
-
-
-/* v26.0.2: restore the original BHPP project welcome hero on desktop and mobile */
-.page-content > .welcome-banner{display:grid!important;visibility:visible!important;min-height:276px;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);direction:ltr;margin:0 0 24px;padding:30px 38px 52px;background:linear-gradient(112deg,#082d4c 0%,#0d4c70 56%,#087bb5 100%)}
-.page-content > .welcome-banner .welcome-copy{direction:ltr;text-align:left}
-.page-content > .welcome-banner .welcome-copy h1{font-weight:800;letter-spacing:-.8px}
-.page-content > .welcome-banner .welcome-copy p{max-width:530px}
-.page-content > .welcome-banner .welcome-art{display:grid!important;min-height:190px;transform:none}
-.page-content > .welcome-banner .art-logo{width:226px;height:148px;transform:rotate(-7deg);border:1px solid #fff;box-shadow:0 18px 36px #031d3470}
-.page-content > .welcome-banner .art-logo img{width:145px;height:49px;object-fit:contain}
-.page-content > .welcome-banner .art-logo strong{font-size:25px;line-height:1;color:#0b3b60;letter-spacing:4px}
-.page-content > .welcome-banner .art-logo span{font-size:7px;letter-spacing:1.1px;color:#527084;font-weight:800;white-space:nowrap}
-.page-content > .welcome-banner .welcome-bottom{height:40px;padding:0 30px;gap:14px;letter-spacing:.8px;font-size:8px}
-.page-content > .welcome-banner .welcome-project-brand{font-weight:800;color:#e7f2f8}
-.page-content > .welcome-banner .welcome-company-brand{font-weight:800;color:#fff;text-align:right}
-.page-content > .welcome-banner .welcome-bottom b{color:#f1c84d}
-.page-content > .welcome-banner .welcome-bottom i{font-style:normal;color:#f1c84d;padding:0 4px}
-@media(max-width:760px){
- .page-content > .welcome-banner{grid-template-columns:minmax(0,1fr) 112px;min-height:245px;padding:20px 16px 49px;margin-bottom:18px;gap:4px}
- .page-content > .welcome-banner .welcome-copy{min-width:0}
- .page-content > .welcome-banner .welcome-chip{font-size:8px;letter-spacing:.8px;padding:5px 8px}
- .page-content > .welcome-banner .welcome-copy h1{font-size:clamp(21px,5.5vw,27px);line-height:1.2;margin:12px 0 7px}
- .page-content > .welcome-banner .welcome-copy p{font-size:10px;line-height:1.55;max-width:100%}
- .page-content > .welcome-banner .welcome-actions{flex-wrap:wrap;gap:8px;margin-top:13px}
- .page-content > .welcome-banner .welcome-primary{padding:8px 11px;font-size:10px}
- .page-content > .welcome-banner .welcome-note{font-size:8px;max-width:115px;line-height:1.35}
- .page-content > .welcome-banner .welcome-art{display:grid!important;min-width:0;height:125px;min-height:125px;transform:scale(.82);transform-origin:center}
- .page-content > .welcome-banner .art-logo{width:150px;height:108px;border-radius:12px;gap:4px}
- .page-content > .welcome-banner .art-logo img{width:105px;height:35px}
- .page-content > .welcome-banner .art-logo strong{font-size:19px}
- .page-content > .welcome-banner .art-logo span{font-size:5px;letter-spacing:.5px}
- .page-content > .welcome-banner .art-orbit{width:155px;height:100px}
- .page-content > .welcome-banner .orbit-two{width:125px;height:140px}
- .page-content > .welcome-banner .art-check{width:25px;height:25px;font-size:14px}
- .page-content > .welcome-banner .welcome-bottom{height:39px;padding:0 10px;gap:7px;font-size:6px;letter-spacing:.2px}
- .page-content > .welcome-banner .welcome-project-brand{max-width:42%;line-height:1.25}
- .page-content > .welcome-banner .welcome-company-brand{max-width:58%;line-height:1.25}
-}
-@media(max-width:390px){
- .page-content > .welcome-banner{grid-template-columns:minmax(0,1fr) 88px;padding-left:12px;padding-right:10px}
- .page-content > .welcome-banner .welcome-art{transform:scale(.68)}
- .page-content > .welcome-banner .welcome-copy h1{font-size:20px}
- .page-content > .welcome-banner .welcome-copy p{font-size:9px}
- .page-content > .welcome-banner .welcome-note{max-width:96px}
- .page-content > .welcome-banner .welcome-bottom{font-size:5px}
-}
